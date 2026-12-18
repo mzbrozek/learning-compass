@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="local-app" content="__LOCAL_TOKEN__">
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="experience.css">
+<link rel="stylesheet" href="teaching.css">
+<link rel="stylesheet" href="roles.css">
+<title>Learning Compass</title>
+<script src="teaching.js" defer></script>
+<script src="roles.js" defer></script>
+<script src="journey.js" defer></script>
+<script src="lesson.js" defer></script>
+<script src="skills.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<div class="shell">
+  <aside class="navrail" id="navrail">
+    <a class="brand" href="#home"><img src="mark.svg" width="35" height="35" alt=""><span>Learning Compass</span></a>
+    <nav aria-label="Main navigation" id="nav"></nav>
+    <div id="foot"></div>
+  </aside>
+  <div id="scrim" hidden></div>
+  <main id="content" tabindex="-1">
+    <header id="top"></header>
+    <div id="view"><p class="dim" role="status">Opening your workspace…</p></div>
+  </main>
+</div>
+<dialog id="sheet" aria-labelledby="modal-title"></dialog>
+<div class="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

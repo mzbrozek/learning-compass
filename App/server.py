@@ -1,0 +1,235 @@
+"""Serve only the dashboard on the local loopback interface. The handoff worker makes the only outbound requests."""
+import base64
+import http.client
+from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
+import json
+import os
+from pathlib import Path
+import secrets
+import signal
+import subprocess
+import sys
+import time
+from urllib.parse import urlsplit
+import webbrowser
+
+from .course import COURSE, INDEX, prompt
+from .store import Store, Stale, now
+from .config import APP_ID, DASHBOARD_PORT, DATA, JOBS_FILE, ROOT, settings
+from .sync import Sync
+from . import voice
+
+PORT=DASHBOARD_PORT
+PUBLIC=Path(__file__).parent/'public'
+ASSETS={'/':'index.html','/app.js':'app.js','/style.css':'style.css',
+        '/journey.js':'journey.js','/lesson.js':'lesson.js','/skills.js':'skills.js','/experience.css':'experience.css',
+        '/teaching.js':'teaching.js','/teaching.css':'teaching.css',
+        '/roles.js':'roles.js','/roles.css':'roles.css',
+        '/icons.svg':'icons.svg','/mark.svg':'mark.svg','/hills.svg':'hills.svg'}
+MIME={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8',
+      '.js':'text/javascript; charset=utf-8','.svg':'image/svg+xml'}
+TOKEN=secrets.token_urlsafe(32)
+
+def jobs():
+    """Optional saved role examples. A missing or broken file shows an empty page."""
+    try:
+        data=json.loads(JOBS_FILE.read_text(encoding='utf-8'))
+        if isinstance(data,dict) and isinstance(data.get('jobs'),list):
+            return {'date':str(data.get('date','')),'jobs':[j for j in data['jobs'] if isinstance(j,dict)],
+                    'places':[str(x) for x in data.get('places',[])],'facts':[str(x) for x in data.get('facts',[])],
+                    'questions':[str(x) for x in data.get('questions',[])]}
+    except (OSError,ValueError):
+        pass
+    return {'date':'','jobs':[],'places':[],'facts':[],'questions':[]}
+
+def bootstrap():
+    options=settings()
+    launch=options['assistant'].get('launch')
+    return {**COURSE,'workspace':str(ROOT),'voiceSetup':voice.setup(),'jobs':jobs(),
+        'assistant':{'name':options['assistant'].get('name') or 'your AI assistant',
+                     'launch':launch if launch in ('codex','none') else 'none'},
+        'learner':str(options.get('learner') or ''),
+        'phone':bool(options['phone'].get('enabled')) and (ROOT/'App/PhoneCode').is_file(),
+        'promptsById':{key:prompt(key) for key in INDEX}}
+
+class Handler(BaseHTTPRequestHandler):
+    def log_message(self,*args):
+        pass
+    def send(self,status,body,typ='application/json; charset=utf-8'):
+        if not isinstance(body,bytes):
+            body=json.dumps(body,ensure_ascii=False).encode('utf-8')
+        self.send_response(status)
+        for name,value in {
+            'Content-Type':typ,'Content-Length':str(len(body)),'Cache-Control':'no-store',
+            'X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer',
+            'X-Frame-Options':'DENY','Cross-Origin-Resource-Policy':'same-origin',
+            'Content-Security-Policy':"default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'"}.items():
+            self.send_header(name,value)
+        self.end_headers()
+        self.wfile.write(body)
+
+    def authorised(self,secure=True):
+        host=f'127.0.0.1:{self.server.server_port}'
+        good=(self.headers.get('Host')==host and self.headers.get('Origin','http://'+host)=='http://'+host
+             and (not secure or secrets.compare_digest(self.headers.get('X-Learning-Compass','').encode(),TOKEN.encode())))
+        if not good:
+            self.send(403,{'error':'Reopen the local dashboard to refresh your connection.'})
+        else:
+            self.server.last_access=time.monotonic()
+        return good
+
+    def snapshot(self,state=None):
+        result=state or self.server.store.public()
+        return dict(result,cloud=self.server.sync.status(result))
+    def phone(self,token,qr):
+        prompt=voice.setup() if token=='dot-setup' else voice.phone_prompt(self.server.store.read(),token)
+        image=None
+        if qr and self.server.phone:
+            try:
+                p=subprocess.run([str(ROOT/'App/PhoneCode')],input=prompt.encode(),stdout=subprocess.PIPE,
+                                 stderr=subprocess.DEVNULL,timeout=6)
+                if p.returncode==0 and p.stdout.startswith(b'\x89PNG'):
+                    image='data:image/png;base64,'+base64.b64encode(p.stdout).decode('ascii')
+            except (OSError,subprocess.TimeoutExpired):
+                pass
+        return {'prompt':prompt,'image':image}
+
+    def do_GET(self):
+        url=urlsplit(self.path).path
+        if not self.authorised(url in ('/api/course','/api/state')):
+            return
+        try:
+            if url in ASSETS:
+                file=PUBLIC/ASSETS[url]
+                raw=file.read_bytes()
+                if url=='/':
+                    raw=raw.replace(b'__LOCAL_TOKEN__',TOKEN.encode())
+                self.send(200,raw,MIME[file.suffix])
+            elif url=='/api/course':
+                self.send(200,self.server.course)
+            elif url=='/api/state':
+                self.send(200,self.snapshot())
+            elif url=='/health':
+                self.send(200,{'app':APP_ID,'version':1})
+            else:
+                self.send(404,{'error':'Page not found.'})
+        except (OSError, ValueError) as err:
+            self.send(500,{'error':str(err)})
+
+    def do_POST(self):
+        if not self.authorised():
+            return
+        if self.path not in ('/api/save','/api/phone','/api/sync','/api/note') or self.headers.get_content_type()!='application/json':
+            self.send(400,{'error':'Use the dashboard form.'})
+            return
+        try:
+            n=int(self.headers.get('Content-Length',0))
+            if not 0<n<=131072:
+                raise ValueError('Keep the entry under 128 KiB.')
+            data=json.loads(self.rfile.read(n))
+            if not isinstance(data,dict) or type(data.get('revision')) is not int:
+                raise ValueError('Refresh the dashboard first.')
+            if self.path=='/api/note':
+                if self.server.store.kind!='folder':
+                    raise ValueError('Open this note in Obsidian.')
+                result={'name':data.get('name'),'text':self.server.store.read_note(data.get('name'))}
+            elif self.path=='/api/phone':
+                result=self.phone(data.get('token'),data.get('qr') is True)
+            elif self.path=='/api/sync':
+                self.server.sync.schedule()
+                result=self.snapshot()
+            else:
+                state=self.server.store.change(data)
+                if data.get('action') in ('log','undo','settings'):
+                    self.server.sync.schedule()
+                result=self.snapshot(state)
+        except Stale as err:
+            self.send(409,{'error':str(err)})
+        except (ValueError,TypeError) as err:
+            self.send(400,{'error':str(err)})
+        except OSError:
+            self.send(500,{'error':'Could not write to disk. Check the my-plan folder and your notes folder.'})
+        else:
+            self.send(200,result)
+
+def make_server(port,store):
+    svc=ThreadingHTTPServer(('127.0.0.1',port),Handler)
+    svc.store=store
+    svc.sync=Sync(store)
+    payload=bootstrap()
+    svc.phone=payload['phone']
+    svc.course=json.dumps(payload,ensure_ascii=False).encode()
+    svc.last_access=time.monotonic()
+    svc.timeout=10
+    return svc
+
+def pid_file(port):
+    return DATA/f'server-{port}.pid'
+
+def serve(port,store):
+    with make_server(port,store) as server:
+        print(f'http://127.0.0.1:{server.server_port}/',flush=True)
+        mark=pid_file(server.server_port)
+        DATA.mkdir(parents=True,exist_ok=True)
+        mark.write_text(str(os.getpid()))
+        signal.signal(signal.SIGTERM,lambda *_: sys.exit(0))
+        try:
+            loop(server)
+        finally:
+            if mark.exists() and mark.read_text().strip()==str(os.getpid()):
+                mark.unlink()
+
+def loop(server):
+    server.sync.schedule()
+    last_check=time.monotonic()
+    # Retry while the dashboard is in use. No login agents or scheduled jobs.
+    while time.monotonic()-server.last_access<4*3600:
+        server.handle_request()
+        if time.monotonic()-last_check>=180 and time.monotonic()-server.last_access<300:
+            last_check=time.monotonic()
+            server.sync.schedule()
+
+def ready(port):
+    c=http.client.HTTPConnection('127.0.0.1',port,timeout=.7)
+    try:
+        c.request('GET','/health')
+        r=c.getresponse()
+        if r.status==200 and json.loads(r.read(256)).get('app')==APP_ID:
+            return True
+        raise ValueError('Another application is using this port.')
+    except (OSError, http.client.HTTPException):
+        return False
+    finally:
+        c.close()
+
+def stop(port):
+    """Stop the dashboard this plan folder started on this port."""
+    if not ready(port):
+        return False
+    mark=pid_file(port)
+    try:
+        pid=int(mark.read_text().strip())
+    except (OSError, ValueError):
+        raise ValueError(f'A dashboard for another plan folder is using port {port}. Close it first.')
+    os.kill(pid,signal.SIGTERM)
+    for _ in range(150):
+        time.sleep(.1)
+        if not ready(port): return True
+    raise ValueError('The dashboard did not stop. Try again in a moment.')
+
+def launch(port,show,restart=False):
+    url=f'http://127.0.0.1:{port}/'
+    if restart: stop(port)
+    if not ready(port):
+        p=subprocess.Popen([sys.executable,'-B',str(ROOT/'learn.py'),'serve','--port',str(port)],
+                   stdin=subprocess.DEVNULL,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,
+                   cwd=ROOT,start_new_session=True)
+        for _ in range(50):
+            time.sleep(.1)
+            if ready(port): break
+            if p.poll() is not None: break
+        if not ready(port):
+            raise ValueError('Could not start. Run python3 learn.py serve to see the error.')
+    print(url)
+    if show:
+        webbrowser.open(url)

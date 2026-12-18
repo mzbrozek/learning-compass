@@ -1,0 +1,41 @@
+<svg viewBox="0 0 640 428" xmlns="http://www.w3.org/2000/svg" fill="none" preserveAspectRatio="xMaxYMax meet">
+<defs>
+ <linearGradient id="air" x2="0.2" y2="1"><stop stop-color="#cae3de"/><stop offset=".55" stop-color="#f2f0cf"/><stop offset="1" stop-color="#f2f6e3"/></linearGradient>
+ <linearGradient id="land" x2=".96" y2=".55"><stop stop-color="#acc98c"/><stop offset="1" stop-color="#86b486"/></linearGradient>
+ <linearGradient id="shadow" x2="0" y2="1"><stop stop-color="#46836a"/><stop offset="1" stop-color="#24574e"/></linearGradient>
+ <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".6" numOctaves="3" stitchTiles="stitch"/></filter>
+ <g id="tree" fill="currentColor"><path d="M0 0 -1 -22 -10 -21 -4 -28 -9 -27 -3 -38 -7 -36 -2 -47 -4 -46 0 -62 4 -46 2 -47 7 -36 3 -38 9 -27 4 -28 10 -21 1 -22 1 0Z"/></g>
+ <g id="copse"><use href="#tree"/><use href="#tree" transform="translate(9 3) scale(.67)"/><use href="#tree" transform="translate(19 3) scale(1.18)"/><use href="#tree" transform="translate(36 10) scale(.84)"/></g>
+ <linearGradient id="blend"><stop offset="0" stop-color="#000"/><stop offset=".23" stop-color="#fff"/></linearGradient>
+ <mask id="soft"><rect width="640" height="428" fill="url(#blend)"/></mask>
+</defs>
+<g mask="url(#soft)">
+<path fill="url(#air)" d="M0 0H640V428H0z"/>
+<circle cx="421" cy="117" r="60" fill="#ffce78"/>
+<path fill="#faf6df" opacity=".89" d="M169 86h174c-8-6-19-6-28-5-9-15-27-15-36-13-6-9-33-12-45 2-14-4-33 2-37 11zM476 129h127l-21-5c-14-19-28-13-36-12-14-14-31-5-41 7-9 0-18 3-19 6z"/>
+<g stroke="#427866" stroke-linecap="round" stroke-width="2.1">
+<path d="M319 131q9-1 13 6 2-9 10-12M357 105q6 0 9 5 1-7 8-9M292 115q6-2 11 3 0-5 6-8"/>
+</g>
+<path fill="#a9c5b2" d="m0 291 84-37 32 6 65-35 23-1 42-31 47 31 35-21 16 4 38-31 24 3 73-39 13-10 18 17 11-1 54 51 65-64v252H0Z"/>
+<path fill="#85b3a0" d="m0 303 133-54 57 6 33-10 63-8 70-36 47-14 20-19 16-9 35-46 12-10 25 32 9 16 17 8 7 12 38 23 58 18v159H0Z"/>
+<path fill="#f6f4da" d="m426 168 13-9 35-46 12-10 25 32 9 16 17 8 7 12-21-10-3 5-23-25-7 2-8-16-10 22-7-3-16 21-1-7Z"/>
+<path fill="#649589" d="m486 104 25 31 9 16 17 8 7 12 38 23 58 18v86l-72-49-17-28-13-5-19-23 3 20-13-15-6 8-12-43 6 6-9-27 5 2-9-21Z"/>
+<path fill="#669885" d="m640 142-45 44-34 13-35 35-35 11-40 21-66 13-38 38 293 17Z"/>
+<path fill="#bcd4ab" d="M0 302q132-66 242-36c63 16 71-23 127-15 40 4 44-5 101-24 60-22 99 49 170 49v120H0Z"/>
+<path fill="#6caaac" d="M0 303c215-12 282 8 356-19l75 3 19-2 92 6H640v129H0Z"/>
+<g stroke="#cce3c9" stroke-width="2" stroke-linecap="round"><path d="M310 302h114m-79 10h24m30 10h58m-4-22h32m-15-5h24m-80 15h44m-150 16h35m30 6h13"/></g>
+<path fill="#60967c" d="M640 184c-35 8-64 41-90 67-34 32-92 28-129 43l92 5 127 35Z"/>
+<g color="#558a73"><use href="#copse" transform="translate(551 273) scale(.64)"/><use href="#copse" transform="translate(583 262) scale(.93)"/><use href="#copse" transform="translate(612 250) scale(1.2)"/></g>
+<path d="M0 332q111-27 168-21c86 13 172 28 211 32 125 15 164-36 261-42v127H0Z" fill="url(#land)"/>
+<path d="M0 373c92-37 205-17 267-7s149 19 209-4c59-21 116-71 164-77v143H0Z" fill="#538868"/>
+<path d="M640 257c-46 14-85 62-168 101-60 28-134 32-213 70h381Z" fill="url(#shadow)"/>
+<path d="M350 428c61-37 156-57 178-77 11-10-52-2-39-11 20-14 77-24 97-53-15 28-63 39-85 51-4 4 69-5 41 19-23 20-82 36-139 71Z" fill="#f8dd9e"/>
+<g color="#39735e"><use href="#copse" transform="translate(300 405) scale(1.25)"/><use href="#copse" transform="translate(337 409) scale(1.73)"/><use href="#copse" transform="translate(393 383) scale(.8)"/></g>
+<path fill="#214f43" d="M0 428q104-19 190-15c38 2 82-16 120-12l64 10 34 17Z"/>
+<g color="#214f43"><use href="#copse" transform="translate(256 428) scale(1.6)"/><use href="#copse" transform="translate(209 424) scale(.85)"/><use href="#tree" transform="translate(318 443) scale(2.17)"/></g>
+<path fill="#193e39" d="M458 428c95-17 124-54 182-55v55Z"/>
+<g color="#193e39"><use href="#copse" transform="translate(545 421) scale(1.68)"/><use href="#tree" transform="translate(616 412) scale(2.69)"/><use href="#copse" transform="translate(603 443) scale(1.92)"/><use href="#tree" transform="translate(515 436) scale(1.4)"/></g>
+<g transform="translate(586 288)"><path d="M0 0v-40" stroke="#21483c" stroke-width="3"/><path d="M0-40h29l-8 7 8 7H0Z" fill="#ef7849"/></g>
+<path filter="url(#grain)" d="M0 0h640v428H0z" opacity=".15" style="mix-blend-mode:multiply"/>
+</g>
+</svg>

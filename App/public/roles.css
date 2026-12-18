@@ -1,0 +1,65 @@
+/* A role changes which evidence is relevant. All lessons stay in the same course. */
+[data-role=lead]{--role-bg:#e7f1dd;--role-color:#226343;--role-wash:#f2f8eb}
+[data-role=fde]{--role-bg:#ece9f8;--role-color:#564489;--role-wash:#f4f2fb}
+[data-role=architect]{--role-bg:#e4eefb;--role-color:#28567f;--role-wash:#eff5fb}
+.use[data-role]>span{background:var(--role-bg);color:var(--role-color)}
+.use h3 a{color:inherit;text-decoration:none}
+.use h3 a .icon{vertical-align:middle;color:var(--muted)}
+.use h3 a:hover{text-decoration:underline;text-underline-offset:4px}
+.use.role-proof>span{background:#fbefd9;color:#80531a}
+.unit-info .use{padding-top:13px}
+.unit-info .use p{margin-top:3px}
+.role-tabs{display:flex;gap:10px;align-items:stretch;flex-flow:row wrap;margin:0}
+.role-tabs a{flex:1 1 180px;width:auto;display:flex;align-items:center;justify-content:center;min-width:0;gap:10px;border:1px solid var(--line);border-radius:13px;padding:13px 14px;line-height:1.32;color:var(--ink);font-weight:570;background:white;text-decoration:none;font-size:16px;text-align:center}
+.role-tabs a .icon{color:var(--role-color);flex:none}
+.role-tabs a[aria-current],.role-tabs a:hover{box-shadow:inset 0 0 0 1px var(--role-color);border-color:var(--role-color);background:var(--role-bg);color:var(--role-color)}
+.job-intro .role-tabs,.guide-intro .role-tabs{margin:18px 0}
+.role-head{background:linear-gradient(115deg,var(--role-wash),#fff);display:grid;grid-template-columns:minmax(0,1fr) minmax(205px,26%);gap:clamp(22px,4vw,60px);align-items:center}
+.role-story h2{font:400 clamp(26px,2.5vw,38px)/1.15 var(--title);color:var(--pine);margin:12px 0;text-wrap:balance}
+.portfolios p,.portfolio-target p{font-size:16px;line-height:1.55;margin:8px 0 13px;max-width:73ch}
+.role-counts{display:flex;flex-direction:column;padding:20px;border:1px solid var(--line);border-radius:16px;background:white;gap:6px}
+.role-counts b{font-size:36px;line-height:1.1;font-weight:600;color:var(--role-color)}
+.role-counts b span{font-size:21px;font-weight:450}
+.role-counts strong{font-weight:560;font-size:15px}
+.role-counts .meter{margin-top:8px;background:var(--role-bg)}
+.role-counts .meter i{background:var(--role-color)}
+.role-counts p{font-size:15px;margin:5px 0 0}
+.role-columns{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(270px,1fr);align-items:start;gap:var(--gap)}
+.role-aside{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--gap)}
+.role-aside h2{margin-top:10px}
+.role-aside h3{margin-top:20px}
+.role-aside .panel:nth-child(2) h2{margin-top:0}
+.evidence-path ol{list-style:none;padding:0;margin:20px 0 0}
+.evidence-path li{display:flex;align-items:flex-start;position:relative;padding:0 0 24px;gap:14px}
+.evidence-path li:last-child{padding-bottom:0}
+.evidence-path li:not(:last-child):after{content:"";position:absolute;top:34px;bottom:0;left:16px;border-left:2px dotted #b2beb7}
+.evidence-path li>div{flex:1;min-width:0;padding-top:4px}
+.role-stop{display:grid;place-items:center;border-radius:100%;width:34px;height:34px;flex:none;position:relative;z-index:1;background:var(--role-bg);color:var(--role-color);font-size:15px;font-weight:590}
+.achieved .role-stop{background:var(--role-color);color:white}
+.evidence-path p{margin:6px 0 9px}
+.evidence-path .line{gap:4px 9px}
+.evidence-path .link,.role-aside .link,.portfolio-target a{font-size:15px;min-height:30px;text-align:left;display:inline-flex;align-items:center;gap:6px;line-height:1.38;white-space:normal}
+.portfolio-target{margin:17px 0;border-radius:12px;padding:13px 17px;background:var(--role-wash)}
+.portfolio-target a{font-weight:600;color:var(--role-color);text-decoration:none}
+.portfolio-target a:hover{text-decoration:underline}
+.portfolio-target p{margin:4px 0;font-size:15px}
+.evidence .hint{font-size:15px;line-height:1.46}
+@media(max-width:1020px){
+ .role-tabs a{flex-basis:150px;font-size:15px;padding-inline:10px}
+ .role-columns{grid-template-columns:minmax(0,1fr)}
+ .role-aside{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:720px){
+ .role-head,.role-aside{grid-template-columns:minmax(0,1fr);gap:16px}
+ .role-counts{padding:14px 16px}
+ .role-counts b{font-size:28px}
+ .role-tabs{gap:6px}
+ .role-tabs a{justify-content:flex-start;flex-basis:100%;padding:11px 14px}
+ .evidence-path li{gap:10px}
+ .evidence-path .actions,.role-aside .actions{gap:8px 13px}
+ .trail-summary .guide-link{flex-wrap:wrap}
+ .evidence-path .line{align-items:flex-start}
+}
+.unit-info .unit-go{margin-top:14px;padding-top:0;border-top:0}
+.unit-info .uses{margin-top:14px;border-top:1px solid var(--line);padding:3px 0 13px}
+.unit-info .role-examples{margin-bottom:0}
