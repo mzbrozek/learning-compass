@@ -10,6 +10,15 @@
 | 4. Gaps | todo | |
 | 5. Plan | todo | |
 
+## Background (from CV, optional)
+
+- **CV shared:** yes / no. File kept: yes / deleted on request
+- **Experience summary:** (roles, years, industries. No contact details)
+- **Achievements with numbers:**
+- **Tools and methods named:**
+- **Certifications and degrees held:**
+- **Languages:**
+
 ## 1. Roles
 
 | ID | Role | Level | What the work looks like | Priority |
@@ -32,6 +41,7 @@
 - **Longest focused sitting:** … minutes
 - **Busy periods ahead:**
 - **Budget:** (0 is a fine answer) … Employer might pay: yes / no
+- **Would pay for a certification exam if it helps hiring:** yes / no, up to …
 - **Already owned or accessible:** title, edition or version, how far they got
 - **Library access:**
 - **Equipment:** computer and system, can install software: yes / no, phone or tablet

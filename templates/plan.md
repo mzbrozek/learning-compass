@@ -57,10 +57,13 @@ Lighter weeks: (busy periods and what happens then)
 | --- | --- | --- |
 | u3 | … | … |
 
-## Certifications (optional)
+## Recommended certifications
 
-| ID | Certification | Provider | Cost | Free preparation or alternative | Why it helps here |
-| --- | --- | --- | --- | --- | --- |
+Ranked by hiring value for these roles in this region. Paid exams are scheduled only if agreed.
+
+| ID | Certification | Provider · type | Cost (checked) | Hiring signal | Free preparation | When | Chosen? |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| | | free certificate / proctored exam / licence | | | | phase … | yes / not chosen (reason) |
 
 ## Risks and what we'll do about them
 

@@ -27,7 +27,7 @@ The learner's money and time are limited. Choose resources that are free, legal,
 
 A paid resource may appear only if one of these is true, and the plan records which:
 
-- the learner already owns it (`"cost": "owned"`)
+- the learner already owns it (mark it `owned`)
 - the learner named it or asked about it
 - the learner asked for paid options, and this one is clearly worth the money
 
@@ -35,7 +35,7 @@ Every `paid` resource has a `free_alternative`, even an imperfect one. Never imp
 
 ## Certifications
 
-Suggest a certification only if it helps the target role in the learner's region (cite why). Note its cost, prerequisites and any free preparation material. Studying for an exam never proves it was passed. The learner records "received" themself.
+Certifications follow their own guide: [certifications.md](certifications.md). Unlike other paid resources, **recommend** paid certifications when they would clearly help the learner get hired, alongside at least one free option. They go into the schedule only with the learner's yes.
 
 ## Where free learning material often lives
 

@@ -393,12 +393,15 @@ Main resources for phase 2:
 | u7 | End of analysis | Data Analyst or Reporting Analyst first? Worth taking the Power BI exam? |
 | u9 | Before applying | Are both case studies ready to show? Has the friend reviewed one? |
 
-## Certifications (optional)
+## Recommended certifications
 
-| ID | Certification | Provider | Cost | Free preparation or alternative | Why it helps here |
-| --- | --- | --- | --- | --- | --- |
-| pl-300 | [Power BI Data Analyst Associate](https://learn.microsoft.com/en-us/credentials/certifications/data-analyst-associate/) | Microsoft | paid exam | All preparation material on Microsoft Learn is free | Named in some BI analyst ads. Decide at the u7 checkpoint, and check saved ads first |
-| google-da | [Google Data Analytics Certificate](https://www.coursera.org/professional-certificates/google-data-analytics) | Google via Coursera | paid subscription | This plan's SQL, spreadsheet and dashboard units cover similar ground | Not chosen: Alex's budget is 0 |
+Ranked by hiring value for entry-level data roles in the Netherlands. Paid exams are scheduled only if Alex agrees.
+
+| ID | Certification | Provider · type | Cost (checked) | Hiring signal | Free preparation | When | Chosen? |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| pl-300 | [Power BI Data Analyst Associate](https://learn.microsoft.com/en-us/credentials/certifications/data-analyst-associate/) | Microsoft · proctored exam | Paid exam. Price shown on the official page by country (checked 2026-12-18) | Named in some BI analyst ads. The strongest signal on this list for the reporting role | All Microsoft Learn preparation is free | Phase 2, after u7 | Decide at the u7 checkpoint |
+| kaggle-learn | [Kaggle Learn course certificates](https://www.kaggle.com/learn) (Intro to SQL, Pandas) | Kaggle · free completion certificate | Free (checked 2026-12-18) | Low: shows initiative and current practice, not proof of skill | The courses themselves | Phase 1–2, alongside u2 and u5 | Yes |
+| google-da | [Google Data Analytics Certificate](https://www.coursera.org/professional-certificates/google-data-analytics) | Google via Coursera · completion certificate | Paid subscription (checked 2026-12-18) | General entry-level signal. Covers ground this plan already covers | This plan's SQL, spreadsheet and dashboard units | — | Not chosen: Alex's budget is 0 |
 
 ## Risks and what we'll do about them
 
@@ -412,7 +415,8 @@ Main resources for phase 2:
 
 - Free resources: SQLBolt, Microsoft Learn, Microsoft Support, SQLite docs, DB Browser for SQLite, Power BI Desktop, OpenIntro Statistics, Khan Academy, Kaggle Learn, Python for Data Analysis (online edition)
 - Owned or library: *Storytelling with Data* (library)
-- Paid, only where agreed: none (the PL-300 exam is optional and decided at the u7 checkpoint)
+- Paid, only where agreed: none yet. The PL-300 exam is decided at the u7 checkpoint
+- Free certificates: Kaggle Learn course certificates
 
 ## Plan changes
 

@@ -10,6 +10,15 @@
 | 4. Gaps | done | 2026-11-04 |
 | 5. Plan | done | 2026-11-06 |
 
+## Background (from CV, optional)
+
+- **CV shared:** yes, pasted as text. File kept: no
+- **Experience summary:** 6 years in retail operations: shift lead, then supervisor for four stores
+- **Achievements with numbers:** cut weekly stock-count time from 5 hours to 2 with a shared spreadsheet; trained 14 new staff on the till and returns process
+- **Tools and methods named:** Excel (formulas, pivot tables), Google Sheets, the store's point-of-sale reports
+- **Certifications and degrees held:** secondary school diploma, food-safety certificate
+- **Languages:** English (fluent), Dutch (conversational)
+
 ## 1. Roles
 
 | ID | Role | Level | What the work looks like | Priority |
@@ -33,6 +42,7 @@
 - **Longest focused sitting:** 90 minutes
 - **Busy periods ahead:** December (retail peak season)
 - **Budget:** 0. Employer might pay: no.
+- **Would pay for a certification exam if it helps hiring:** maybe later, once there's a job offer in sight
 - **Already owned or accessible:** *Storytelling with Data* by Cole Nussbaumer Knaflic (2015), borrowed from the library, not started
 - **Library access:** public library card with an e-book app
 - **Equipment:** Windows laptop, can install software. Android phone.

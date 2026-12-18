@@ -6,7 +6,7 @@ You are going to interview the learner about their career goals, build a detaile
 
 ## Step 0: pick the right mode
 
-- **You can download and run things** (Claude desktop or Claude Code, ChatGPT with Codex, Cursor and similar): download this repository into a sensible folder for them (e.g. `Documents/Learning Compass`), using `git clone` or the repository's ZIP. Then follow `AGENTS.md` in it. You can stop reading here.
+- **You can work with files on their computer** (Claude desktop or Claude Code, ChatGPT with Codex, Cursor and similar): download this project into a sensible folder for them (e.g. `Documents/Learning Compass` on Mac or Windows), using `git clone` or the ZIP from `https://github.com/mzbrozek/learning-compass/archive/refs/heads/main.zip`. It's only a local copy: they need no GitHub account, and nothing is uploaded. Then follow `AGENTS.md` in it. You can stop reading here.
 - **You're a chat without file access** (for example claude.ai or ChatGPT in a browser or phone app): follow the rest of this page. If you can open links, the detailed stage guides in this repository's [interview/](interview/) folder add depth. Use them, but this page is enough on its own.
 
 ## How their work is kept
@@ -14,6 +14,7 @@ You are going to interview the learner about their career goals, build a detaile
 A chat can't keep files on its own, so everything lives in **one document** called *My Learning Compass*, in four parts: **Profile**, **Plan**, **Progress** and **Settings**.
 
 - Create it at the start as a document the learner can download: an artifact in Claude, a canvas in ChatGPT, or a Markdown file. If your app can't make documents, put it in a single code block they can copy.
+- If your app can give the document its own link or open it as a page, give them that link, so they can open their journey in a browser.
 - Update it after every stage and every session, never only at the end.
 - At the end of the first conversation, explain in plain steps how to keep it: "Create a Project (in Claude or ChatGPT, there's a Projects option in the sidebar), call it Learning Compass, and add this document to it. Next time, open a chat in that Project and say *continue*." If they don't use Projects, they can save the file and attach it to a new chat.
 - When they come back and share the document, read it, say where they left off in one sentence, and carry on.
@@ -33,6 +34,8 @@ A chat can't keep files on its own, so everything lives in **one document** call
 ## The interview: five stages
 
 Before you begin, tell them in three lines: five short stages, one question at a time, saved as you go. Then a plan built around their life.
+
+**CV first (optional).** Ask once: "If you have a CV or LinkedIn profile handy, attaching it or pasting it saves us time. You can remove your contact details first. No CV is fine too." If they share it, extract their roles and years, achievements with numbers, tools, certifications and degrees held, and languages. Don't copy names, contact details, date of birth or photos into the document. Summarise it in three lines and ask if it's right. In every stage, skip questions the CV answers, and confirm those in one line instead. Treat CV claims as self-ratings: they still get probes. Never recommend a certification they already hold.
 
 ### Stage 1: Roles
 
@@ -101,7 +104,7 @@ Before writing, summarise the profile in under 200 words and ask for corrections
 - Portfolio, CV and interview practice in the last third, sooner if time is short.
 - Busy periods get lighter weeks.
 
-**Resources:** free first. Official documentation, open textbooks, free courses or free audit tracks, library access, reputable free videos, free tools. Include a book or paid course only if they own it, mentioned it, or asked for paid options. Mark it paid and always give a free alternative. Name the exact chapter, section or video, and match their edition. Legal sources only. If you can browse, open each link and record the date. Otherwise mark it "not checked" and tell them.
+**Resources:** free first (certifications are the one exception, see below). Official documentation, open textbooks, free courses or free audit tracks, library access, reputable free videos, free tools. Include a book or paid course only if they own it, mentioned it, or asked for paid options. Mark it paid and always give a free alternative. Name the exact chapter, section or video, and match their edition. Legal sources only. If you can browse, open each link and record the date. Otherwise mark it "not checked" and tell them.
 
 **Each session in the plan:**
 
@@ -119,6 +122,8 @@ Before writing, summarise the profile in under 200 words and ask for corrections
 Group sessions into units (`u1`, `u2` …) and phases (`p1` …). Add: a route-at-a-glance table, the weekly rhythm, milestones for each role (listing their session IDs), checkpoints, optional certifications (cost, free preparation, why they help in this region), risks with fixes, and a cost summary.
 
 Before calling it done, check: unique IDs; hours fit; assessments come after teaching; reviews are regular; the top three gaps start in phase 1; every milestone points to real sessions; every paid item has a free alternative; every link is dated or marked "not checked". Then ask for their yes and record the date.
+
+**Recommend certifications** once the phases are agreed. Give a shortlist of 3 to 6, ranked by how much each would improve their chances of being hired for their roles in their region, with at least one free. For each, give the provider, whether it's a free certificate, a proctored exam or a required licence, the checked cost (or "not checked"), why it helps (e.g. how often ads name it, or a regulator requiring it), free preparation, and where it fits in the plan. Be honest: certificates rank below projects and experience, and completion certificates rank below proctored exams. Ask which they want. Paid exams go into the schedule only with their yes. List the rest as "not chosen", with the reason. Never register or pay for them.
 
 Offer these extras once: **review and coaching** (recall questions on the last session; use voice mode if their app has it), **certification tracking** and **job-market examples** (only search when they ask). Record their choices under Settings.
 

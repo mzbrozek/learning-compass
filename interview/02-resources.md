@@ -8,7 +8,7 @@
 2. **When.** "When do those hours usually fall: evenings, mornings, weekends, a lunch break?" This decides session length. A 30-minute slot needs 30-minute sessions.
 3. **Session length.** "What is the longest you can focus in one sitting?"
 4. **Busy periods.** "Are there weeks or months coming up when you'll have less time?" (holidays, peak season at work, exams, a new baby)
-5. **Budget.** "Is there any money for learning, or should everything be free?" If there is a budget, ask for an amount and whether an employer might pay. Free remains the default either way.
+5. **Budget.** "Is there any money for learning, or should everything be free?" If there is a budget, ask for an amount and whether an employer might pay. Free remains the default either way. Then ask separately: "Would you consider paying for a certification exam if it clearly improves your chances of getting hired? Roughly up to how much?" Record it. It shapes the certification recommendations.
 6. **What they already have.** "Do you already own or have access to any books, courses, subscriptions or learning platforms?" For each, record the title, edition or version, and how far they got. Ask about access through an employer, a university or a public library card. Many libraries give free access to e-books and course platforms.
 7. **Equipment.** "Which computer and operating system will you use? Can you install software on it?" Also: a phone or tablet for review on the go, and their internet reliability.
 8. **Tools and accounts.** "Are you already comfortable with any tools for this field?" (e.g. spreadsheets, a code editor, design software, a lab kit). Note any free accounts they have. Never ask for passwords.

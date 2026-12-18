@@ -25,6 +25,10 @@
 
 Show one phase at a time: its goal, its units, and what they'll be able to do at the end. Ask for changes after each phase. Then show the weekly rhythm (which kind of session falls in which slot). Write the plan to `my-plan/plan.md` as you go, so nothing is lost if the conversation ends.
 
+## Recommend certifications
+
+Once the phases are agreed, follow [certifications.md](certifications.md): a shortlist of 3 to 6 free and paid certifications ranked by hiring value for their roles and region. Put the ones they choose into the plan with preparation sessions and target dates.
+
 ## Format rules
 
 Follow [templates/plan.md](../templates/plan.md) exactly, so any assistant can pick the plan up later:
@@ -50,7 +54,8 @@ Go through this list silently and fix anything that fails:
 - [ ] Every link was opened and dated, or is marked "not checked" and the learner was told.
 - [ ] Books name the chapter or section and the edition the learner has.
 - [ ] Busy periods have lighter weeks.
-- [ ] The cost summary matches the resources.
+- [ ] Certifications were recommended (at least one free), each with checked cost, hiring signal and preparation sessions. Paid ones are in the schedule only if the learner said yes.
+- [ ] The cost summary matches the resources and the chosen certifications.
 
 ## Done when
 

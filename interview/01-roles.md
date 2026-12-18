@@ -2,11 +2,11 @@
 
 **Goal:** know exactly which roles the learner is aiming for, where, by when, and why, in enough detail to work out the skills each role needs.
 
-Open with one sentence on how the interview works: five short stages, one question at a time, saved as you go, and they can stop at any point. Then begin.
+Open with one sentence on how the interview works: five short stages, one question at a time, saved as you go, and they can stop at any point. Then ask for their CV once ([00-cv.md](00-cv.md)) and begin.
 
 ## Questions
 
-Ask them in this order, one at a time. Skip any the learner has already answered.
+Ask them in this order, one at a time. Skip any the learner, or their CV, has already answered. Confirm CV answers in one line instead of asking from scratch.
 
 1. **The aim.** "What role, or kind of work, would you like to be doing when this plan is finished?"
    - If they name a title, ask what they imagine doing on a typical day in it. Titles mean different things at different employers.

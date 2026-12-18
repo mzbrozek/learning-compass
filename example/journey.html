@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My learning journey</title>
+<!--
+  Learning Compass journey page. Your assistant fills the four <script type="text/markdown"> blocks
+  below with your files and gives you a link to open this page. It works offline and sends nothing anywhere.
+-->
+<style>
+  :root {
+    --bg: #f7f6f2; --card: #ffffff; --ink: #1d1d1b; --muted: #66645e; --line: #e3e0d8;
+    --accent: #2f6f5e; --accent-soft: #e3efe9; --warn: #8a5a00; --warn-soft: #fbf1dc;
+    --radius: 12px; --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #161715; --card: #1f201e; --ink: #ecebe6; --muted: #a3a19a; --line: #34352f;
+      --accent: #7cc4ad; --accent-soft: #23332d; --warn: #e9b65a; --warn-soft: #3a3020;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 var(--font); }
+  header { padding: 28px 20px 12px; max-width: 980px; margin: 0 auto; }
+  header h1 { margin: 0; font-size: 1.6rem; letter-spacing: -0.01em; }
+  header p { margin: 4px 0 0; color: var(--muted); font-size: 0.95rem; }
+  nav { max-width: 980px; margin: 0 auto; padding: 8px 20px 0; display: flex; gap: 6px; flex-wrap: wrap; }
+  nav button {
+    font: inherit; font-size: 0.95rem; padding: 8px 14px; border-radius: 999px; cursor: pointer;
+    border: 1px solid var(--line); background: var(--card); color: var(--ink);
+  }
+  nav button[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+  main { max-width: 980px; margin: 0 auto; padding: 16px 20px 64px; }
+  .panel { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 8px 28px 24px; }
+  .panel[hidden] { display: none; }
+  .empty { color: var(--muted); font-style: italic; padding: 16px 0; }
+  h1, h2, h3, h4 { line-height: 1.3; margin: 1.4em 0 0.5em; }
+  .panel > :first-child { margin-top: 0.8em; }
+  h2 { font-size: 1.35rem; border-bottom: 1px solid var(--line); padding-bottom: 6px; }
+  h3 { font-size: 1.12rem; }
+  h4 { font-size: 1rem; background: var(--accent-soft); padding: 8px 12px; border-radius: 8px; }
+  a { color: var(--accent); }
+  blockquote { margin: 1em 0; padding: 10px 16px; border-left: 4px solid var(--accent); background: var(--accent-soft); border-radius: 0 8px 8px 0; }
+  blockquote p { margin: 0.3em 0; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.9em; background: var(--accent-soft); padding: 1px 5px; border-radius: 4px; }
+  pre { background: var(--accent-soft); padding: 12px 14px; border-radius: 8px; overflow-x: auto; }
+  pre code { background: none; padding: 0; }
+  .table-wrap { overflow-x: auto; margin: 1em 0; }
+  table { border-collapse: collapse; width: 100%; font-size: 0.93rem; }
+  th, td { border: 1px solid var(--line); padding: 6px 10px; text-align: left; vertical-align: top; }
+  th { background: var(--accent-soft); }
+  ul, ol { padding-left: 1.4em; }
+  li { margin: 0.2em 0; }
+  hr { border: none; border-top: 1px solid var(--line); margin: 1.5em 0; }
+  .task { list-style: none; margin-left: -1.2em; }
+  footer { max-width: 980px; margin: 0 auto; padding: 0 20px 40px; color: var(--muted); font-size: 0.85rem; }
+  @media print {
+    nav, footer { display: none; }
+    .panel[hidden] { display: block; }
+    .panel { border: none; page-break-after: always; }
+    body { background: #fff; color: #000; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1 id="title">My learning journey</h1>
+  <p id="updated"></p>
+</header>
+<nav role="tablist" aria-label="Sections">
+  <button role="tab" data-tab="next" aria-selected="true">Next up</button>
+  <button role="tab" data-tab="plan" aria-selected="false">Plan</button>
+  <button role="tab" data-tab="progress" aria-selected="false">Progress</button>
+  <button role="tab" data-tab="profile" aria-selected="false">Profile</button>
+</nav>
+<main>
+  <section class="panel" id="panel-next" role="tabpanel"></section>
+  <section class="panel" id="panel-plan" role="tabpanel" hidden></section>
+  <section class="panel" id="panel-progress" role="tabpanel" hidden></section>
+  <section class="panel" id="panel-profile" role="tabpanel" hidden></section>
+</main>
+<footer>Made with Learning Compass. This page lives on your computer and sends nothing anywhere. To change it, ask your assistant.</footer>
+
+<!-- ===== Content: the assistant replaces everything between each pair of script tags. ===== -->
+<script type="text/markdown" id="md-meta">
+Title: Alex's learning journey (fictional example)
+Updated: 2026-11-21
+</script>
+
+<script type="text/markdown" id="md-next">
+## Your next session
+
+### u1-s5 · Set up your portfolio folder (continue)
+
+- **Mode:** build · **Time left:** about 30 minutes · **Skills:** portfolio
+- **Where you left off:** the folder and template page exist. Steps 1 and 2 are done.
+- **Next step:** write your "about me" paragraph, then fill in the quick-win page from u1-s2.
+- **Done when:** the template has all six parts, and the quick-win page fits on one screen.
+
+When you're ready, tell your assistant **"continue"**.
+
+### This week
+
+| Planned | Logged | Goal |
+| --- | --- | --- |
+| 4 sessions | 2 h 25 min | 6 h |
+
+### Coming up
+
+1. u2-s1 · Your first SELECT and WHERE (learn, 90 min)
+2. u2-s2 · Filtering and sorting (practice, 90 min)
+3. u2-s3 · Counting and totals with GROUP BY (learn, 90 min)
+</script>
+
+<script type="text/markdown" id="md-plan">
+# Learning plan: from retail operations to data analyst
+
+> Fictional example. For: Alex · Created: 2026-11-06 · Starts: 2026-11-09 · Weekly hours: 6 · Aim: entry-level Data Analyst (or Reporting Analyst) by September 2027
+
+## Summary
+
+Alex already thinks like an analyst: they ask the right questions and explain numbers well. The plan adds the technical core employers screen for (SQL, data cleaning, Power BI), lets December's peak season run as light practice weeks, and ends with two portfolio case studies built on retail scenarios Alex can talk about with real confidence.
+
+## The route at a glance
+
+| Phase | Weeks | Goal | Session hours |
+| --- | --- | --- | --- |
+| 1. Foundations | 1–11 | Write basic SQL, clean messy data, make clear charts, first look at Power BI | 33 |
+| 2. Analysis and dashboards | 12–26 | Join tables, summarise with statistics, build a Power BI dashboard | about 60 |
+| 3. Portfolio and applications | 27–42 | One end-to-end capstone, two case studies, CV and interview practice | about 64 |
+
+Session hours are time with the coach. The rest of each week goes on reading the assigned sections, finishing exercises and catching up.
+
+## Weekly rhythm
+
+| Slot | Usually | Length |
+| --- | --- | --- |
+| Tuesday evening | learn session | 90 min |
+| Thursday evening | practice or review session | 60 min, plus 30 min reading |
+| Saturday morning | build, project or assess session, then a break, then exercises and catch-up | 90 min + 90 min |
+
+Lighter weeks: weeks 4–8 (December) are 3 hours, with practice and review only and no new topics. Sundays are always free.
+
+## Milestones for each role
+
+### Data Analyst · `data-analyst`
+
+| ID | Milestone | Evidence it produces | Sessions |
+| --- | --- | --- | --- |
+| m1 | Cleaned a messy dataset and explained every change | Before/after file and a one-page change log | u4-s5 |
+| m2 | Answered five business questions with SQL | Query file with a plain-language answer under each query | u5-s3 |
+| m3 | End-to-end analysis with a recommendation | Capstone write-up, reviewed by a friend in the field | u8-s1, u8-s2, u8-s3, u8-s4, u8-s5, u8-s6 |
+| m4 | Portfolio with two case studies | Portfolio folder with two one-page case studies | u9-s1, u9-s2 |
+| m5 | Mock interview with a technical task | Coach scorecard and Alex's own notes | u10-s3 |
+
+### Reporting / BI Analyst · `reporting-analyst`
+
+| ID | Milestone | Evidence it produces | Sessions |
+| --- | --- | --- | --- |
+| m6 | A Power BI dashboard for a fictional store chain | Dashboard file and screenshots | u7-s3 |
+| m7 | Explained a dashboard to a non-specialist | Two-minute walkthrough notes and the coach's feedback | u7-s4 |
+
+## Phase 1: Foundations · weeks 1–11
+
+**Goal:** by week 11, Alex writes basic SQL queries, cleans a messy export without losing the original, chooses clear charts, and has opened Power BI.
+
+### Unit u1: thinking like an analyst · weeks 1–2
+
+**Goal:** turn Alex's instincts into a repeatable method and get a quick win in week one.
+
+#### u1-s1 · From a vague request to an analysis question
+
+- **Mode:** learn · **Time:** 60 min · **Skills:** business-questions, portfolio
+- **Objective:** turn a vague request into a specific question, the data it needs, and how the answer will be used
+- **Steps:**
+  1. The coach explains the question → data → answer → decision loop with one retail example.
+  2. Together: rewrite "why are sales down?" into three precise questions.
+  3. Start a decision log (a plain document) for the portfolio.
+- **Exercise:** rewrite three made-up manager requests into analysis questions, each naming the data needed
+- **Done when:**
+  - Each question names a measure, a period and a comparison
+  - Alex explains in their own words why "compared to what?" matters
+- **Resources:** none needed. The coach teaches this one.
+- **Portfolio prompt:** note one request from your own experience you'd now phrase differently (no real company data)
+
+#### u1-s2 · Quick win: a pivot table and a trend chart
+
+- **Mode:** build · **Time:** 90 min · **Skills:** spreadsheets, data-visualisation
+- **Objective:** go from 2,000 rows of made-up sales to a monthly trend chart per store
+- **Steps:**
+  1. The coach supplies a made-up sales sheet (4 stores, 12 months).
+  2. Build a pivot table: sales by store by month.
+  3. Make a line chart with one line per store. Remove anything that doesn't help.
+- **Exercise:** answer "which store's sales fell most in the last quarter?" with the chart and one sentence
+- **Done when:**
+  - The pivot totals match the raw total
+  - The chart has a title that states the finding, not just the topic
+- **Resources:**
+  - `a` · [Create a PivotTable to analyze worksheet data](https://support.microsoft.com/en-us/office/create-a-pivottable-to-analyze-worksheet-data-a9a84538-bfe9-40a9-a8e9-f99134456576) · whole page · free · checked 2026-12-18
+
+#### u1-s3 · Choosing an effective chart
+
+- **Mode:** learn · **Time:** 90 min · **Skills:** data-visualisation
+- **Objective:** pick the right chart for a comparison, a trend or a part-to-whole, and remove clutter
+- **Steps:**
+  1. Read chapter 2 of the library copy, then talk through the main chart types with the coach.
+  2. Together: redesign a cluttered made-up chart.
+  3. Skim chapter 3 on clutter.
+- **Exercise:** redesign the 9-slice pie chart from the skills interview and explain the choice
+- **Done when:**
+  - The redesign uses sorted bars or a better alternative, with a reason
+  - Alex names two kinds of clutter they removed
+- **Resources:**
+  - `a` · *Storytelling with Data* (Cole Nussbaumer Knaflic, 2015) · Chapter 2 "Choosing an effective visual" and chapter 3 "Clutter is your enemy!" · library
+
+#### u1-s4 · First look at Power BI
+
+- **Mode:** learn · **Time:** 60 min · **Skills:** bi-tool
+- **Objective:** install Power BI Desktop, load a spreadsheet and make one visual
+- **Steps:**
+  1. Install Power BI Desktop (free, Windows).
+  2. Work through the "Get started" module's first units.
+  3. Load the sales sheet from u1-s2 and recreate the trend chart.
+- **Exercise:** add a slicer so the chart can be filtered by store
+- **Done when:**
+  - The chart matches the spreadsheet version
+  - The slicer filters correctly
+- **Resources:**
+  - `a` · [Power BI Desktop](https://www.microsoft.com/en-us/power-platform/products/power-bi/desktop) · download page · free · checked 2026-12-18
+  - `b` · [Get started building with Power BI](https://learn.microsoft.com/en-us/training/modules/get-started-with-power-bi/) · first three units · free · checked 2026-12-18
+
+#### u1-s5 · Set up your portfolio folder
+
+- **Mode:** build · **Time:** 60 min · **Skills:** portfolio
+- **Objective:** a portfolio structure that every later project drops into
+- **Steps:**
+  1. The coach shows what a one-page case study contains: question, data, method, finding, recommendation, what you'd do next.
+  2. Create the folder and a template page.
+  3. Write a first draft "about me" paragraph that tells the operations-to-analyst story.
+- **Exercise:** fill in the template for the u1-s2 quick win
+- **Done when:**
+  - The template has all six parts
+  - The quick-win page fits on one screen
+- **Resources:** none needed
+
+### Unit u2: SQL basics · weeks 2–3
+
+**Goal:** select, filter, sort and summarise a single table.
+
+#### u2-s1 · Your first SELECT and WHERE
+
+- **Mode:** learn · **Time:** 90 min · **Skills:** sql
+- **Objective:** write SELECT queries with WHERE conditions on one table
+- **Steps:**
+  1. The coach explains tables, rows and columns using the sales sheet Alex knows.
+  2. Do SQLBolt lessons 1 and 2 in the browser.
+  3. Install DB Browser for SQLite and open the coach's made-up `orders` database.
+- **Exercise:** list all orders over 50 from March, in the local database
+- **Done when:**
+  - The query returns the rows the coach expects
+  - Alex explains what WHERE does without notes
+- **Resources:**
+  - `a` · [SQLBolt lesson 1: SELECT queries 101](https://sqlbolt.com/lesson/select_queries_introduction) · lessons 1–2 · free · checked 2026-12-18
+  - `b` · [DB Browser for SQLite](https://sqlitebrowser.org/) · download page · free · checked 2026-12-18
+
+#### u2-s2 · Filtering and sorting
+
+- **Mode:** practice · **Time:** 90 min · **Skills:** sql
+- **Objective:** combine conditions, sort results and limit rows
+- **Steps:**
+  1. Quick recap of u2-s1.
+  2. SQLBolt lessons 3 and 4.
+  3. Five rising-difficulty questions on the `orders` table.
+- **Exercise:** find the ten largest orders from Store 2 in the last quarter
+- **Done when:**
+  - All five practice queries run and return sensible results
+  - Alex spots the mistake in a query the coach breaks on purpose
+- **Resources:**
+  - `a` · [SQLBolt lesson 4: Filtering and sorting query results](https://sqlbolt.com/lesson/filtering_sorting_query_results) · lessons 3–4 · free · checked 2026-12-18
+
+#### u2-s3 · Counting and totals with GROUP BY
+
+- **Mode:** learn · **Time:** 90 min · **Skills:** sql
+- **Objective:** use COUNT, SUM, AVG and GROUP BY to summarise
+- **Steps:**
+  1. The coach links GROUP BY to the pivot table Alex already knows.
+  2. SQLBolt lessons 10 and 11.
+  3. Rebuild the u1-s2 pivot table in SQL.
+- **Exercise:** total sales and number of orders per store per month
+- **Done when:**
+  - The SQL totals match the pivot table
+  - Alex explains the difference between WHERE and HAVING
+- **Resources:**
+  - `a` · [SQLBolt lesson 10: Queries with aggregates](https://sqlbolt.com/lesson/select_queries_with_aggregates) · lessons 10–11 · free · checked 2026-12-18
+
+#### u2-s4 · Review: weeks 1–3
+
+- **Mode:** review · **Time:** 60 min · **Skills:** business-questions, data-visualisation, sql
+- **Objective:** recall and apply everything so far without notes
+- **Steps:**
+  1. Recall questions, one at a time.
+  2. One mixed task: question → query → chart.
+- **Exercise:** a made-up manager asks "which store has the most small orders?" Phrase the question, write the query, sketch the chart.
+- **Done when:**
+  - The question is precise and the query runs
+  - Alex names one thing to revisit
+- **Resources:**
+  - `a` · [SQLBolt review: simple SELECT queries](https://sqlbolt.com/lesson/select_queries_review) · whole page · free · checked 2026-12-18
+
+### Unit u3: peak-season practice · weeks 4–8 (light weeks, 3 hours)
+
+**Goal:** keep SQL and charts fresh through December without new topics. In weeks 4–7, repeat u3-s1 and u3-s2 each week. The coach supplies a fresh made-up dataset each time. Week 8 is u3-s3.
+
+#### u3-s1 · SQL drills
+
+- **Mode:** practice · **Time:** 90 min · **Skills:** sql
+- **Objective:** write the queries from u2 faster and with fewer errors
+- **Steps:**
+  1. Five questions on a new made-up dataset.
+  2. One "spot the bug" query.
+- **Exercise:** five queries, timed loosely, without looking at earlier answers
+- **Done when:**
+  - At least four of five are correct first time
+  - The bug is found and explained
+- **Resources:** none needed. The coach supplies the data.
+
+#### u3-s2 · Chart makeovers
+
+- **Mode:** review · **Time:** 90 min · **Skills:** data-visualisation, spreadsheets
+- **Objective:** recall chart choice and decluttering
+- **Steps:**
+  1. Recall questions on u1-s3.
+  2. Make over one cluttered made-up chart.
+- **Exercise:** the makeover, plus a one-sentence title stating the finding
+- **Done when:**
+  - The chart type fits the message
+  - The title states a finding
+- **Resources:** `a` from u1-s3 (library book) if needed
+
+#### u3-s3 · SQL check 1
+
+- **Mode:** assess · **Time:** 60 min · **Skills:** sql
+- **Objective:** show independent single-table SQL on an unseen dataset
+- **Steps:**
+  1. The coach checks u2 and u3 are done.
+  2. Three unfamiliar questions, one at a time, with one follow-up each.
+- **Exercise:** three questions on an unseen made-up dataset (filter, sort, group)
+- **Done when:**
+  - Two of three are correct without help
+  - The coach records an observed SQL level
+- **Resources:** none (no notes during the check)
+
+### Unit u4: cleaning data · weeks 9–11
+
+**Goal:** clean messy data methodically, keep the original, and explain every change.
+
+#### u4-s1 · Spotting problems in a messy export
+
+- **Mode:** learn · **Time:** 90 min · **Skills:** data-cleaning
+- **Objective:** find duplicates, inconsistent labels, text dates and blanks, and decide what to do with each
+- **Steps:**
+  1. The coach explains the "never edit the original" rule and a change log.
+  2. Read the Microsoft guide together and try three of its techniques.
+  3. Find every problem in a small made-up export.
+- **Exercise:** list every problem in a made-up returns export, with a proposed fix for each
+- **Done when:**
+  - At least eight of the ten planted problems are found
+  - Each fix is written in the change log
+- **Resources:**
+  - `a` · [Top ten ways to clean your data](https://support.microsoft.com/en-us/office/top-ten-ways-to-clean-your-data-2844b620-677c-47a7-ac3e-c2e157d1db19) · whole page · free · checked 2026-12-18
+
+#### u4-s2 · Clean a messy returns export
+
+- **Mode:** practice · **Time:** 90 min · **Skills:** data-cleaning, spreadsheets
+- **Objective:** apply the fixes from u4-s1 in a copy, with a change log
+- **Steps:**
+  1. Copy the original.
+  2. Fix store labels, dates and duplicates.
+  3. Check the row count before and after.
+- **Exercise:** produce a clean file and a change log for the made-up export
+- **Done when:**
+  - Row counts are explained (e.g. "removed 14 duplicates")
+  - No mixed date formats remain
+- **Resources:** `a` from u4-s1
+
+#### u4-s3 · Review: SQL and cleaning
+
+- **Mode:** review · **Time:** 45 min · **Skills:** sql, data-cleaning
+- **Objective:** recall u2 and u4-s1 before combining them
+- **Steps:**
+  1. Recall questions, one at a time.
+  2. Explain the change log idea back to the coach.
+- **Exercise:** answer five recall questions without notes
+- **Done when:**
+  - Four of five answered correctly
+- **Resources:** none needed
+
+#### u4-s4 · Cleaning with SQL
+
+- **Mode:** learn · **Time:** 90 min · **Skills:** sql, data-cleaning
+- **Objective:** use TRIM, LOWER, REPLACE and CASE to standardise values in a query
+- **Steps:**
+  1. The coach shows each function on the store-label problem.
+  2. Together: standardise "Store 4", "store4" and "Store 04".
+- **Exercise:** a query that returns one clean store name per row for the whole returns table
+- **Done when:**
+  - Exactly four distinct store names come back
+  - Alex explains why this is safer than editing by hand
+- **Resources:**
+  - `a` · [SQLite built-in scalar functions](https://www.sqlite.org/lang_corefunc.html) · trim(), lower(), replace() · free · checked 2026-12-18
+
+#### u4-s5 · Mini case: why are returns up at Store 3?
+
+- **Mode:** project · **Time:** 90 min · **Skills:** data-cleaning, sql, business-questions, portfolio
+- **Objective:** clean, analyse and explain a small made-up case end to end
+- **Steps:**
+  1. Phrase the question.
+  2. Clean the data (with a change log).
+  3. Query, chart and write a one-page case study using the portfolio template.
+- **Exercise:** the case study itself
+- **Done when:**
+  - The finding is supported by a query and one chart
+  - The change log explains every cleaning step
+- **Resources:** `a` from u4-s1, `a` from u4-s4
+- **Portfolio prompt:** what was the one data problem that would have changed the answer if you'd missed it?
+
+#### u4-s6 · Cleaning check
+
+- **Mode:** assess · **Time:** 60 min · **Skills:** data-cleaning
+- **Objective:** show independent cleaning on an unseen export
+- **Steps:**
+  1. The coach checks u4-s1 to u4-s5 are done.
+  2. One unseen export, one follow-up question.
+- **Exercise:** clean an unseen made-up export and explain three decisions
+- **Done when:**
+  - Eight of ten planted problems handled
+  - The coach records an observed level
+- **Resources:** none (no notes during the check)
+
+#### u4-s7 · Review: phase 1
+
+- **Mode:** review · **Time:** 60 min · **Skills:** sql, data-cleaning, data-visualisation, bi-tool
+- **Objective:** consolidate phase 1 before moving on
+- **Steps:**
+  1. Recall questions across the phase.
+  2. Update the portfolio page from u4-s5.
+- **Exercise:** explain the u4-s5 case study in two minutes
+- **Done when:**
+  - The explanation covers question, method, finding and next step
+- **Resources:** none needed
+
+## Phase 2: Analysis and dashboards · weeks 12–26
+
+*Shortened in this example: only the main sessions are listed. A real plan lists every session, including extra practice and review, with the full detail shown in phase 1.*
+
+| Session | Title | Mode | Time | Skills |
+| --- | --- | --- | --- | --- |
+| u5-s1 | Joining two tables | learn | 90 | sql |
+| u5-s2 | Join practice on store and product tables | practice | 90 | sql |
+| u5-s3 | Five business questions in SQL | project | 90 | sql, business-questions, portfolio |
+| u5-s4 | SQL check 2 | assess | 60 | sql |
+| u5-s5 | Review: SQL | review | 60 | sql |
+| u6-s1 | Averages, medians and outliers | learn | 90 | statistics |
+| u6-s2 | Spread and comparing groups | learn | 90 | statistics |
+| u6-s3 | Statistics on the returns data | practice | 90 | statistics, sql |
+| u6-s4 | Review: statistics | review | 60 | statistics |
+| u7-s1 | Loading and modelling data in Power BI | learn | 90 | bi-tool |
+| u7-s2 | Report design in Power BI | learn | 90 | bi-tool, data-visualisation |
+| u7-s3 | Build a store-chain dashboard | build | 90 | bi-tool, data-visualisation |
+| u7-s4 | Explain the dashboard to a non-specialist | practice | 60 | stakeholder-communication, bi-tool |
+| u7-s5 | Power BI check | assess | 60 | bi-tool |
+
+Main resources for phase 2:
+
+- [SQLBolt lesson 6: Multi-table queries with JOINs](https://sqlbolt.com/lesson/select_queries_with_joins) · free · checked 2026-12-18
+- [OpenIntro Statistics](https://www.openintro.org/book/os/) · chapter 2 "Summarizing data" · free PDF · checked 2026-12-18
+- [Khan Academy: summarizing quantitative data](https://www.khanacademy.org/math/statistics-probability/summarizing-quantitative-data) · free · not checked (the site blocked the automated check)
+- [Design effective reports in Power BI](https://learn.microsoft.com/en-us/training/paths/create-use-analytics-reports-power-bi/) · free · checked 2026-12-18
+
+## Phase 3: Portfolio and applications · weeks 27–42
+
+*Shortened in this example, in the same way as phase 2.*
+
+| Session | Title | Mode | Time | Skills |
+| --- | --- | --- | --- | --- |
+| u8-s1 | Capstone: define the question with a "manager" | project | 90 | business-questions, stakeholder-communication |
+| u8-s2 | Capstone: get and clean the data | project | 90 | data-cleaning, sql |
+| u8-s3 | Capstone: analyse | project | 90 | sql, statistics |
+| u8-s4 | Capstone: dashboard | project | 90 | bi-tool, data-visualisation |
+| u8-s5 | Capstone: write-up and recommendation | project | 90 | stakeholder-communication, portfolio |
+| u8-s6 | Capstone: review with a friend in the field | review | 60 | portfolio |
+| u9-s1 | Case study 1: polish the returns case | build | 90 | portfolio |
+| u9-s2 | Case study 2: the capstone | build | 90 | portfolio |
+| u9-s3 | CV for analyst roles | build | 90 | portfolio |
+| u9-s4 | Review: portfolio | review | 60 | portfolio |
+| u10-s1 | Interview stories from operations | learn | 60 | interviewing |
+| u10-s2 | SQL interview tasks | practice | 90 | sql, interviewing |
+| u10-s3 | Mock interview | assess | 90 | interviewing, sql, stakeholder-communication |
+| u10-s4 | Review: what to keep practising | review | 60 | interviewing |
+
+**Optional stretch (only in good weeks):** Python for analysis. [Kaggle Learn: Python](https://www.kaggle.com/learn/python), then [Kaggle Learn: Pandas](https://www.kaggle.com/learn/pandas), then chapter 5 of [Python for Data Analysis, 3rd edition](https://wesmckinney.com/book/pandas-basics.html) (free online edition). All free, checked 2026-12-18.
+
+## Checkpoints
+
+| After | Checkpoint | Questions |
+| --- | --- | --- |
+| u4 | End of foundations | Is 6 h/week still realistic? Does SQL feel independent yet? Still aiming for September? |
+| u7 | End of analysis | Data Analyst or Reporting Analyst first? Worth taking the Power BI exam? |
+| u9 | Before applying | Are both case studies ready to show? Has the friend reviewed one? |
+
+## Recommended certifications
+
+Ranked by hiring value for entry-level data roles in the Netherlands. Paid exams are scheduled only if Alex agrees.
+
+| ID | Certification | Provider · type | Cost (checked) | Hiring signal | Free preparation | When | Chosen? |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| pl-300 | [Power BI Data Analyst Associate](https://learn.microsoft.com/en-us/credentials/certifications/data-analyst-associate/) | Microsoft · proctored exam | Paid exam. Price shown on the official page by country (checked 2026-12-18) | Named in some BI analyst ads. The strongest signal on this list for the reporting role | All Microsoft Learn preparation is free | Phase 2, after u7 | Decide at the u7 checkpoint |
+| kaggle-learn | [Kaggle Learn course certificates](https://www.kaggle.com/learn) (Intro to SQL, Pandas) | Kaggle · free completion certificate | Free (checked 2026-12-18) | Low: shows initiative and current practice, not proof of skill | The courses themselves | Phase 1–2, alongside u2 and u5 | Yes |
+| google-da | [Google Data Analytics Certificate](https://www.coursera.org/professional-certificates/google-data-analytics) | Google via Coursera · completion certificate | Paid subscription (checked 2026-12-18) | General entry-level signal. Covers ground this plan already covers | This plan's SQL, spreadsheet and dashboard units | — | Not chosen: Alex's budget is 0 |
+
+## Risks and what we'll do about them
+
+| Risk | Plan |
+| --- | --- |
+| December peak season | Weeks 4–8 are light practice weeks with no new topics |
+| Falling behind and giving up | No dates on individual sessions. A missed week moves everything back, nothing is "behind" |
+| Not knowing what's good enough | Every session has "done when" criteria. A friend reviews the capstone |
+
+## Cost summary
+
+- Free resources: SQLBolt, Microsoft Learn, Microsoft Support, SQLite docs, DB Browser for SQLite, Power BI Desktop, OpenIntro Statistics, Khan Academy, Kaggle Learn, Python for Data Analysis (online edition)
+- Owned or library: *Storytelling with Data* (library)
+- Paid, only where agreed: none yet. The PL-300 exam is decided at the u7 checkpoint
+- Free certificates: Kaggle Learn course certificates
+
+## Plan changes
+
+| Date | Change | Why |
+| --- | --- | --- |
+| | | |
+</script>
+
+<script type="text/markdown" id="md-progress">
+# My progress
+
+> Fictional example. The first two weeks of "Alex's" plan.
+
+**Weekly goal:** 6 hours
+
+## Sessions
+
+| Session | Title | Status | Minutes so far | Last worked on | Steps done | Resources used |
+| --- | --- | --- | --- | --- | --- | --- |
+| u1-s1 | From a vague request to an analysis question | done | 55 | 2026-11-10 | 1, 2, 3 | none |
+| u1-s2 | Quick win: a pivot table and a trend chart | done | 100 | 2026-11-14 | 1, 2, 3 | a |
+| u1-s3 | Choosing an effective chart | done | 95 | 2026-11-17 | 1, 2, 3 | a |
+| u1-s4 | First look at Power BI | done | 70 | 2026-11-19 | 1, 2, 3 | a, b |
+| u1-s5 | Set up your portfolio folder | partial | 30 | 2026-11-21 | 1, 2 | none |
+
+## Log
+
+### 2026-11-21 · u1-s5 · Set up your portfolio folder
+- **Result:** partial · **Minutes:** 30
+- **What I did:** Made the folder and the template page.
+- **Key idea (my words):** Every project gets the same six headings so I'm not starting from a blank page each time.
+- **Still unsure about:** How personal the "about me" bit should be.
+- **Next:** Write the about-me paragraph and fill in the quick-win page.
+
+### 2026-11-19 · u1-s4 · First look at Power BI
+- **Result:** done · **Minutes:** 70
+- **What I did:** Installed Power BI Desktop, did the first three units, rebuilt my trend chart and added a store slicer.
+- **Key idea (my words):** It's like a pivot table that stays connected to the data.
+- **Still unsure about:** What a "model" is. The module mentioned it but I skipped that part.
+- **Next:** Portfolio folder on Saturday.
+
+### 2026-11-17 · u1-s3 · Choosing an effective chart
+- **Result:** done · **Minutes:** 45
+- **What I did:** Finished chapter 3 and redid the pie chart as sorted bars.
+- **Key idea (my words):** Pick the chart for the message, then delete anything that doesn't help the message.
+- **Next:** Power BI on Thursday.
+
+### 2026-11-14 · u1-s3 · Choosing an effective chart
+- **Result:** partial · **Minutes:** 50
+- **What I did:** Read chapter 2 and did the redesign with the coach.
+- **Key idea (my words):** Bars for comparing, lines for change over time.
+- **Next:** Chapter 3 and the pie-chart exercise.
+
+### 2026-11-14 · u1-s2 · Quick win: a pivot table and a trend chart
+- **Result:** done · **Minutes:** 100
+- **What I did:** Built the pivot and the line chart. Store 3 fell most in the last quarter.
+- **Key idea (my words):** The chart title should say what happened, not just "Sales by store".
+- **Help received:** The coach pointed out that my pivot total was off because I'd included the header row in the range.
+- **Evidence:** My first title was "Sales 2026". I changed it to "Store 3 sales fell 18% in Q4 while the others held steady".
+
+### 2026-11-10 · u1-s1 · From a vague request to an analysis question
+- **Result:** done · **Minutes:** 55
+- **What I did:** Rewrote three made-up manager requests into precise questions and started my decision log.
+- **Key idea (my words):** "Compared to what?" turns a complaint into a question you can answer.
+- **Still unsure about:** How precise is too precise?
+- **Next:** Pivot table quick win on Saturday.
+
+## Skill ratings
+
+No session has assessed a skill yet. The first check is u3-s3.
+
+| Date | Skill | Level | Basis | What was seen |
+| --- | --- | --- | --- | --- |
+| | | | | |
+
+## Coaching
+
+| Date | Session | Strength | Adjustment | Gap | Drill | Accuracy | Clarity | Structure | Pace | Tone |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 2026-11-17 | u1-s3 | Explained chart choice with a reason, not a rule | Lead with the message before describing the chart | Unsure when a table beats a chart | Take any chart from the news and say in one sentence what it should show | 3 | 3 | 2 | not observed | not observed |
+
+Scores 1–4. Pace and tone are "not observed" because the review was typed.
+
+## Certifications
+
+| ID | Status | Date |
+| --- | --- | --- |
+| pl-300 | planned | 2026-11-06 |
+</script>
+
+<script type="text/markdown" id="md-profile">
+# My profile
+
+> Fictional example. "Alex" is not a real person.
+
+| Stage | Status | Last updated |
+| --- | --- | --- |
+| 1. Roles | done | 2026-11-02 |
+| 2. Resources | done | 2026-11-02 |
+| 3. Skills | done | 2026-11-04 |
+| 4. Gaps | done | 2026-11-04 |
+| 5. Plan | done | 2026-11-06 |
+
+## Background (from CV, optional)
+
+- **CV shared:** yes, pasted as text. File kept: no
+- **Experience summary:** 6 years in retail operations: shift lead, then supervisor for four stores
+- **Achievements with numbers:** cut weekly stock-count time from 5 hours to 2 with a shared spreadsheet; trained 14 new staff on the till and returns process
+- **Tools and methods named:** Excel (formulas, pivot tables), Google Sheets, the store's point-of-sale reports
+- **Certifications and degrees held:** secondary school diploma, food-safety certificate
+- **Languages:** English (fluent), Dutch (conversational)
+
+## 1. Roles
+
+| ID | Role | Level | What the work looks like | Priority |
+| --- | --- | --- | --- | --- |
+| data-analyst | Data Analyst | entry | Answers business questions from sales and operations data, builds weekly reports, explains findings to managers | 1 |
+| reporting-analyst | Reporting / BI Analyst | entry | Builds and maintains dashboards in a BI tool, keeps the numbers trustworthy | 2 |
+
+- **Now:** Retail operations supervisor for 6 years. Runs the weekly sales spreadsheet for four stores and is the person colleagues ask when "the numbers look odd".
+- **Region and work style:** Netherlands, hybrid. Open to remote.
+- **Languages needed:** English for work. Dutch is helpful for some employers (Alex is at conversational level).
+- **Timeline:** apply by September 2027. Flexible by a couple of months, because Alex wants to move before the next contract renewal.
+- **Why this matters (their words):** "I like the part of my job where I figure out why something happened. I want that to be the whole job, not the bit I do after closing."
+- **Success looks like (their words):** "Two solid projects I can talk through in an interview, and an offer for an analyst role."
+- **Constraints:** No study on Sundays (family day). Budget: nothing.
+- **Tried before, and what got in the way:** Started a long online certificate twice. Stopped both times in the busy season, then felt too far behind to restart.
+
+## 2. Resources
+
+- **Hours per week:** 6 in a normal week, 8 in a good week
+- **Usual time slots:** Tuesday evening 90 min, Thursday evening 90 min, Saturday morning 3 hours
+- **Longest focused sitting:** 90 minutes
+- **Busy periods ahead:** December (retail peak season)
+- **Budget:** 0. Employer might pay: no.
+- **Would pay for a certification exam if it helps hiring:** maybe later, once there's a job offer in sight
+- **Already owned or accessible:** *Storytelling with Data* by Cole Nussbaumer Knaflic (2015), borrowed from the library, not started
+- **Library access:** public library card with an e-book app
+- **Equipment:** Windows laptop, can install software. Android phone.
+- **Tools they already know:** Excel (formulas, filters, basic pivot tables), Google Sheets
+- **Assistant used, and whether it can browse the web:** desktop AI assistant with file access and web browsing
+- **Learns best by:** doing a real-looking task, short videos, being asked questions
+- **Doesn't work for them:** long reading without exercises, courses with no clear end
+- **Teaching language and level:** English, plain language, define jargon once
+- **Accessibility needs:** none mentioned
+- **Support people and communities:** a friend who works as a data analyst (can review one project)
+- **Where they can practise with made-up data:** home laptop
+
+## 3. Skills
+
+Scale: 0 New · 1 Aware · 2 Guided · 3 Independent · 4 Expert. Importance: 1 nice to have · 2 important · 3 essential.
+
+| ID | Skill | Area | Roles | Needed | Importance | Self | Observed | Current | Basis |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| spreadsheets | Spreadsheets (formulas, pivot tables) | tools | both | 3 | 3 | 3 | 3 | 3 | observed |
+| sql | SQL queries | core | both | 3 | 3 | 1 | 1 | 1 | observed |
+| data-cleaning | Cleaning and preparing data | core | both | 3 | 3 | 2 | 1 | 1 | observed |
+| data-visualisation | Choosing and building clear charts | core | both | 3 | 3 | 2 | 2 | 2 | observed |
+| bi-tool | A BI tool (Power BI) | tools | reporting-analyst | 2 | 3 | 0 | | 0 | self |
+| statistics | Descriptive statistics | core | data-analyst | 2 | 2 | 1 | 1 | 1 | observed |
+| python | Python for data analysis | tools | data-analyst | 2 | 1 | 0 | | 0 | self |
+| business-questions | Turning a vague request into an analysis question | professional | both | 3 | 3 | 3 | 3 | 3 | observed |
+| stakeholder-communication | Explaining findings to non-specialists | professional | both | 3 | 2 | 3 | 3 | 3 | observed |
+| retail-domain | Retail operations knowledge | domain | both | 2 | 1 | 4 | 3 | 3 | observed |
+| portfolio | Portfolio of case studies | career | both | 2 | 3 | 0 | | 0 | self |
+| interviewing | Analyst interviews | career | both | 2 | 2 | 1 | 2 | 2 | observed |
+
+### Probes
+
+| Skill | Question (made-up scenario) | What they showed | Level |
+| --- | --- | --- | --- |
+| spreadsheets | A sheet of 2,000 sales rows: total sales per store per month? | Described a pivot table straight away, mentioned checking for blank store names | 3 |
+| spreadsheets | A formula shows #N/A for some stores. What do you check? | Checked lookup ranges and spelling differences, suggested IFERROR only after finding the cause | 3 |
+| sql | In words, how would you get orders over 50 from a table called `orders`? | Knew SELECT and WHERE from saved reports at work, unsure how to count per store | 1 |
+| sql | What does GROUP BY do? | Didn't know | 1 |
+| data-cleaning | A column has "Store 4", "store4" and "Store 04". What do you do? | Would fix by hand. Didn't think about checking the rest of the file or keeping the original | 1 |
+| data-cleaning | Dates arrive as text in two formats. What's the risk? | Spotted that months and days could be swapped, no method to fix it | 1 |
+| data-visualisation | Show sales for 12 months across 4 stores: which chart? | Line chart, one line per store. Good reason. Would add every label (clutter) | 2 |
+| data-visualisation | A pie chart with 9 slices: what would you change? | Said it's hard to read and suggested sorted bars, but wasn't sure why | 2 |
+| statistics | When would the average sale mislead you? | Mentioned one very large order. Didn't know the median as the alternative | 1 |
+| business-questions | Manager says "sales are down, find out why". Your first three steps? | Asked which stores, which period, compared to what. Proposed splitting by category | 3 |
+| business-questions | Two managers want different numbers by Friday. What do you do? | Clarified the decision each one is making, proposed one shared definition | 3 |
+| retail-domain | Why might footfall rise while sales fall? | Gave four plausible causes (stock gaps, pricing, queue times, browsing season) | 3 |
+| stakeholder-communication | Explain a 10% drop to the store manager in 30 seconds | Clear and calm, led with the cause, offered a next step | 3 |
+| interviewing | Tell me about a time you solved a problem with data | Good story, but rambled and had no clear result | 2 |
+
+### Transferable strengths
+
+- The person colleagues bring "odd numbers" to: an instinct for data quality → data cleaning, business questions
+- Explains problems to store managers under pressure → stakeholder communication
+- Runs weekly reporting for four stores → spreadsheets, retail domain
+
+## 4. Gaps
+
+Score = importance × (needed − current).
+
+| Rank | Skill | Gap | Importance | Score | Basis | Their view |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | sql | 2 | 3 | 6 | observed | Moved to first: "it's in every ad I've looked at" |
+| 2 | data-cleaning | 2 | 3 | 6 | observed | Agrees. Surprised, but "that's the probe I struggled with" |
+| 3 | bi-tool | 2 | 3 | 6 | self | Chose Power BI because the laptop runs Windows |
+| 4 | portfolio | 2 | 3 | 6 | self | Nervous about it, wants it to start early |
+| 5 | data-visualisation | 1 | 3 | 3 | observed | Quick win |
+| 6 | statistics | 1 | 2 | 2 | observed | Fine with "just what analysts actually use" |
+| 7 | python | 2 | 1 | 2 | self | Optional stretch, only if time allows |
+| 8 | interviewing | 0 | 2 | 0 | observed | Wants practice anyway near the end |
+
+- **Strengths to build on:** spreadsheets, business questions, stakeholder communication, retail knowledge (all observed). These become the interview story: "an operations person who already thinks like an analyst".
+- **Quick wins:** data visualisation (one level, essential)
+- **Long poles:** SQL, data cleaning, Power BI, portfolio
+- **Risks and what we'll do about them:**
+  - December peak season → five lighter weeks at 3 hours, with practice and review only and no new topics.
+  - Falling behind and giving up (happened twice) → the plan has no deadlines per session. A missed week moves everything back, it isn't "behind".
+  - Unsure what's good enough → each session has "done when" criteria. The friend reviews project 1.
+- **Feasibility:** about 225 hours needed (sessions plus reading and exercises), about 235 available by the end of August 2027 (37 normal weeks at 6 h, plus 5 lighter weeks at 3 h). Verdict: tight. Decision: Python becomes an optional stretch outside the core plan. Interview practice is kept short.
+
+## 5. Plan
+
+- **Plan accepted on:** 2026-11-06
+- The plan itself is in `plan.md`.
+
+## Settings
+
+- **Weekly goal:** 6 hours
+- **Session notes:** off
+- **Review and coaching:** on (typed, so pace and tone are not observed)
+- **Certification tracking:** on
+- **Job-market examples:** off
+
+## Corrections
+
+| Date | What changed | Why |
+| --- | --- | --- |
+| 2026-11-04 | SQL moved above data cleaning in the gap ranking | Alex: SQL appears in every ad they have seen |
+</script>
+<!-- ===== End of content ===== -->
+
+<script>
+(function () {
+  "use strict";
+
+  function escapeHtml(text) {
+    return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  function safeUrl(url) {
+    var trimmed = url.trim();
+    if (/^(https?:\/\/|#|mailto:)/i.test(trimmed)) return trimmed;
+    if (!/^[a-z][a-z0-9+.-]*:/i.test(trimmed)) return trimmed; // relative link, e.g. plan.md
+    return null;
+  }
+
+  // Inline formatting on already-escaped text.
+  function inline(text) {
+    var codes = [];
+    text = text.replace(/`([^`]+)`/g, function (_, c) { codes.push(c); return "\u0000" + (codes.length - 1) + "\u0000"; });
+    text = text.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, function (whole, label, url) {
+      var href = safeUrl(url.replace(/&amp;/g, "&"));
+      if (!href) return label;
+      var external = /^https?:/i.test(href);
+      return '<a href="' + escapeHtml(href) + '"' + (external ? ' target="_blank" rel="noopener noreferrer"' : "") + ">" + label + "</a>";
+    });
+    text = text.replace(/(^|[\s(])(https?:\/\/[^\s<)]+)/g, function (_, pre, url) {
+      return pre + '<a href="' + url + '" target="_blank" rel="noopener noreferrer">' + url + "</a>";
+    });
+    text = text.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+    text = text.replace(/(^|[^*])\*([^*\s][^*]*)\*/g, "$1<em>$2</em>");
+    text = text.replace(/\u0000(\d+)\u0000/g, function (_, i) { return "<code>" + codes[+i] + "</code>"; });
+    return text;
+  }
+
+  function splitRow(line) {
+    var row = line.trim().replace(/^\|/, "").replace(/\|$/, "");
+    return row.split("|").map(function (cell) { return cell.trim(); });
+  }
+
+  function render(markdown) {
+    var source = markdown.replace(/<!--[\s\S]*?-->/g, "").replace(/\r\n?/g, "\n");
+    var lines = escapeHtml(source).split("\n");
+    var html = [];
+    var i = 0;
+    var paragraph = [];
+
+    function flushParagraph() {
+      if (paragraph.length) { html.push("<p>" + inline(paragraph.join(" ")) + "</p>"); paragraph = []; }
+    }
+
+    while (i < lines.length) {
+      var line = lines[i];
+
+      if (/^```/.test(line)) {
+        flushParagraph();
+        var code = [];
+        i++;
+        while (i < lines.length && !/^```/.test(lines[i])) { code.push(lines[i]); i++; }
+        html.push("<pre><code>" + code.join("\n") + "</code></pre>");
+        i++;
+        continue;
+      }
+      if (/^\s*$/.test(line)) { flushParagraph(); i++; continue; }
+
+      var heading = /^(#{1,4})\s+(.*)$/.exec(line);
+      if (heading) {
+        flushParagraph();
+        var level = heading[1].length;
+        html.push("<h" + level + ">" + inline(heading[2]) + "</h" + level + ">");
+        i++;
+        continue;
+      }
+      if (/^\s*(-{3,}|\*{3,})\s*$/.test(line)) { flushParagraph(); html.push("<hr>"); i++; continue; }
+
+      if (/^\s*\|/.test(line) && i + 1 < lines.length && /^\s*\|?\s*:?-{3,}/.test(lines[i + 1])) {
+        flushParagraph();
+        var head = splitRow(line);
+        i += 2;
+        var rows = [];
+        while (i < lines.length && /^\s*\|/.test(lines[i])) { rows.push(splitRow(lines[i])); i++; }
+        var table = "<div class=\"table-wrap\"><table><thead><tr>" +
+          head.map(function (c) { return "<th>" + inline(c) + "</th>"; }).join("") + "</tr></thead><tbody>";
+        rows.forEach(function (r) {
+          if (r.every(function (c) { return c === ""; })) return;
+          table += "<tr>" + head.map(function (_, k) { return "<td>" + inline(r[k] || "") + "</td>"; }).join("") + "</tr>";
+        });
+        html.push(table + "</tbody></table></div>");
+        continue;
+      }
+
+      if (/^&gt;\s?/.test(line)) {
+        flushParagraph();
+        var quote = [];
+        while (i < lines.length && /^&gt;\s?/.test(lines[i])) { quote.push(lines[i].replace(/^&gt;\s?/, "")); i++; }
+        html.push("<blockquote>" + render(quote.join("\n").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"')) + "</blockquote>");
+        continue;
+      }
+
+      var listMatch = /^(\s*)([-*]|\d+\.)\s+/.exec(line);
+      if (listMatch) {
+        flushParagraph();
+        html.push(renderList());
+        continue;
+      }
+
+      paragraph.push(line.trim());
+      i++;
+    }
+    flushParagraph();
+    return html.join("\n");
+
+    function renderList() {
+      var baseIndent = /^(\s*)/.exec(lines[i])[1].length;
+      var ordered = /^\s*\d+\./.test(lines[i]);
+      var out = ordered ? "<ol>" : "<ul>";
+      while (i < lines.length) {
+        var m = /^(\s*)([-*]|\d+\.)\s+(.*)$/.exec(lines[i]);
+        if (!m) {
+          if (/^\s+\S/.test(lines[i]) && out.slice(-5) === "</li>") {
+            out = out.slice(0, -5) + " " + inline(lines[i].trim()) + "</li>";
+            i++;
+            continue;
+          }
+          break;
+        }
+        var indent = m[1].length;
+        if (indent < baseIndent) break;
+        if (indent > baseIndent) {
+          out = out.replace(/<\/li>$/, "") + renderList() + "</li>";
+          continue;
+        }
+        var text = m[3];
+        var task = /^\[( |x|X)\]\s+(.*)$/.exec(text);
+        if (task) {
+          out += '<li class="task">' + (task[1] === " " ? "☐ " : "☑ ") + inline(task[2]) + "</li>";
+        } else {
+          out += "<li>" + inline(text) + "</li>";
+        }
+        i++;
+      }
+      return out + (ordered ? "</ol>" : "</ul>");
+    }
+  }
+
+  function text(id) {
+    var node = document.getElementById(id);
+    return node ? node.textContent : "";
+  }
+
+  var meta = {};
+  text("md-meta").split("\n").forEach(function (line) {
+    var m = /^\s*([A-Za-z]+):\s*(.*)$/.exec(line);
+    if (m) meta[m[1].toLowerCase()] = m[2].trim();
+  });
+  if (meta.title) {
+    document.getElementById("title").textContent = meta.title;
+    document.title = meta.title;
+  }
+  if (meta.updated && meta.updated !== "(date)") {
+    document.getElementById("updated").textContent = "Last updated " + meta.updated;
+  }
+
+  ["next", "plan", "progress", "profile"].forEach(function (name) {
+    var md = text("md-" + name).trim();
+    var panel = document.getElementById("panel-" + name);
+    panel.innerHTML = md ? render(md) : '<p class="empty">Nothing here yet. Your assistant fills this in as you go.</p>';
+  });
+
+  var buttons = Array.prototype.slice.call(document.querySelectorAll("nav button"));
+  function show(name) {
+    buttons.forEach(function (b) {
+      var on = b.getAttribute("data-tab") === name;
+      b.setAttribute("aria-selected", on ? "true" : "false");
+      document.getElementById("panel-" + b.getAttribute("data-tab")).hidden = !on;
+    });
+    if (history.replaceState) history.replaceState(null, "", "#" + name);
+  }
+  buttons.forEach(function (b) { b.addEventListener("click", function () { show(b.getAttribute("data-tab")); }); });
+  var start = (location.hash || "").slice(1);
+  if (["next", "plan", "progress", "profile"].indexOf(start) >= 0) show(start);
+})();
+</script>
+</body>
+</html>

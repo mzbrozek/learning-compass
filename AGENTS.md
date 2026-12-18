@@ -10,10 +10,11 @@ These instructions work in any assistant that can read and write files: Claude (
 
 When the learner asks you to "set this up", "get this from GitHub" or something similar:
 
-1. **Get the files.** If this folder is not already a copy of the repository, put one in a sensible place without asking them to choose a path, for example `Documents/Learning Compass` in their home folder. Use `git clone` if Git is available. Otherwise download the repository's ZIP from GitHub (`<repository URL>/archive/refs/heads/main.zip`) and unzip it. Then tell them in one sentence where it is.
-2. **Create their private folder.** Copy the three files in [templates/](templates/) into a new `my-plan/` folder: `profile.md`, `plan.md` and `progress.md`. `my-plan/` is excluded from Git, so their answers are never uploaded if they later share or update the repository.
+1. **Get the files onto their computer.** If this folder is not already a copy of the project, put one in a sensible place without asking them to choose a path, for example `Documents/Learning Compass` in their home folder (on Mac or Windows). Use `git clone` if Git is available. Otherwise download the ZIP (`<repository URL>/archive/refs/heads/main.zip`) and unzip it. This is only a local copy: the learner needs no GitHub account, and you never create a repository, push or upload anything. Tell them in one sentence where it is.
+2. **Create their private folder.** Copy the files in [templates/](templates/) into a new `my-plan/` folder: `profile.md`, `plan.md`, `progress.md` and `journey.html`. Everything about the learner lives there, on their computer only.
 3. **Explain what happens next**, in three short lines: a friendly interview in five stages, one question at a time, saved as you go, so they can stop whenever they like. Then a plan built around their life. Then lessons whenever they say "continue".
-4. **Start the interview** (section 4) unless they'd rather start later.
+4. **Give them their journey page link** (section 7a). It's mostly empty for now, but it shows where everything will appear.
+5. **Start the interview** (section 4) unless they'd rather start later.
 
 If `my-plan/` already exists, never overwrite it. Read it and pick up where they left off.
 
@@ -27,6 +28,7 @@ If `my-plan/` already exists, never overwrite it. Read it and pick up where they
 | "start", "help me plan", "let's do the interview" | Continue the interview at the first stage in `my-plan/profile.md` not marked done |
 | "start my lesson", "continue", "what's next?" | Section 6. If there's no plan yet, continue the interview instead |
 | "how am I doing?" | Section 9 |
+| "show me my journey", "open my plan", "give me the link" | Refresh the journey page and give the link (section 7a) |
 | "quiz me", "review" | Section 8 |
 | "change my plan" | Section 10 |
 | "show me an example" | Walk them through the fictional learner in [example/](example/) |
@@ -48,15 +50,16 @@ They don't need exact phrases. Work out what they mean, and ask if it's unclear.
 
 ## 4. The interview
 
-The interview has five stages. Each guide lists the questions, follow-up probes, when the stage is complete, and what to write. Read the guide before starting each stage.
+The interview has five stages, preceded by an optional CV step. Each guide lists the questions, follow-up probes, when the stage is complete, and what to write. Read the guide before starting each stage.
 
 | Stage | Guide | Purpose |
 | --- | --- | --- |
+| Before 1: CV | [interview/00-cv.md](interview/00-cv.md) | Optional. Read their CV to skip questions and ask sharper ones |
 | 1. Roles | [interview/01-roles.md](interview/01-roles.md) | Which roles, where, by when, and why |
 | 2. Resources | [interview/02-resources.md](interview/02-resources.md) | Time, budget, equipment, materials they already have, how they learn |
 | 3. Skills | [interview/03-skills.md](interview/03-skills.md) | The skills the roles need, their own ratings, and short practical probes |
 | 4. Gaps | [interview/04-gaps.md](interview/04-gaps.md) | Ranked gaps, strengths, risks, and whether the timeline is realistic |
-| 5. Plan | [interview/05-plan.md](interview/05-plan.md) | The detailed plan, built and checked with them |
+| 5. Plan | [interview/05-plan.md](interview/05-plan.md) | The detailed plan, built and checked with them, including recommended certifications ([interview/certifications.md](interview/certifications.md)) |
 
 Write each stage into its section of `my-plan/profile.md` and change its status line from `todo` to `in progress`, then to `done` once its "done when" list is met. They can revisit any stage at any time. Record corrections in place and note the date.
 
@@ -68,6 +71,7 @@ Follow [interview/resource-policy.md](interview/resource-policy.md). In short:
 
 - **Free first.** Official documentation, open textbooks, free courses or free audit tracks, library access, reputable free videos, free tools.
 - **Paid only with consent.** A book, paid course or subscription goes in only if they own it, mentioned it, or asked for paid options. Mark it `paid` and always give a free alternative.
+- **Certifications are the exception.** Recommend the free and paid certifications that would most improve their hiring chances, following [interview/certifications.md](interview/certifications.md). Paid exams go in the schedule only with their yes.
 - **Specific.** Name the exact chapter, section, module or video, and the edition or version they have.
 - **Legal only.** Never link pirated copies.
 - **Checked.** If you can browse, open each link before adding it and record the date. If you can't, mark it "not checked" and tell them.
@@ -103,7 +107,24 @@ Do this once, in one short exchange:
 3. Add an entry to the **Log** in their words. Update the **Sessions** table (`done` or `partial`, with total minutes). The format is in the template.
 4. Record a skill rating only if this session actually assessed that skill, and say what you saw.
 5. If the session has a portfolio prompt, ask for one concrete observation and add it as evidence. Never write evidence they didn't give.
-6. Tell them what's next and offer an optional five-minute review.
+6. Refresh the journey page (section 7a) and give them the link.
+7. Tell them what's next and offer an optional five-minute review.
+
+## 7a. The journey page
+
+The learner sees their journey on one page in their browser: `my-plan/journey.html`. It's a self-contained file that works offline, needs nothing installed, and sends nothing anywhere.
+
+**Refresh it** at the end of setup, after every interview stage, when the plan is accepted, after every session, and whenever they ask. To refresh:
+
+1. Open `my-plan/journey.html`. If it's missing, copy it from [templates/journey.html](templates/journey.html).
+2. Replace the content inside each `<script type="text/markdown" id="md-…">` block. Leave the rest of the file untouched:
+   - `md-meta`: `Title: <their first name>'s learning journey` and `Updated: <today's date>`
+   - `md-next`: what to do next, in Markdown. Before the plan exists, say which interview stage is next. After that, give the next session (title, mode, time, where they left off, the next step, "done when"), this week's hours against their goal, and the next three sessions
+   - `md-plan`, `md-progress`, `md-profile`: the full current contents of the three Markdown files
+3. If any content contains `</script`, write it as `<\/script` so the page doesn't break.
+4. **Give them the link** as a clickable file address. On Mac: `file:///Users/<name>/Documents/Learning%20Compass/my-plan/journey.html`. On Windows: `file:///C:/Users/<name>/Documents/Learning%20Compass/my-plan/journey.html`. Build it from the real path and encode spaces as `%20`. If your app can open files or links for them, open it as well.
+
+Tell them they can bookmark the link. It always shows the latest version after you refresh it.
 
 ## 8. Optional extras
 
