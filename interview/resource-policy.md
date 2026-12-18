@@ -17,7 +17,7 @@ The learner's money and time are limited. Choose resources that are free, legal,
 - **Specific, not generic.** Point to a chapter, section, module, lesson or timestamp. "Read chapter 3, sections 3.1 to 3.4" is good. "Read this book" is not.
 - **Legal only.** Never link pirated books or courses, unofficial uploads, or sites that bypass paywalls.
 - **Current.** Prefer material updated recently for fast-moving fields. Name the version where it matters (software version, exam version, edition).
-- **Checked.** If you can browse, open each link and confirm it works and matches its description. Record the date in `checked`. If you can't, set `checked` to `null` and tell the learner.
+- **Checked.** If you can browse, open each link and confirm it works and matches its description. Put the date of your check in the course's `meta.checked`. If you couldn't open a link, write "not checked" at the end of that resource's `section` and tell the learner which ones.
 - **Matched to the learner.** Language, reading level, accessibility (captions, transcripts, screen-reader friendly), device, and preferred format from stage 2.
 - **One primary resource per session**, with at most one alternative. Too many links paralyse.
 - **Practice beats passive.** Prefer resources with exercises, interactive lessons or projects for skills the learner must perform.
@@ -31,7 +31,7 @@ A paid resource may appear only if one of these is true, and the plan records wh
 - the learner named it or asked about it
 - the learner asked for paid options, and this one is clearly worth the money
 
-Every `paid` resource has a `free_alternative`, even an imperfect one. Never imply that a paid course or certification is required unless an employer or regulator truly demands it. In that case, cite where that requirement comes from.
+Every lesson with a `paid` resource also lists a free one (`free`, `free-audit`, `library` or `owned`) in its `readings`, even an imperfect alternative. The checker warns if it doesn't. Never imply that a paid course or certification is required unless an employer or regulator truly demands it. In that case, cite where that requirement comes from.
 
 ## Certifications
 

@@ -37,4 +37,4 @@ Reflect back a three-line summary and ask them to correct it before saving.
 
 ## Write it down
 
-Fill in **1. Roles** in `my-plan/profile.md`. Give each target role a short ID in lowercase with hyphens (e.g. `data-analyst`). Later stages and the plan use it. Record motivation and success in the learner's own words. Then set the stage status to `done` and tell them it's saved.
+Fill in **1. Roles** in `my-plan/profile.md`. Give each target role a short ID: one lowercase word, no dashes, up to 16 characters (e.g. `analyst`, `designer`). Later stages and the plan use it. Record motivation and success in the learner's own words. Then set the stage status to `done` and tell them it's saved.

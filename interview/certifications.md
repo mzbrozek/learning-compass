@@ -18,7 +18,7 @@ Then pick **3 to 6 in total**, at least one of them free, ranked by hiring value
 
 ## For each recommendation, record
 
-- **Name, provider and level**, with the official link (checked, with date)
+- **Name, provider and level**, with the official link in `links` (the date you checked goes in the course's `meta.checked`)
 - **Cost:** exam price in local currency if known, whether free preparation exists, any free vouchers or discounts (students, unemployed people, events). Check the official page. Prices change
 - **Hiring signal:** why it helps. Name the evidence (e.g. "named in 4 of 6 saved ads", "the vendor's partner programme requires it", "regulator requires it") or say plainly "general signal, not often named in ads"
 - **Prerequisites and effort:** experience required, rough study hours, exam format
@@ -40,7 +40,7 @@ Show the shortlist as a table, best value first, and ask:
 
 > "Which of these would you like in your plan? Paid exams only go in if you say yes. I've included free preparation for every one."
 
-Record their choices. Paid exams that are chosen go in the **Certifications** table of the plan with a target date range and preparation sessions. Ones that weren't chosen stay listed as "not chosen", with the reason, so they can revisit them later. Studying never proves an award. The learner tells you when they've received it.
+Record their choices. Chosen ones go in the course's `credentials`, with study blocks in `certLessons` and a target date range in `detail`. Ones that weren't chosen stay in `credentials` with "Not chosen: <reason>" at the start of `detail`, so they can revisit them later. Studying never proves an award. The learner tells you when they've received it.
 
 ## Never
 

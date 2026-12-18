@@ -11,7 +11,16 @@ from .config import COURSE_FILE, JOBS_FILE, SETTINGS_FILE, settings
 ID = r'[a-z0-9][a-z0-9-]{1,40}'
 MODES = set('ABCHOWRX')
 KINDS = {'personal', 'pilot', 'work', 'writing', 'extra', 'exam'}
-TYPES = {'', 'lab', 'commands', 'publish', 'assessment', 'interview', 'cv', 'benchmark'}
+TYPES = {'', 'assessment'}
+TOP = {'meta', 'units', 'stages', 'lessons', 'focus', 'resources', 'roles', 'journey', 'skills', 'credentials',
+       'certLessons', 'lab', 'voice', 'guide', 'delivery', 'milestones', 'links', 'prompts', 'routes', 'requests',
+       'foundationSections'}
+LESSON_KEYS = {'id', 'title', 'unit', 'mode', 'minutes', 'task', 'steps', 'success', 'kind', 'type', 'readings',
+               'practises', 'learnFirst', 'related', 'intro', 'tip', 'terms', 'sample', 'sampleLabel', 'sampleNote',
+               'sampleFirst', 'how', 'delivery', 'verification', 'career', 'voice', 'recall', 'assignment', 'prep',
+               'refs', 'credential', 'readingNote', 'relatedTitle', 'platform', 'platformLinks', 'line', 'goal',
+               'helpers', 'sources', 'day'}
+FREE = {'free', 'free-audit', 'library', 'owned'}
 ICONS = {'BriefcaseBusiness', 'Code', 'CodeXml', 'Network', 'ChartLine', 'Users', 'Compass', 'Award', 'BookOpen',
          'Route', 'Layers3', 'ShieldCheck', 'MessagesSquare', 'BrainCircuit', 'Waypoints', 'Settings', 'FileText'}
 RESOURCE_KINDS = {'Book', 'Guide', 'Video', 'Course', 'Paper', 'Tool', 'Credential'}
@@ -48,6 +57,13 @@ def check():
         return 1
     lessons = c.get('lessons') or []
     cert_lessons = c.get('certLessons') or []
+    for key in sorted(set(c) - TOP):
+        warn('"' + key + '" is not a course field, so the dashboard ignores it. See templates/course-format.md.')
+    meta = c.get('meta') or {}
+    longest = meta.get('maxMinutes')
+    if longest is not None and (type(longest) is not int or not 15 <= longest <= 600):
+        err('meta.maxMinutes must be a whole number of minutes from 15 to 600: the longest the learner can focus.')
+        longest = None
     if not lessons:
         err('lessons: add at least one lesson.')
     ids = []
@@ -76,10 +92,19 @@ def check():
         for key in ('steps', 'readings', 'related', 'learnFirst', 'helpers'):
             if key in s and not isinstance(s[key], list):
                 err(where + ': "' + key + '" must be a list.')
+        if isinstance(s, dict):
+            for key in sorted(set(s) - LESSON_KEYS):
+                warn(where + ': "' + key + '" is not a lesson field, so the dashboard ignores it.')
         if len(s.get('steps', [])) > 10:
             err(where + ': keep to 10 steps or fewer.')
-        if s.get('kind') not in ('work',) and s in lessons and not s.get('steps'):
-            warn(where + ': add two to five steps so the learner knows what to do.')
+        if s.get('kind') not in ('work',) and s in lessons and len(s.get('steps') or []) < 2:
+            warn(where + ': add two to six steps so the learner knows what to do.')
+        elif len(s.get('steps') or []) > 6:
+            warn(where + ': ' + str(len(s['steps'])) + ' steps. Keep to six or split the lesson.')
+        if s in lessons and longest and type(s.get('minutes')) is int and s['minutes'] > longest:
+            warn(where + ': ' + str(s['minutes']) + ' minutes is longer than meta.maxMinutes (' + str(longest) + '). Split it.')
+        if s in lessons and s.get('mode') in ('A', 'H') and not s.get('learnFirst'):
+            warn(where + ': independent work and assessments need "learnFirst", the lessons that teach it.')
         if s in lessons and not s.get('success') and s.get('kind') != 'work':
             warn(where + ': add "success", a check the learner can see for themselves.')
     dupes = {i for i in ids if ids.count(i) > 1}
@@ -95,6 +120,9 @@ def check():
         for ref in s.get('readings', []):
             if ref not in resources:
                 err('lesson ' + s.get('id', '?') + ': reading ' + str(ref) + ' is not in resources.')
+        costs = [resources[r].get('cost', 'free') for r in s.get('readings', []) if isinstance(resources.get(r), dict)]
+        if 'paid' in costs and not FREE & set(costs):
+            warn('lesson ' + s.get('id', '?') + ': a paid reading needs a free alternative in the same lesson.')
         for item in s.get('career', []):
             if item.get('role') not in (c.get('roles') or {}):
                 err('lesson ' + s.get('id', '?') + ': career role ' + str(item.get('role')) + ' is not in roles.')
@@ -146,12 +174,14 @@ def check():
         err('roles: give one to three target roles.')
     for code, r in roles.items():
         if not re.fullmatch(r'[a-z][a-z0-9]{1,15}', code):
-            err('role ' + code + ': key must be short lowercase letters, like analyst.')
+            err('role ' + code + ': key must be one short word: lowercase letters and digits, no dashes, up to 16 characters, like analyst.')
         for key in ('name', 'goal', 'gap'):
             if not r.get(key):
                 err('role ' + code + ': add "' + key + '".')
         if r.get('icon') and r['icon'] not in ICONS:
             warn('role ' + code + ': icon ' + r['icon'] + ' is not one of ' + ', '.join(sorted(ICONS)) + '. A default is used.')
+        if not 3 <= len(r.get('milestones', [])) <= 6:
+            warn('role ' + code + ': give 3 to 6 milestones that produce evidence employers can see.')
         for m in r.get('milestones', []):
             if m.get('key') not in known:
                 err('role ' + code + ': milestone ' + str(m.get('key')) + ' is not a lesson.')
@@ -231,6 +261,9 @@ def check():
     if errors:
         print(str(len(errors)) + ' error(s). Fix them, then run this check again.')
         return 1
-    print('Course looks good · ' + str(len(lessons)) + ' lessons · ' + str(round(hours)) + ' hours of personal study · '
-          + str(len(warnings)) + ' warning(s).')
+    weekly = meta.get('weeklyHours') or [8, 10]
+    weeks = hours / weekly[0] if isinstance(weekly, list) and weekly and isinstance(weekly[0], (int, float)) and weekly[0] > 0 else 0
+    print('Course looks good · ' + str(len(lessons)) + ' lessons · ' + str(round(hours)) + ' hours of personal study'
+          + (' · about ' + str(round(weeks)) + ' weeks at ' + str(weekly[0]) + ' hours a week' if weeks else '')
+          + ' · ' + str(len(warnings)) + ' warning(s).')
     return 0

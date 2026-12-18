@@ -71,7 +71,7 @@ Ask: "What are you known for being good at, at work or outside it?" Map those st
 
 Fill in **3. Skills** in `my-plan/profile.md`. Save after each skill area, not only at the end.
 
-- One row per skill: an ID in lowercase with hyphens, the name, area, which target roles need it, the level needed, importance, the self-rating, the observed level (blank if not probed), and the **current** level with its basis. The current level is the observed level if there is one, otherwise the self-rating.
+- One row per skill: a number (1, 2, 3 … in order, as the course file uses), the name, area, which target roles need it, the level needed, importance, the self-rating, the observed level (blank if not probed), and the **current** level with its basis. The current level is the observed level if there is one, otherwise the self-rating.
 - One row per probe: the made-up scenario, a one-line summary of what they showed, and the level it suggests.
 - List transferable strengths underneath.
 

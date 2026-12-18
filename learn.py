@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Learning Compass: daily commands for your AI assistant and the local dashboard. Standard library only."""
 import argparse
+import datetime
 import json
 import sys
 import re
@@ -154,6 +155,15 @@ def main():
                 print(k,s['title'],s['minutes'],'min')
     elif a.cmd=='status':
         state=storage.public()
+        route=COURSE['routes'][state['route']]
+        done=sum(state['status'].get(i)=='done' for i in route)
+        today=datetime.date.fromisoformat(state['today'])
+        monday=(today-datetime.timedelta(days=today.weekday())).isoformat()
+        week=sum(e.get('minutes',0) for e in state['entries']
+                 if e.get('day','')>=monday and e.get('kind') in ('pilot','personal','other','credential'))
+        print(f"Progress · {done} of {len(route)} lessons on the {state['route']} route · "
+              f"{round(week/60,1):g} of {round(state['target']/60,1):g} hours this week · next {state['current']} · "
+              f"http://127.0.0.1:{PORT}/#lesson/{state['current']}")
         print(json.dumps(dict(next=state['current'],route=state['route'],checkpoint=checkpoint(state,state['current']),
             sessions=len(state['entries']),completed=sum(state['status'].get(i)=='done' for i in COURSE['routes'][state['route']]),
             studyBlocks=sum(state['status'].get(i['id'])=='done' for i in COURSE['certLessons']),

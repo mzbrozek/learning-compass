@@ -14,7 +14,7 @@ Every learner gets the same dashboard, with the same look and the same features.
 2. **The learner's plan lives only in `my-plan/`:** `profile.md` (interview notes), `course.json` (the course, in the format of [templates/course-format.md](templates/course-format.md)), `settings.json` and, optionally, `jobs.json`. The app writes `my-plan/data/` and `my-plan/notes/` itself.
 3. **Change the course only by editing `my-plan/course.json`, then run `python3 -B learn.py check`.** Fix every error before you say anything is ready. Then run `python3 -B learn.py open --restart` so the dashboard shows the change.
 4. **Record progress only with `learn.py` commands** (section 7). Never edit `my-plan/data/` by hand.
-5. **Run commands from the project folder** with the Mac's own Python: `python3 -B learn.py …`. Use no other packages. Nothing needs installing beyond Python 3.
+5. **Run commands from the project folder** exactly as written: `python3 -B learn.py …`. Any Python 3.9 or newer works. Use no other packages. Nothing needs installing beyond Python 3.
 6. **The dashboard address is always `http://127.0.0.1:48780/`** (a lesson: `http://127.0.0.1:48780/#lesson/ID`). Give the learner that link, never a file path.
 
 ## 1. Setup
@@ -24,10 +24,12 @@ When the learner asks you to "set this up", "get this from GitHub" or similar:
 1. **Get the files onto their Mac.** If this folder isn't already a copy of the project, put one at `~/Documents/Learning Compass` without asking them to choose. Use `git clone https://github.com/mzbrozek/learning-compass.git "$HOME/Documents/Learning Compass"` if Git works. Otherwise download `https://github.com/mzbrozek/learning-compass/archive/refs/heads/main.zip`, unzip it and rename the folder. This is only a local copy: they need no GitHub account, and you never create a repository, push or upload anything.
 2. **Check Python.** Run `python3 --version`. It needs 3.9 or newer. If macOS offers to install the Command Line Tools, tell the learner to click Install and wait, then try again. Don't install anything else.
 3. **Create their private folder** `my-plan/` and copy [templates/profile.md](templates/profile.md) and [templates/settings.json](templates/settings.json) into it. If `my-plan/` already exists, never overwrite it: read it and pick up where they left off.
-4. **Ask two setup questions**, one at a time: what to call them (a first name or nickname is enough), and which assistant app they're using right now. Put the answers in `settings.json` (`learner`, `assistant.name`). Set `assistant.launch` to `codex` only if they use the Codex app, otherwise leave `none`. Set `timezone` only if they live outside the Mac's time zone.
+4. **Ask two setup questions**, one at a time: what to call them (a first name or nickname is enough), and which assistant app they're using right now. Put the answers in `settings.json` (`learner`, `assistant.name`). Set `assistant.launch` to `codex` only if they use the Codex app, otherwise leave `none`. Leave `timezone` empty for now. After stage 1, if they live in a different time zone from the Mac's, set it (for example `Europe/Dublin`).
 5. **Explain what happens next** in three short lines: a friendly interview in stages, one question at a time, saved as you go, so they can stop whenever they like. Then a course built around their life, in a dashboard in their browser. Then lessons whenever they say "continue".
-6. **Open the dashboard:** run `python3 -B learn.py open`. It starts a small private web server on this Mac only and opens the browser. Give them the link `http://127.0.0.1:48780/` and say they can bookmark it. Before the course exists it shows a welcome page.
+6. **Open the dashboard:** run `python3 -B learn.py open`. It starts a small private web server on this Mac only and opens the browser. Give them the link `http://127.0.0.1:48780/` and say they can bookmark it. Before the course exists it shows a welcome page. To check it's running without the browser, fetch `http://127.0.0.1:48780/health`: it answers `{"app": "learning-compass" …}`. The course data itself is only served to the dashboard page.
 7. **Start the interview** (section 4) unless they'd rather start later.
+
+**If port 48780 is taken** by another program, put `LEARNING_COMPASS_PORT=48781` (or another free number) in front of every `learn.py` command and give them that address instead.
 
 **Restarting the dashboard** after a course change: run `python3 -B learn.py open --restart`. The learner then reloads the page. `python3 -B learn.py stop` stops it. It also stops by itself after four hours unused, and `open` starts it again.
 
@@ -51,7 +53,7 @@ They don't need exact phrases. Work out what they mean, and ask if it's unclear.
 ## 3. Principles
 
 1. **One question at a time.** Ask, wait, reflect back what you heard in one sentence, then ask the next. Never send a questionnaire.
-2. **Thorough, not tiring.** Depth comes from good follow-ups, not more questions. Keep each stage under about 20 questions. Offer a break at the end of every stage.
+2. **Thorough, not tiring.** Depth comes from good follow-ups, not more questions. Keep each stage under about 20 questions, not counting the skill ratings and probes in stage 3, which can be split over two sittings. Offer a break at the end of every stage.
 3. **Never assume.** If they say "I don't know", offer two or three concrete options with a sentence each. Write "unknown" rather than guessing.
 4. **Evidence, not claims.** Label every skill level `S` (their own rating), `E` (you saw them do it in a probe or exercise) or `I` (you inferred it, and you say so). Courses, hours and confidence never prove a level on their own.
 5. **Never invent** progress, results, resources or links. Record only what they said or did.
@@ -158,7 +160,7 @@ Each log creates a Markdown note in `my-plan/notes/` (or in their Obsidian vault
 
 ## 9. Progress and readiness
 
-When asked how they're doing, run `python3 -B learn.py status` and give:
+When asked how they're doing, run `python3 -B learn.py status`. Its first line gives lessons done on their route, hours this week against their goal and the next lesson. Then give:
 
 - sessions done out of the total on their route, and hours this week against their goal (the dashboard's Progress page shows both)
 - skills that moved, with how each level is known (observed or self-rated)

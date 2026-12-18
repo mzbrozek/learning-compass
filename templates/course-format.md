@@ -7,10 +7,10 @@ The dashboard shows whatever is in this one file. You, the assistant, write it a
 **After every change, run the checker:**
 
 ```
-python3 learn.py check
+python3 -B learn.py check
 ```
 
-Fix every `Error` line and as many `Warning` lines as you sensibly can, then run it again. Never tell the learner the plan is ready while the check reports errors.
+Fix every `Error` line and as many `Warning` lines as you sensibly can, then run it again. The checker also warns about any field this guide doesn't list: the dashboard ignores those, so don't add them. Never tell the learner the plan is ready while the check reports errors.
 
 ## Rules that apply everywhere
 
@@ -54,6 +54,7 @@ Only `lessons`, `roles` and `skills` are essential. Leave out anything you don't
 | `region` | Where they're looking for work, as it reads after "in", e.g. `the Netherlands`. Leave empty if remote or unsure |
 | `goal` | One sentence: what the plan gets them to, in their words |
 | `weeklyHours` | `[normal, stretch]` hours a week, e.g. `[6, 8]`. Sets the starting weekly target |
+| `maxMinutes` | Their longest focused sitting in minutes, e.g. `90`. The checker warns about longer lessons |
 | `focusLabel` | Title of the focus path on the map, e.g. `First case study in eight weeks` |
 | `firstAttempt`, `finalAttempt` | Lesson IDs of the same benchmark exercise, early and late, shown on the progress page |
 | `cvLesson` | Lesson ID where they draft their CV |
@@ -119,7 +120,7 @@ Order lessons in the order they should be done. Each lesson is one sitting, neve
 | `steps` | yes | 2 to 6 short steps. The learner ticks them off. Put the independent exercise last |
 | `success` | yes | How the learner can check the result themselves |
 | `kind` | no | `personal` (default), `pilot` (starter lab), `writing`, `extra`, `exam`, `work` (time only, no notes) |
-| `type` | no | `assessment` for a skills check |
+| `type` | no | `assessment` for a skills check (`H` lessons). No other values |
 | `readings` | no | Resource keys from `resources`, most useful first |
 | `practises` | no | Skill IDs this lesson practises. Used for "practise this" links on the skills page |
 | `learnFirst` | no | Lesson IDs that must be studied before this one. Use it on every independent task and assessment |
@@ -210,17 +211,39 @@ Keyed by a short lowercase ID that you also use in `uses` and `career`.
 
 ## `skills`: the skills matrix
 
-Numbered from 1 in order. Each skill has five scores, one per capability: **Concepts**, **Independent**, **AI-assisted**, **Operations** and **Judgement**.
+Numbered from 1 in the order of the skill map from stage 3. Each skill has five scores, one per capability: **Concepts**, **Independent**, **AI-assisted**, **Operations** and **Judgement**.
 
 ```json
-{"id": 2, "title": "SQL queries", "scores": ["1E", "1E", "1S", "n/a", "1S"], "target": "3 / n/a / 3"}
+{"id": 2, "title": "SQL queries", "scores": ["2E", "1E", "0", "n/a", "0"], "target": "4 / n/a / 3"}
 ```
 
-- A score is a level from 0 to 5, then a letter for how you know it: `E` observed (evidence), `S` self-rated, `I` inferred. `0` means unassessed. `n/a` means the capability doesn't apply to that skill.
-- Levels: 1 Recognise · 2 Explain · 3 Build with help · 4 Implement and fix independently · 5 Evaluate, design and teach. Map the interview scale like this: New 0, Aware 1 (or 2 if they explained it well in a probe), Guided 3, Independent 4, Expert 5.
-- `target` is the level the target roles need for **Independent / Operations / Judgement**, e.g. `"3 / n/a / 4"`.
-- Add `"evidence": false` for a skill that can only be self-rated (for example one used only at work).
-- Optional `units`: unit numbers where it's practised, if the journey doesn't already say so.
+**A score** is a level from 1 to 5 followed by how you know it: `E` you observed it (a probe or exercise), `S` they rated themselves, `I` you inferred it. `0` means "not yet": new to it, or not assessed. `n/a` means the capability doesn't apply to that skill.
+
+**The course levels** are 1 Recognise · 2 Explain · 3 Build with help · 4 Implement and fix alone · 5 Evaluate, design and teach. The interview used 0 to 4. Convert like this:
+
+| Interview level | Course level |
+| --- | --- |
+| 0 New | `0` |
+| 1 Aware | `1`, or `2` if they explained it well in a probe |
+| 2 Guided | `3` |
+| 3 Independent | `4` |
+| 4 Expert | `5` |
+
+**Filling the five scores** from one interview row:
+
+| Capability | Score |
+| --- | --- |
+| Concepts (understands it) | The converted current level. Letter `E` if probed, otherwise `S` |
+| Independent (does it alone) | The converted current level, with `E` or `S` |
+| AI-assisted (does it well with AI tools, checking the output) | `0` unless they described doing it with AI tools (then `S`) or showed it (`E`) |
+| Operations (keeps it running, handles problems over time) | `n/a` if the skill isn't something that runs or repeats; otherwise `0` unless they described it |
+| Judgement (weighs trade-offs, decides when not to) | `0` unless a probe showed trade-off thinking (`E`) or they're at interview level 4 (`S`) |
+
+**`target`** is the converted level the target roles need, for **Independent / Operations / Judgement**, e.g. `"4 / n/a / 3"`. Use the highest need across their roles.
+
+Worked example. The interview recorded "SQL: needed 3 Independent, self-rating 1 Aware, probe showed 1 (could describe a filter but not write it)". In the course that becomes `"scores": ["1E", "1E", "0", "n/a", "0"]` and `"target": "4 / n/a / 3"`.
+
+Add `"evidence": false` for a skill that can only be self-rated (for example one used only at work). Optional `units`: unit numbers where it's practised, if the journey doesn't already say so.
 
 ## `credentials` and `certLessons`: certifications
 
@@ -247,7 +270,9 @@ Follow [interview/certifications.md](../interview/certifications.md). List the o
 - `accessOnly: true` if individuals can only check eligibility (invitation-only programmes).
 - `providerCourses: true` if the study blocks are the provider's own courses.
 
-Study blocks go in `certLessons`, each with `"credential": "<credential id>"`, plus `id`, `title`, `minutes`, `mode` (usually `B`), `task` and `steps`.
+Study blocks go in `certLessons`, each with `"credential": "<credential id>"`, plus `id`, `title`, `minutes`, `mode` (usually `B`), `task` and `steps`. A study block can take several sittings (for example a whole free course), so `maxMinutes` doesn't apply: say "one module per sitting" in its steps.
+
+Put certifications the learner didn't choose in `credentials` too, starting `detail` with "Not chosen: <reason>". Give them no study blocks.
 
 ## `lab`: an optional starter lab
 
@@ -305,6 +330,8 @@ For courses with real releases or deployments. Lessons with a `delivery` label a
 ## `links` and `prompts`
 
 `links`: `[{"group", "title", "url"}]`, extra reading kept in the library's Archive tab. `prompts`: `{"A": {"title", "text"}}`, reusable prompts the learner can copy.
+
+`routes`, `requests` and `foundationSections` are filled in by the app. Leave them out.
 
 ## Other files in `my-plan/`
 

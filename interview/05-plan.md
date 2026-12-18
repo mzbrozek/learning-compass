@@ -10,6 +10,14 @@ Read [templates/course-format.md](../templates/course-format.md) and the worked 
 2. Summarise it to the learner in under 200 words: target roles, timeline, hours, budget, top gaps, strengths, risks. Ask them to correct anything.
 3. Agree the shape before the detail: "I'm thinking two stages over about N weeks: first …, then …. Does that sound right?"
 
+## How long the course is
+
+The checker prints the total hours and roughly how many weeks that is at their normal weekly hours. Lessons run in order, so a week is simply the next lessons that fit in their weekly hours.
+
+- Fill the time to their target date, minus a buffer of about one week in five for catch-up and busy periods.
+- If that would be more than about 16 weeks of lessons, plan the first 12 to 16 weeks in detail and end with an `R` lesson to plan the next stretch together. Say so in `guide.intro`.
+- If it doesn't fit, go back to the feasibility decision from stage 4. Never quietly drop a top gap.
+
 ## Design rules
 
 - **Fit the hours.** Lesson time in a normal week must not exceed their weekly hours. Keep the stretch hours for catching up. No lesson is longer than their longest focused sitting. Busy periods get lighter weeks.
@@ -27,7 +35,7 @@ Read [templates/course-format.md](../templates/course-format.md) and the worked 
 
 ## Present it in pieces
 
-Show one stage at a time: its goal, its units and what they'll be able to do at the end. Ask for changes after each. Write it into `my-plan/course.json` as you go, so nothing is lost if the conversation ends. After each stage, run `python3 -B learn.py check`, run `python3 -B learn.py open --restart` and give them the link so they can look at the map.
+First write a minimal course that passes the check: `meta`, `roles`, `skills`, the first stage in `stages` and `units`, and its lessons. Then show one stage at a time: its goal, its units and what they'll be able to do at the end. Ask for changes after each. Write it into `my-plan/course.json` as you go, so nothing is lost if the conversation ends. After each stage, run `python3 -B learn.py check`, run `python3 -B learn.py open --restart` and give them the link so they can look at the map.
 
 ## Recommend certifications
 
@@ -39,7 +47,7 @@ Once the stages are agreed, follow [certifications.md](certifications.md): a sho
 - `journey`: one entry per unit, with a `uses` sentence for every role.
 - `voice`: an audience they'll really face, and one benchmark question from their field.
 - `guide`: two or three short paragraphs on what they'll be able to show, and honest `gaps`.
-- `settings.json`: the weekly hours go in `meta.weeklyHours` in the course.
+- `meta`: `weeklyHours` from stage 2 (normal and good week) and `maxMinutes`, their longest focused sitting.
 
 ## Quality check before you say "done"
 

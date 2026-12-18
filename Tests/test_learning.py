@@ -129,6 +129,25 @@ class Local(unittest.TestCase):
             self.assertEqual(check.check(),1)
         self.assertIn('No course yet',out.getvalue())
 
+    def test_check_warns_about_design_rules(self):
+        c=json.loads((PLAN/'course.json').read_text())
+        c['meta']['maxMinutes']=60
+        c['lessons'][4]['madeUp']=1
+        c['madeUpTop']={}
+        a=next(x for x in c['lessons'] if x['mode']=='A')
+        a.pop('learnFirst',None)
+        role=next(iter(c['roles']))
+        c['roles']['data-analyst']=c['roles'].pop(role)
+        bad=self.h/'course.json'
+        bad.write_text(json.dumps(c))
+        out=io.StringIO()
+        with patch('App.check.COURSE_FILE',bad),redirect_stdout(out):
+            check.check()
+        text=out.getvalue()
+        for phrase in ['longer than meta.maxMinutes','"madeUp" is not a lesson field','"madeUpTop" is not a course field',
+                       'need "learnFirst"','no dashes']:
+            self.assertIn(phrase,text)
+
     def test_bootstrap(self):
         c=server.bootstrap()
         self.assertEqual(len(c['lessons']),30)

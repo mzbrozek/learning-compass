@@ -54,7 +54,7 @@ def read():
         if not isinstance(raw, dict):
             raise ValueError
     except (OSError, ValueError) as err:
-        raise ValueError('my-plan/course.json could not be read. Ask your assistant to run "python3 learn.py check" and fix it.') from err
+        raise ValueError('my-plan/course.json could not be read. Ask your assistant to run "python3 -B learn.py check" and fix it.') from err
     return raw
 
 
@@ -65,6 +65,8 @@ def prepare(s, kind):
     s.setdefault('minutes', 30)
     for key in LESSON_LISTS:
         s.setdefault(key, [])
+    # Assessments link to the skills page, reflections to earlier notes.
+    s.setdefault('line', {'H': 'assess', 'R': 'review'}.get(s['mode'], ''))
     for key in LESSON_TEXT:
         s.setdefault(key, '')
     s.setdefault('type', '')
@@ -203,7 +205,7 @@ def instruction(s):
 def prompt(key):
     s = INDEX[key]
     note = ('Record the elapsed time only, without workplace content.' if s['kind'] == 'work' else
-            'At the close, ask me for actual minutes, my own takeaway and what I would try next. Save the session with "python3 learn.py log" using my words. Mark complete only if I confirm it.')
+            'At the close, ask me for actual minutes, my own takeaway and what I would try next. Save the session with "python3 -B learn.py log" using my words. Mark complete only if I confirm it.')
     context = ''
     if s.get('steps'):
         context = '\n'.join(str(i) + '. ' + step for i, step in enumerate(s['steps'], 1))

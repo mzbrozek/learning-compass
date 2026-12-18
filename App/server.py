@@ -229,7 +229,7 @@ def launch(port,show,restart=False):
             if ready(port): break
             if p.poll() is not None: break
         if not ready(port):
-            raise ValueError('Could not start. Run python3 learn.py serve to see the error.')
+            raise ValueError('Could not start. Run python3 -B learn.py serve to see the error.')
     print(url)
     if show:
         webbrowser.open(url)

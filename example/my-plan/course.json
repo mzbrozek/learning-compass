@@ -12,7 +12,8 @@
   "finalAttempt": "u6-s2",
   "cvLesson": "u8-s2",
   "checked": "2026-12-18",
-  "certAdvice": "Start with the free Kaggle courses. Study PL-300 for free. Book the paid exam only when a job you want asks for it."
+  "certAdvice": "Start with the free Kaggle courses. Study PL-300 for free. Book the paid exam only when a job you want asks for it.",
+  "maxMinutes": 90
  },
  "units": [
   {
@@ -66,7 +67,6 @@
     "Choose one way to measure success and one reason a person should stay in charge.",
     "In the starter lab, label all eight rows before you see any prediction."
    ],
-   "line": "frame",
    "success": "Eight labels saved and one cost of a wrong correction written down.",
    "voice": "Ask how I decided which sales rows were mistakes, and when I would let a person check instead."
   },
@@ -83,9 +83,11 @@
     "Try it on one clear row, one ambiguous row and one row with two problems.",
     "Paste your eight answers into the lab, in order."
    ],
-   "line": "rules",
    "success": "Eight rule answers saved in the lab.",
-   "voice": ""
+   "voice": "",
+   "learnFirst": [
+    "lab-frame"
+   ]
   },
   {
    "id": "lab-eval",
@@ -100,7 +102,6 @@
     "Paste the eight model predictions into the lab. Compare matches, wrong corrections and rows sent to a person.",
     "Pick the most expensive mistake. What did the model have to guess?"
    ],
-   "line": "eval",
    "success": "The comparison table shows all approaches side by side.",
    "voice": ""
   },
@@ -117,7 +118,6 @@
     "Name a small trial, a stop condition and who handles exceptions.",
     "Note one skill you want to get better at."
    ],
-   "line": "pitch",
    "success": "A recommendation with a trial, a stop condition and an owner.",
    "voice": ""
   },
@@ -136,7 +136,6 @@
    ],
    "success": "Each question names a measure, a period and a comparison. Alex explains in their own words why \"compared to what?\" matters.",
    "readings": [],
-   "line": "lab",
    "practises": [
     8,
     10
@@ -167,7 +166,6 @@
    "readings": [
     "create-a-pivottable-to-analyze-works"
    ],
-   "line": "build",
    "practises": [
     1,
     4
@@ -190,7 +188,6 @@
    "readings": [
     "storytelling-with-data-cole-nussbaum"
    ],
-   "line": "lab",
    "practises": [
     4
    ]
@@ -213,7 +210,6 @@
     "power-bi-desktop",
     "get-started-building-with-power-bi"
    ],
-   "line": "lab",
    "practises": [
     5
    ]
@@ -233,7 +229,6 @@
    ],
    "success": "The template has all six parts. The quick-win page fits on one screen.",
    "readings": [],
-   "line": "build",
    "practises": [
     10
    ]
@@ -256,7 +251,6 @@
     "sqlbolt-lesson-1-select-queries-101",
     "db-browser-for-sqlite"
    ],
-   "line": "lab",
    "practises": [
     2
    ],
@@ -294,7 +288,6 @@
    "readings": [
     "sqlbolt-lesson-4-filtering-and-sorti"
    ],
-   "line": "drill",
    "practises": [
     2
    ],
@@ -319,7 +312,6 @@
    "readings": [
     "sqlbolt-lesson-10-queries-with-aggre"
    ],
-   "line": "lab",
    "practises": [
     2
    ],
@@ -343,7 +335,6 @@
    "readings": [
     "sqlbolt-review-simple-select-queries"
    ],
-   "line": "review",
    "practises": [
     8,
     4,
@@ -364,9 +355,12 @@
    ],
    "success": "At least four of five are correct first time. The bug is found and explained.",
    "readings": [],
-   "line": "drill",
    "practises": [
     2
+   ],
+   "learnFirst": [
+    "u2-s1",
+    "u2-s3"
    ]
   },
   {
@@ -383,7 +377,6 @@
    ],
    "success": "The chart type fits the message. The title states a finding.",
    "readings": [],
-   "line": "review",
    "practises": [
     4,
     1
@@ -403,7 +396,6 @@
    ],
    "success": "Two of three are correct without help. The coach records an observed SQL level.",
    "readings": [],
-   "line": "assess",
    "practises": [
     2
    ],
@@ -432,7 +424,6 @@
    "readings": [
     "top-ten-ways-to-clean-your-data"
    ],
-   "line": "lab",
    "practises": [
     3
    ]
@@ -452,10 +443,12 @@
    ],
    "success": "Row counts are explained (e.g. \"removed 14 duplicates\"). No mixed date formats remain.",
    "readings": [],
-   "line": "drill",
    "practises": [
     3,
     1
+   ],
+   "learnFirst": [
+    "u4-s1"
    ]
   },
   {
@@ -472,7 +465,6 @@
    ],
    "success": "Four of five answered correctly.",
    "readings": [],
-   "line": "review",
    "practises": [
     2,
     3
@@ -494,7 +486,6 @@
    "readings": [
     "sqlite-built-in-scalar-functions"
    ],
-   "line": "lab",
    "practises": [
     2,
     3
@@ -515,7 +506,6 @@
    ],
    "success": "The finding is supported by a query and one chart. The change log explains every cleaning step.",
    "readings": [],
-   "line": "build",
    "practises": [
     3,
     2,
@@ -546,11 +536,15 @@
    ],
    "success": "Eight of ten planted problems handled. The coach records an observed level.",
    "readings": [],
-   "line": "assess",
    "practises": [
     3
    ],
-   "type": "assessment"
+   "type": "assessment",
+   "learnFirst": [
+    "u4-s1",
+    "u4-s2",
+    "u4-s4"
+   ]
   },
   {
    "id": "u4-s7",
@@ -566,7 +560,6 @@
    ],
    "success": "The explanation covers question, method, finding and next step.",
    "readings": [],
-   "line": "review",
    "practises": [
     2,
     3,
@@ -591,7 +584,6 @@
     "power-bi-desktop",
     "get-started-with-power-bi"
    ],
-   "line": "lab",
    "practises": [
     5,
     4
@@ -613,7 +605,6 @@
    "readings": [
     "power-bi-desktop"
    ],
-   "line": "build",
    "practises": [
     5,
     9
@@ -641,7 +632,6 @@
    "readings": [
     "khan-statistics"
    ],
-   "line": "lab",
    "practises": [
     6
    ]
@@ -659,7 +649,6 @@
    ],
    "success": "One of two correct without help, with the reasoning explained.",
    "readings": [],
-   "line": "lab",
    "practises": [
     6
    ],
@@ -673,7 +662,7 @@
    "title": "Portfolio project: weekly sales review",
    "mode": "C",
    "unit": 7,
-   "minutes": 120,
+   "minutes": 90,
    "task": "Write a second case study from question to recommendation using SQL, a chart and a dashboard.",
    "steps": [
     "Phrase the question with the manager.",
@@ -682,7 +671,6 @@
    ],
    "success": "A friend who works as an analyst can follow the case study without asking you a question.",
    "readings": [],
-   "line": "build",
    "practises": [
     10,
     2,
@@ -713,7 +701,6 @@
    ],
    "success": "You can explain what you did yourself and what you would do with more time.",
    "readings": [],
-   "line": "lab",
    "practises": [
     11,
     9
@@ -739,7 +726,6 @@
    ],
    "success": "Each bullet names an action, a method and a result.",
    "readings": [],
-   "line": "build",
    "practises": [
     10,
     11
@@ -1380,8 +1366,6 @@
    }
   ]
  },
- "milestones": [],
- "foundationSections": [],
  "links": [
   {
    "group": "Practice data",
