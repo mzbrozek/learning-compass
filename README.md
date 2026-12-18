@@ -8,13 +8,13 @@ There's nothing to install or pay for. Learning Compass is a set of plain-text i
 
 **If your assistant can work with files on your computer** (for example the Claude desktop app, Claude Code, ChatGPT's Codex, or Cursor), send it this:
 
-> Set up Learning Compass for me from https://github.com/OWNER/learning-compass and follow its instructions.
+> Set up Learning Compass for me from https://github.com/mzbrozek/learning-compass and follow its instructions.
 
 It downloads everything, creates your private plan folder and starts the interview.
 
 **If you use an ordinary chat** (for example claude.ai or ChatGPT in a browser or the phone app), send this:
 
-> Read https://raw.githubusercontent.com/OWNER/learning-compass/main/START.md and follow it.
+> Read https://raw.githubusercontent.com/mzbrozek/learning-compass/main/START.md and follow it.
 
 If your chat can't open links, open [START.md](START.md), copy all of it, paste it into the chat and add "follow this".
 
