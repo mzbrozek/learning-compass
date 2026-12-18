@@ -1,0 +1,11 @@
+# Your private answers, plan and progress. Never commit this folder.
+my-plan/
+
+# Session notes, if you keep them inside this folder
+notes/
+
+# System and editor files
+.DS_Store
+Thumbs.db
+*.swp
+.env*
