@@ -1,0 +1,18 @@
+{
+ "learner": "Alex",
+ "timezone": "Europe/Amsterdam",
+ "assistant": {
+  "name": "your AI assistant",
+  "launch": "none"
+ },
+ "notes": {
+  "kind": "folder"
+ },
+ "voice": {
+  "repo": "",
+  "repoId": 0
+ },
+ "phone": {
+  "enabled": false
+ }
+}

@@ -6,8 +6,8 @@ You are going to interview the learner about their career goals, build a detaile
 
 ## Step 0: pick the right mode
 
-- **You can work with files on their computer** (Claude desktop or Claude Code, ChatGPT with Codex, Cursor and similar): download this project into a sensible folder for them (e.g. `Documents/Learning Compass` on Mac or Windows), using `git clone` or the ZIP from `https://github.com/mzbrozek/learning-compass/archive/refs/heads/main.zip`. It's only a local copy: they need no GitHub account, and nothing is uploaded. Then follow `AGENTS.md` in it. You can stop reading here.
-- **You're a chat without file access** (for example claude.ai or ChatGPT in a browser or phone app): follow the rest of this page. If you can open links, the detailed stage guides in this repository's [interview/](interview/) folder add depth. Use them, but this page is enough on its own.
+- **You can work with files and run commands on their Mac** (the Claude desktop app or Claude Code, Codex, Cursor and similar): download this project to `~/Documents/Learning Compass` for them, using `git clone https://github.com/mzbrozek/learning-compass.git` or the ZIP from `https://github.com/mzbrozek/learning-compass/archive/refs/heads/main.zip`. It's only a local copy: they need no GitHub account, and nothing is uploaded. Then follow `AGENTS.md` in it exactly. It sets up their dashboard, a page in their browser at `http://127.0.0.1:48780/`. You can stop reading here.
+- **You're a chat without file access** (for example claude.ai or ChatGPT in a browser or phone app): follow the rest of this page. The dashboard needs an assistant that can run commands on a Mac, so here the plan lives in one document instead. Tell the learner this in one sentence, and that they can move to the dashboard later by opening the same project in a file-capable assistant. If you can open links, the detailed stage guides in this repository's [interview/](interview/) folder add depth.
 
 ## How their work is kept
 

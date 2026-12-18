@@ -1,0 +1,44 @@
+{
+ "date": "2026-12-18",
+ "places": [
+  "Utrecht",
+  "Rotterdam",
+  "Remote"
+ ],
+ "facts": [
+  "Fictional examples",
+  "Entry level",
+  "English at work"
+ ],
+ "jobs": [
+  {
+   "company": "Example Retail Group",
+   "title": "Junior Data Analyst",
+   "location": "Utrecht · hybrid",
+   "fit": "Closest fit",
+   "best": true,
+   "why": "Weekly sales and returns analysis for 120 stores. Fictional example.",
+   "gap": "A live SQL test and a case presentation.",
+   "lesson": "u4-s5",
+   "units": [
+    2,
+    3,
+    4
+   ],
+   "verified": "Fictional example"
+  },
+  {
+   "company": "Example Logistics",
+   "title": "Reporting Analyst",
+   "location": "Rotterdam",
+   "fit": "Good fit",
+   "why": "Builds Power BI dashboards for warehouse teams. Fictional example.",
+   "gap": "A Power BI dashboard you can demo.",
+   "lesson": "u5-s2",
+   "units": [
+    5
+   ],
+   "verified": "Fictional example"
+  }
+ ]
+}

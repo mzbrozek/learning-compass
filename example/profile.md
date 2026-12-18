@@ -126,7 +126,7 @@ Score = importance × (needed − current).
 ## 5. Plan
 
 - **Plan accepted on:** 2026-11-06
-- The plan itself is in `plan.md`.
+- The plan itself is in `course.json`, shown in the dashboard.
 
 ## Settings
 

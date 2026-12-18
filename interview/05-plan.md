@@ -1,65 +1,64 @@
 # Stage 5: Plan
 
-**Goal:** a detailed, realistic, sequenced plan the learner has reviewed and accepted, written to `my-plan/plan.md` in the shape of [templates/plan.md](../templates/plan.md).
+**Goal:** a detailed, realistic, sequenced course that the learner has reviewed and accepted, written to `my-plan/course.json` in the format of [templates/course-format.md](../templates/course-format.md), passing `python3 -B learn.py check`, and shown in their dashboard.
+
+Read [templates/course-format.md](../templates/course-format.md) and the worked example [example/my-plan/course.json](../example/my-plan/course.json) before you start. Copy the example's structure. Don't invent fields, pages or files.
 
 ## Before you write
 
 1. Re-read the whole of `my-plan/profile.md`.
 2. Summarise it to the learner in under 200 words: target roles, timeline, hours, budget, top gaps, strengths, risks. Ask them to correct anything.
-3. Agree the shape before the detail: "I'm thinking three phases over about N weeks: first …, then …, then …. Does that sound right?"
+3. Agree the shape before the detail: "I'm thinking two stages over about N weeks: first …, then …. Does that sound right?"
 
 ## Design rules
 
-- **Fit the hours.** Session time in a normal week must not exceed their weekly hours. Keep the "good week" hours for catching up, not for the baseline. No session is longer than their longest focused sitting.
-- **Start with a quick win** in week one, so they see progress early.
-- **Long poles run throughout.** Essential skills with big gaps get sessions from week one, not a block at the end.
-- **Teach, practise, then assess.** Every `assess` session comes after `learn` and `practice` sessions on the same skills.
-- **Spaced review.** A `review` session at least every two weeks that revisits earlier material.
-- **Build evidence.** Each target role gets 3 to 6 milestones that produce something they can show employers: a project, a write-up, a demo, a portfolio piece.
-- **Career skills count.** Portfolio, CV and interview practice in the last third, sooner if the timeline is short.
-- **Respect constraints.** Busy periods get lighter weeks. Accessibility needs shape the choice of resources.
+- **Fit the hours.** Lesson time in a normal week must not exceed their weekly hours. Keep the stretch hours for catching up. No lesson is longer than their longest focused sitting. Busy periods get lighter weeks.
+- **Start with a quick win** in the first week, so they see progress early. A starter lab (four short lessons, see the format guide) is a good first week for most careers.
+- **Start with a practical baseline.** Early in the course, add an `H` lesson that checks the essential skills on an unfamiliar task, and repeat the same kind of task near the end (`meta.firstAttempt` and `meta.finalAttempt`).
+- **Long poles run throughout.** Essential skills with big gaps get lessons from the first weeks, not a block at the end.
+- **Teach, practise, then assess.** Every unit follows the shape in the format guide: `B` teaches with an `intro`, `C` or `B` practises, `A` repeats alone. Every `A` and `H` lesson lists its preparation in `learnFirst`.
+- **Regular checks.** An `H` assessment about once a month and an `R` reflection at least every two weeks.
+- **Build evidence.** Each target role gets 3 to 6 milestones (`roles.*.milestones`) that produce something they can show employers. Mark those lessons with `career`.
+- **Career skills count.** Portfolio, CV (`meta.cvLesson`) and interview practice (`O` lessons) in the last third, sooner if the timeline is short.
+- **Hard requirements first.** If a role needs a licence, degree or years of experience the learner lacks, say so plainly in `guide.gaps` and plan the step before it.
+- **Two routes.** The `focus` route is the quickest path to the first piece of evidence (4 to 8 weeks). The full route is everything.
 - **Resources follow [resource-policy.md](resource-policy.md).** Free first. Paid only with consent, always with a free alternative.
-- **Be specific.** Every session has an objective, concrete steps, an independent exercise and "done when" criteria someone else could check.
+- **Be specific.** Every lesson has a goal (`task`), 2 to 6 steps ending with the exercise, and `success` criteria the learner can check.
 
 ## Present it in pieces
 
-Show one phase at a time: its goal, its units, and what they'll be able to do at the end. Ask for changes after each phase. Then show the weekly rhythm (which kind of session falls in which slot). Write the plan to `my-plan/plan.md` as you go, so nothing is lost if the conversation ends.
+Show one stage at a time: its goal, its units and what they'll be able to do at the end. Ask for changes after each. Write it into `my-plan/course.json` as you go, so nothing is lost if the conversation ends. After each stage, run `python3 -B learn.py check`, run `python3 -B learn.py open --restart` and give them the link so they can look at the map.
 
 ## Recommend certifications
 
-Once the phases are agreed, follow [certifications.md](certifications.md): a shortlist of 3 to 6 free and paid certifications ranked by hiring value for their roles and region. Put the ones they choose into the plan with preparation sessions and target dates.
+Once the stages are agreed, follow [certifications.md](certifications.md): a shortlist of 3 to 6 free and paid certifications ranked by hiring value for their roles and region. Put them in `credentials`, with study blocks in `certLessons` for the ones they choose.
 
-## Format rules
+## Fill in the rest
 
-Follow [templates/plan.md](../templates/plan.md) exactly, so any assistant can pick the plan up later:
-
-- **IDs.** Phases `p1`, `p2` …; units `u1`, `u2` … numbered across the whole plan; sessions `u1-s1`, `u1-s2` …; milestones `m1` …. IDs never change once a session is logged.
-- **Mode** is one of `learn`, `practice`, `build`, `assess`, `review`, `project`.
-- **Time** is whole minutes.
-- **Skills** use the skill IDs from the profile.
-- **Resources** each get a letter code (`a`, `b` …) that's unique within the session, a title, a link (except owned or library books), the exact section, a cost (`free`, `owned`, `library` or `paid`) and the date checked or "not checked". A `paid` resource names its free alternative on the same line.
-- **Milestones** list the session IDs that produce them.
+- `skills`: every skill from stage 3, with the scores you recorded and the level each role needs as the `target`.
+- `journey`: one entry per unit, with a `uses` sentence for every role.
+- `voice`: an audience they'll really face, and one benchmark question from their field.
+- `guide`: two or three short paragraphs on what they'll be able to show, and honest `gaps`.
+- `settings.json`: the weekly hours go in `meta.weeklyHours` in the course.
 
 ## Quality check before you say "done"
 
-Go through this list silently and fix anything that fails:
+Run `python3 -B learn.py check` until it reports no errors. Then go through this list and fix anything that fails:
 
-- [ ] Every session has a unique ID, mode, time, objective, steps, exercise (for practice, build, assess and project sessions) and "done when" criteria.
-- [ ] No week is over their weekly hours. No session is over their longest sitting.
-- [ ] Every `assess` session comes after teaching and practice on its skills.
-- [ ] There's a review at least every two weeks.
-- [ ] The top three gaps from the profile all start in the first phase.
-- [ ] Every target role has milestones, and every milestone points to real session IDs.
-- [ ] Every resource is free, owned, library or agreed paid. Paid items name a free alternative.
-- [ ] Every link was opened and dated, or is marked "not checked" and the learner was told.
+- [ ] No week is over their weekly hours. No lesson is over their longest sitting.
+- [ ] The top three gaps from the profile all start in the first stage.
+- [ ] Every `A` and `H` lesson comes after teaching and practice on its skills, and lists them in `learnFirst`.
+- [ ] There's a reflection at least every two weeks and an assessment about once a month.
+- [ ] Every target role has milestones on real lessons.
+- [ ] Every resource is free, owned, library or agreed paid. Paid items have a free alternative on the same lesson.
+- [ ] Every link was opened, or the learner knows which ones are unchecked.
 - [ ] Books name the chapter or section and the edition the learner has.
-- [ ] Busy periods have lighter weeks.
-- [ ] Certifications were recommended (at least one free), each with checked cost, hiring signal and preparation sessions. Paid ones are in the schedule only if the learner said yes.
-- [ ] The cost summary matches the resources and the chosen certifications.
+- [ ] Certifications were recommended (at least one free), each with a checked cost and hiring signal. Paid ones are planned only if the learner said yes.
+- [ ] Every example and sample is fictional.
 
 ## Done when
 
-- The quality check passes.
-- The learner has seen every phase and said yes.
+- The check passes with no errors.
+- The learner has seen every stage in the dashboard and said yes.
 
-Then set the **5. Plan** status to `done` in the profile, record the acceptance date, and copy the weekly goal into `progress.md`. Offer the optional extras (section 8 of AGENTS.md) once. Ask if they'd like to start the first session now.
+Then set **5. Plan** to `done` in the profile and record the acceptance date. Run `python3 -B learn.py open --restart`, give them the link `http://127.0.0.1:48780/`, and ask if they'd like to start the first lesson now.

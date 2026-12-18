@@ -89,13 +89,13 @@ Score = importance × (needed − current).
 ## 5. Plan
 
 - **Plan accepted on:**
-- The plan itself is in `plan.md`.
+- The plan itself is in `course.json`, shown in the dashboard.
 
 ## Settings
 
 - **Weekly goal:** … hours
-- **Session notes:** off. Folder:
-- **Review and coaching:** off
+- **Session notes:** my-plan/notes (or an Obsidian vault:)
+- **Review and coaching:** on, by copying prompts into a voice chat. Phone sync: off
 - **Certification tracking:** off
 - **Job-market examples:** off
 

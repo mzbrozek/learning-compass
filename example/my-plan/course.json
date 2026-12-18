@@ -1,0 +1,1398 @@
+{
+ "meta": {
+  "title": "Learning Compass",
+  "region": "the Netherlands",
+  "goal": "Move from retail operations into an entry-level data or reporting analyst role, with two case studies to talk through.",
+  "weeklyHours": [
+   6,
+   8
+  ],
+  "focusLabel": "First case study in eight weeks",
+  "firstAttempt": "u3-s3",
+  "finalAttempt": "u6-s2",
+  "cvLesson": "u8-s2",
+  "checked": "2026-12-18",
+  "certAdvice": "Start with the free Kaggle courses. Study PL-300 for free. Book the paid exam only when a job you want asks for it."
+ },
+ "units": [
+  {
+   "n": -1,
+   "title": "Starter lab"
+  },
+  {
+   "n": 1,
+   "title": "Questions and charts"
+  },
+  {
+   "n": 2,
+   "title": "First SQL"
+  },
+  {
+   "n": 3,
+   "title": "SQL practice"
+  },
+  {
+   "n": 4,
+   "title": "Cleaning data"
+  },
+  {
+   "n": 5,
+   "title": "Power BI"
+  },
+  {
+   "n": 6,
+   "title": "Statistics"
+  },
+  {
+   "n": 7,
+   "title": "Second project"
+  },
+  {
+   "n": 8,
+   "title": "Interviews"
+  }
+ ],
+ "lessons": [
+  {
+   "id": "lab-frame",
+   "title": "Is this sales record a mistake?",
+   "mode": "B",
+   "unit": -1,
+   "kind": "pilot",
+   "minutes": 20,
+   "task": "A store manager forwards eight odd-looking rows from last week’s sales export. Decide which ones are data errors, which are real events and which need a person to check.",
+   "steps": [
+    "Interview your assistant, playing the store manager. Ask what a wrong correction would cost.",
+    "Choose one way to measure success and one reason a person should stay in charge.",
+    "In the starter lab, label all eight rows before you see any prediction."
+   ],
+   "line": "frame",
+   "success": "Eight labels saved and one cost of a wrong correction written down.",
+   "voice": "Ask how I decided which sales rows were mistakes, and when I would let a person check instead."
+  },
+  {
+   "id": "lab-rules",
+   "title": "Write the simplest rule",
+   "mode": "A",
+   "unit": -1,
+   "kind": "pilot",
+   "minutes": 35,
+   "task": "Make a baseline you can explain. Use a spreadsheet formula or a short checklist, and the eight fictional rows from the lab.",
+   "steps": [
+    "Write a rule that gives error, real or check for each row.",
+    "Try it on one clear row, one ambiguous row and one row with two problems.",
+    "Paste your eight answers into the lab, in order."
+   ],
+   "line": "rules",
+   "success": "Eight rule answers saved in the lab.",
+   "voice": ""
+  },
+  {
+   "id": "lab-eval",
+   "title": "Test an AI model against your rule",
+   "mode": "B",
+   "unit": -1,
+   "kind": "pilot",
+   "minutes": 40,
+   "task": "Compare an AI model with your rule on the same rows. Look for a confident mistake.",
+   "steps": [
+    "Freeze your labels. Copy the blind prompt from the lab into a fresh chat with no files.",
+    "Paste the eight model predictions into the lab. Compare matches, wrong corrections and rows sent to a person.",
+    "Pick the most expensive mistake. What did the model have to guess?"
+   ],
+   "line": "eval",
+   "success": "The comparison table shows all approaches side by side.",
+   "voice": ""
+  },
+  {
+   "id": "lab-pitch",
+   "title": "Recommend what to do",
+   "mode": "R",
+   "unit": -1,
+   "kind": "pilot",
+   "minutes": 20,
+   "task": "Give the store manager a 90-second recommendation. Doing nothing new is a valid answer.",
+   "steps": [
+    "Compare checking everything by hand, your rule and the model, using the same costs.",
+    "Name a small trial, a stop condition and who handles exceptions.",
+    "Note one skill you want to get better at."
+   ],
+   "line": "pitch",
+   "success": "A recommendation with a trial, a stop condition and an owner.",
+   "voice": ""
+  },
+  {
+   "id": "u1-s1",
+   "title": "From a vague request to an analysis question",
+   "mode": "B",
+   "unit": 1,
+   "minutes": 60,
+   "task": "Turn a vague request into a specific question, the data it needs, and how the answer will be used.",
+   "steps": [
+    "The coach explains the question → data → answer → decision loop with one retail example.",
+    "Together: rewrite \"why are sales down?\" into three precise questions.",
+    "Start a decision log (a plain document) for the portfolio.",
+    "Exercise: Rewrite three made-up manager requests into analysis questions, each naming the data needed."
+   ],
+   "success": "Each question names a measure, a period and a comparison. Alex explains in their own words why \"compared to what?\" matters.",
+   "readings": [],
+   "line": "lab",
+   "practises": [
+    8,
+    10
+   ],
+   "intro": {
+    "topic": "Question, data, answer, decision",
+    "idea": "A useful analysis starts with a precise question: a measure, a period and a comparison.",
+    "example": "“Why are sales down?” becomes “Did Store 3’s weekly sales in October fall more than the other stores’, compared with October last year?”",
+    "practice": "Rewrite “Are returns a problem?” together into one precise question.",
+    "reveal": "Name the measure (return rate), the period (last quarter) and the comparison (other stores, or last year)."
+   },
+   "voice": "Ask me to turn a vague manager request into a precise question, and why “compared to what?” matters."
+  },
+  {
+   "id": "u1-s2",
+   "title": "Quick win: a pivot table and a trend chart",
+   "mode": "C",
+   "unit": 1,
+   "minutes": 90,
+   "task": "Go from 2,000 rows of made-up sales to a monthly trend chart per store.",
+   "steps": [
+    "The coach supplies a made-up sales sheet (4 stores, 12 months).",
+    "Build a pivot table: sales by store by month.",
+    "Make a line chart with one line per store. Remove anything that doesn't help.",
+    "Exercise: Answer \"which store's sales fell most in the last quarter?\" with the chart and one sentence."
+   ],
+   "success": "The pivot totals match the raw total. The chart has a title that states the finding, not just the topic.",
+   "readings": [
+    "create-a-pivottable-to-analyze-works"
+   ],
+   "line": "build",
+   "practises": [
+    1,
+    4
+   ]
+  },
+  {
+   "id": "u1-s3",
+   "title": "Choosing an effective chart",
+   "mode": "B",
+   "unit": 1,
+   "minutes": 90,
+   "task": "Pick the right chart for a comparison, a trend or a part-to-whole, and remove clutter.",
+   "steps": [
+    "Read chapter 2 of the library copy, then talk through the main chart types with the coach.",
+    "Together: redesign a cluttered made-up chart.",
+    "Skim chapter 3 on clutter.",
+    "Exercise: Redesign the 9-slice pie chart from the skills interview and explain the choice."
+   ],
+   "success": "The redesign uses sorted bars or a better alternative, with a reason. Alex names two kinds of clutter they removed.",
+   "readings": [
+    "storytelling-with-data-cole-nussbaum"
+   ],
+   "line": "lab",
+   "practises": [
+    4
+   ]
+  },
+  {
+   "id": "u1-s4",
+   "title": "First look at Power BI",
+   "mode": "B",
+   "unit": 1,
+   "minutes": 60,
+   "task": "Install Power BI Desktop, load a spreadsheet and make one visual.",
+   "steps": [
+    "Install Power BI Desktop (free, Windows).",
+    "Work through the \"Get started\" module's first units.",
+    "Load the sales sheet from u1-s2 and recreate the trend chart.",
+    "Exercise: Add a slicer so the chart can be filtered by store."
+   ],
+   "success": "The chart matches the spreadsheet version. The slicer filters correctly.",
+   "readings": [
+    "power-bi-desktop",
+    "get-started-building-with-power-bi"
+   ],
+   "line": "lab",
+   "practises": [
+    5
+   ]
+  },
+  {
+   "id": "u1-s5",
+   "title": "Set up your portfolio folder",
+   "mode": "C",
+   "unit": 1,
+   "minutes": 60,
+   "task": "A portfolio structure that every later project drops into.",
+   "steps": [
+    "The coach shows what a one-page case study contains: question, data, method, finding, recommendation, what you'd do next.",
+    "Create the folder and a template page.",
+    "Write a first draft \"about me\" paragraph that tells the operations-to-analyst story.",
+    "Exercise: Fill in the template for the u1-s2 quick win."
+   ],
+   "success": "The template has all six parts. The quick-win page fits on one screen.",
+   "readings": [],
+   "line": "build",
+   "practises": [
+    10
+   ]
+  },
+  {
+   "id": "u2-s1",
+   "title": "Your first SELECT and WHERE",
+   "mode": "B",
+   "unit": 2,
+   "minutes": 90,
+   "task": "Write SELECT queries with WHERE conditions on one table.",
+   "steps": [
+    "The coach explains tables, rows and columns using the sales sheet Alex knows.",
+    "Do SQLBolt lessons 1 and 2 in the browser.",
+    "Install DB Browser for SQLite and open the coach's made-up `orders` database.",
+    "Exercise: List all orders over 50 from March, in the local database."
+   ],
+   "success": "The query returns the rows the coach expects. Alex explains what WHERE does without notes.",
+   "readings": [
+    "sqlbolt-lesson-1-select-queries-101",
+    "db-browser-for-sqlite"
+   ],
+   "line": "lab",
+   "practises": [
+    2
+   ],
+   "intro": {
+    "topic": "Tables, rows and columns",
+    "idea": "A database table is like one sheet. Each row is a record. SELECT picks columns and WHERE picks rows.",
+    "example": "SELECT store, total FROM orders WHERE total > 50; lists only the bigger orders.",
+    "practice": "Change the query to show only orders from Store 2.",
+    "reveal": "Add AND store = 2 to the WHERE line."
+   },
+   "recall": "What is the difference between SELECT and WHERE? Give one example of each.",
+   "how": [
+    {
+     "title": "Open the practice database",
+     "where": "local",
+     "code": "open -a \"DB Browser for SQLite\" my-plan/practice/orders.db",
+     "expect": "DB Browser opens with one table called orders."
+    }
+   ]
+  },
+  {
+   "id": "u2-s2",
+   "title": "Filtering and sorting",
+   "mode": "A",
+   "unit": 2,
+   "minutes": 90,
+   "task": "Combine conditions, sort results and limit rows.",
+   "steps": [
+    "Quick recap of u2-s1.",
+    "SQLBolt lessons 3 and 4.",
+    "Five rising-difficulty questions on the `orders` table.",
+    "Exercise: Find the ten largest orders from Store 2 in the last quarter."
+   ],
+   "success": "All five practice queries run and return sensible results. Alex spots the mistake in a query the coach breaks on purpose.",
+   "readings": [
+    "sqlbolt-lesson-4-filtering-and-sorti"
+   ],
+   "line": "drill",
+   "practises": [
+    2
+   ],
+   "learnFirst": [
+    "u2-s1"
+   ]
+  },
+  {
+   "id": "u2-s3",
+   "title": "Counting and totals with GROUP BY",
+   "mode": "B",
+   "unit": 2,
+   "minutes": 90,
+   "task": "Use COUNT, SUM, AVG and GROUP BY to summarise.",
+   "steps": [
+    "The coach links GROUP BY to the pivot table Alex already knows.",
+    "SQLBolt lessons 10 and 11.",
+    "Rebuild the u1-s2 pivot table in SQL.",
+    "Exercise: Total sales and number of orders per store per month."
+   ],
+   "success": "The SQL totals match the pivot table. Alex explains the difference between WHERE and HAVING.",
+   "readings": [
+    "sqlbolt-lesson-10-queries-with-aggre"
+   ],
+   "line": "lab",
+   "practises": [
+    2
+   ],
+   "learnFirst": [
+    "u2-s1"
+   ]
+  },
+  {
+   "id": "u2-s4",
+   "title": "Review: weeks 1–3",
+   "mode": "R",
+   "unit": 2,
+   "minutes": 60,
+   "task": "Recall and apply everything so far without notes.",
+   "steps": [
+    "Recall questions, one at a time.",
+    "One mixed task: question → query → chart.",
+    "Exercise: A made-up manager asks \"which store has the most small orders?\" Phrase the question, write the query, sketch the chart.."
+   ],
+   "success": "The question is precise and the query runs. Alex names one thing to revisit.",
+   "readings": [
+    "sqlbolt-review-simple-select-queries"
+   ],
+   "line": "review",
+   "practises": [
+    8,
+    4,
+    2
+   ]
+  },
+  {
+   "id": "u3-s1",
+   "title": "SQL drills",
+   "mode": "A",
+   "unit": 3,
+   "minutes": 90,
+   "task": "Write the queries from u2 faster and with fewer errors.",
+   "steps": [
+    "Five questions on a new made-up dataset.",
+    "One \"spot the bug\" query.",
+    "Exercise: Five queries, timed loosely, without looking at earlier answers."
+   ],
+   "success": "At least four of five are correct first time. The bug is found and explained.",
+   "readings": [],
+   "line": "drill",
+   "practises": [
+    2
+   ]
+  },
+  {
+   "id": "u3-s2",
+   "title": "Chart makeovers",
+   "mode": "R",
+   "unit": 3,
+   "minutes": 90,
+   "task": "Recall chart choice and decluttering.",
+   "steps": [
+    "Recall questions on u1-s3.",
+    "Make over one cluttered made-up chart.",
+    "Exercise: The makeover, plus a one-sentence title stating the finding."
+   ],
+   "success": "The chart type fits the message. The title states a finding.",
+   "readings": [],
+   "line": "review",
+   "practises": [
+    4,
+    1
+   ]
+  },
+  {
+   "id": "u3-s3",
+   "title": "SQL check 1",
+   "mode": "H",
+   "unit": 3,
+   "minutes": 60,
+   "task": "Show independent single-table SQL on an unseen dataset.",
+   "steps": [
+    "The coach checks u2 and u3 are done.",
+    "Three unfamiliar questions, one at a time, with one follow-up each.",
+    "Exercise: Three questions on an unseen made-up dataset (filter, sort, group)."
+   ],
+   "success": "Two of three are correct without help. The coach records an observed SQL level.",
+   "readings": [],
+   "line": "assess",
+   "practises": [
+    2
+   ],
+   "type": "assessment",
+   "learnFirst": [
+    "u2-s1",
+    "u2-s2",
+    "u2-s3",
+    "u3-s1"
+   ]
+  },
+  {
+   "id": "u4-s1",
+   "title": "Spotting problems in a messy export",
+   "mode": "B",
+   "unit": 4,
+   "minutes": 90,
+   "task": "Find duplicates, inconsistent labels, text dates and blanks, and decide what to do with each.",
+   "steps": [
+    "The coach explains the \"never edit the original\" rule and a change log.",
+    "Read the Microsoft guide together and try three of its techniques.",
+    "Find every problem in a small made-up export.",
+    "Exercise: List every problem in a made-up returns export, with a proposed fix for each."
+   ],
+   "success": "At least eight of the ten planted problems are found. Each fix is written in the change log.",
+   "readings": [
+    "top-ten-ways-to-clean-your-data"
+   ],
+   "line": "lab",
+   "practises": [
+    3
+   ]
+  },
+  {
+   "id": "u4-s2",
+   "title": "Clean a messy returns export",
+   "mode": "A",
+   "unit": 4,
+   "minutes": 90,
+   "task": "Apply the fixes from u4-s1 in a copy, with a change log.",
+   "steps": [
+    "Copy the original.",
+    "Fix store labels, dates and duplicates.",
+    "Check the row count before and after.",
+    "Exercise: Produce a clean file and a change log for the made-up export."
+   ],
+   "success": "Row counts are explained (e.g. \"removed 14 duplicates\"). No mixed date formats remain.",
+   "readings": [],
+   "line": "drill",
+   "practises": [
+    3,
+    1
+   ]
+  },
+  {
+   "id": "u4-s3",
+   "title": "Review: SQL and cleaning",
+   "mode": "R",
+   "unit": 4,
+   "minutes": 45,
+   "task": "Recall u2 and u4-s1 before combining them.",
+   "steps": [
+    "Recall questions, one at a time.",
+    "Explain the change log idea back to the coach.",
+    "Exercise: Answer five recall questions without notes."
+   ],
+   "success": "Four of five answered correctly.",
+   "readings": [],
+   "line": "review",
+   "practises": [
+    2,
+    3
+   ]
+  },
+  {
+   "id": "u4-s4",
+   "title": "Cleaning with SQL",
+   "mode": "B",
+   "unit": 4,
+   "minutes": 90,
+   "task": "Use TRIM, LOWER, REPLACE and CASE to standardise values in a query.",
+   "steps": [
+    "The coach shows each function on the store-label problem.",
+    "Together: standardise \"Store 4\", \"store4\" and \"Store 04\".",
+    "Exercise: A query that returns one clean store name per row for the whole returns table."
+   ],
+   "success": "Exactly four distinct store names come back. Alex explains why this is safer than editing by hand.",
+   "readings": [
+    "sqlite-built-in-scalar-functions"
+   ],
+   "line": "lab",
+   "practises": [
+    2,
+    3
+   ]
+  },
+  {
+   "id": "u4-s5",
+   "title": "Mini case: why are returns up at Store 3?",
+   "mode": "C",
+   "unit": 4,
+   "minutes": 90,
+   "task": "Clean, analyse and explain a small made-up case end to end.",
+   "steps": [
+    "Phrase the question.",
+    "Clean the data (with a change log).",
+    "Query, chart and write a one-page case study using the portfolio template.",
+    "Exercise: The case study itself."
+   ],
+   "success": "The finding is supported by a query and one chart. The change log explains every cleaning step.",
+   "readings": [],
+   "line": "build",
+   "practises": [
+    3,
+    2,
+    8,
+    10
+   ],
+   "career": [
+    {
+     "role": "analyst",
+     "proof": "One case study where cleaning changed the answer, with the change log."
+    }
+   ],
+   "related": [
+    "u7-s1"
+   ]
+  },
+  {
+   "id": "u4-s6",
+   "title": "Cleaning check",
+   "mode": "H",
+   "unit": 4,
+   "minutes": 60,
+   "task": "Show independent cleaning on an unseen export.",
+   "steps": [
+    "The coach checks u4-s1 to u4-s5 are done.",
+    "One unseen export, one follow-up question.",
+    "Exercise: Clean an unseen made-up export and explain three decisions."
+   ],
+   "success": "Eight of ten planted problems handled. The coach records an observed level.",
+   "readings": [],
+   "line": "assess",
+   "practises": [
+    3
+   ],
+   "type": "assessment"
+  },
+  {
+   "id": "u4-s7",
+   "title": "Review: phase 1",
+   "mode": "R",
+   "unit": 4,
+   "minutes": 60,
+   "task": "Consolidate phase 1 before moving on.",
+   "steps": [
+    "Recall questions across the phase.",
+    "Update the portfolio page from u4-s5.",
+    "Exercise: Explain the u4-s5 case study in two minutes."
+   ],
+   "success": "The explanation covers question, method, finding and next step.",
+   "readings": [],
+   "line": "review",
+   "practises": [
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "u5-s1",
+   "title": "Power BI basics",
+   "mode": "B",
+   "unit": 5,
+   "minutes": 90,
+   "task": "Load the cleaned sales table into Power BI and build one page with three visuals.",
+   "steps": [
+    "Import the made-up sales CSV.",
+    "Build a card, a bar chart by store and a monthly line chart.",
+    "Add one slicer for the store."
+   ],
+   "success": "The page answers “which store fell most?” in under ten seconds.",
+   "readings": [
+    "power-bi-desktop",
+    "get-started-with-power-bi"
+   ],
+   "line": "lab",
+   "practises": [
+    5,
+    4
+   ]
+  },
+  {
+   "id": "u5-s2",
+   "title": "Build a store dashboard",
+   "mode": "C",
+   "unit": 5,
+   "minutes": 90,
+   "task": "Turn the mini case into a one-page Power BI dashboard a store manager could use every Monday.",
+   "steps": [
+    "Agree with your assistant what the manager must see first.",
+    "Build the page and check every number against the spreadsheet.",
+    "Write a two-line guide for the manager."
+   ],
+   "success": "Totals match the spreadsheet and the title states the finding.",
+   "readings": [
+    "power-bi-desktop"
+   ],
+   "line": "build",
+   "practises": [
+    5,
+    9
+   ],
+   "career": [
+    {
+     "role": "reporting",
+     "proof": "A dashboard whose numbers match the source, with a short user guide."
+    }
+   ]
+  },
+  {
+   "id": "u6-s1",
+   "title": "Averages, spread and outliers",
+   "mode": "B",
+   "unit": 6,
+   "minutes": 60,
+   "task": "Use mean, median and range to describe a week of made-up sales, and spot an outlier.",
+   "steps": [
+    "Your assistant explains median versus mean with one store.",
+    "Calculate both for each store.",
+    "Decide whether the outlier is an error or a real event."
+   ],
+   "success": "You can say in one sentence why the median moved less than the mean.",
+   "readings": [
+    "khan-statistics"
+   ],
+   "line": "lab",
+   "practises": [
+    6
+   ]
+  },
+  {
+   "id": "u6-s2",
+   "title": "Statistics check",
+   "mode": "H",
+   "unit": 6,
+   "minutes": 45,
+   "task": "Show independent descriptive statistics on an unseen made-up dataset.",
+   "steps": [
+    "Two short questions, one at a time.",
+    "One follow-up question each."
+   ],
+   "success": "One of two correct without help, with the reasoning explained.",
+   "readings": [],
+   "line": "lab",
+   "practises": [
+    6
+   ],
+   "type": "assessment",
+   "learnFirst": [
+    "u6-s1"
+   ]
+  },
+  {
+   "id": "u7-s1",
+   "title": "Portfolio project: weekly sales review",
+   "mode": "C",
+   "unit": 7,
+   "minutes": 120,
+   "task": "Write a second case study from question to recommendation using SQL, a chart and a dashboard.",
+   "steps": [
+    "Phrase the question with the manager.",
+    "Query, clean and chart.",
+    "Write the one-page case study and a 90-second summary."
+   ],
+   "success": "A friend who works as an analyst can follow the case study without asking you a question.",
+   "readings": [],
+   "line": "build",
+   "practises": [
+    10,
+    2,
+    8
+   ],
+   "career": [
+    {
+     "role": "analyst",
+     "proof": "A second case study from question to recommendation."
+    },
+    {
+     "role": "reporting",
+     "proof": "A dashboard page as part of the case study."
+    }
+   ]
+  },
+  {
+   "id": "u8-s1",
+   "title": "Interview practice: talk through a case",
+   "mode": "O",
+   "unit": 8,
+   "minutes": 60,
+   "task": "Your assistant plays a hiring manager. Present one case study and answer follow-up questions.",
+   "steps": [
+    "Present for three minutes.",
+    "Answer three follow-ups, one at a time.",
+    "Get one strength and one change to practise."
+   ],
+   "success": "You can explain what you did yourself and what you would do with more time.",
+   "readings": [],
+   "line": "lab",
+   "practises": [
+    11,
+    9
+   ],
+   "career": [
+    {
+     "role": "analyst",
+     "proof": "A three-minute case walkthrough that survives three follow-ups."
+    }
+   ]
+  },
+  {
+   "id": "u8-s2",
+   "title": "Draft your CV for analyst roles",
+   "mode": "C",
+   "unit": 8,
+   "minutes": 60,
+   "task": "Rewrite your CV around two case studies and your retail numbers.",
+   "steps": [
+    "List three achievements with numbers.",
+    "Write two project bullets in the form action, method, result.",
+    "Check every claim is something you did."
+   ],
+   "success": "Each bullet names an action, a method and a result.",
+   "readings": [],
+   "line": "build",
+   "practises": [
+    10,
+    11
+   ]
+  }
+ ],
+ "certLessons": [
+  {
+   "id": "cert-kaggle-1",
+   "title": "Kaggle Learn: Intro to SQL",
+   "credential": "kaggle-learn",
+   "minutes": 180,
+   "mode": "B",
+   "task": "Complete the free Intro to SQL course and its exercises.",
+   "steps": [
+    "Do one lesson per sitting.",
+    "Note one query you would reuse."
+   ],
+   "readings": []
+  },
+  {
+   "id": "cert-kaggle-2",
+   "title": "Kaggle Learn: Data Visualization",
+   "credential": "kaggle-learn",
+   "minutes": 240,
+   "mode": "B",
+   "task": "Complete the free Data Visualization course.",
+   "steps": [
+    "Do one lesson per sitting.",
+    "Redraw one chart from your own work."
+   ],
+   "readings": []
+  },
+  {
+   "id": "cert-pl300-1",
+   "title": "PL-300 study: prepare and model data",
+   "credential": "pl-300",
+   "minutes": 240,
+   "mode": "B",
+   "task": "Work through the Microsoft Learn data analyst path, prepare and model sections.",
+   "steps": [
+    "One module per sitting.",
+    "Rebuild one exercise with your sample data."
+   ],
+   "readings": []
+  }
+ ],
+ "resources": {
+  "create-a-pivottable-to-analyze-works": {
+   "title": "Create a PivotTable to analyze worksheet data",
+   "kind": "Guide",
+   "section": "whole page",
+   "url": "https://support.microsoft.com/en-us/office/create-a-pivottable-to-analyze-worksheet-data-a9a84538-bfe9-40a9-a8e9-f99134456576",
+   "cost": "free"
+  },
+  "storytelling-with-data-cole-nussbaum": {
+   "title": "Storytelling with Data (Cole Nussbaumer Knaflic, 2015)",
+   "kind": "Book",
+   "section": "Chapter 2 \"Choosing an effective visual\" and chapter 3 \"Clutter is your enemy!\"",
+   "url": "https://www.storytellingwithdata.com/books",
+   "cost": "library"
+  },
+  "power-bi-desktop": {
+   "title": "Power BI Desktop",
+   "kind": "Tool",
+   "section": "Free download for Windows",
+   "url": "https://www.microsoft.com/en-us/power-platform/products/power-bi/desktop",
+   "cost": "free"
+  },
+  "get-started-building-with-power-bi": {
+   "title": "Get started building with Power BI",
+   "kind": "Course",
+   "section": "first three units",
+   "url": "https://learn.microsoft.com/en-us/training/modules/get-started-with-power-bi/",
+   "cost": "free"
+  },
+  "sqlbolt-lesson-1-select-queries-101": {
+   "title": "SQLBolt lesson 1: SELECT queries 101",
+   "kind": "Guide",
+   "section": "lessons 1–2",
+   "url": "https://sqlbolt.com/lesson/select_queries_introduction",
+   "cost": "free"
+  },
+  "db-browser-for-sqlite": {
+   "title": "DB Browser for SQLite",
+   "kind": "Tool",
+   "section": "download page",
+   "url": "https://sqlitebrowser.org/",
+   "cost": "free"
+  },
+  "sqlbolt-lesson-4-filtering-and-sorti": {
+   "title": "SQLBolt lesson 4: Filtering and sorting query results",
+   "kind": "Guide",
+   "section": "lessons 3–4",
+   "url": "https://sqlbolt.com/lesson/filtering_sorting_query_results",
+   "cost": "free"
+  },
+  "sqlbolt-lesson-10-queries-with-aggre": {
+   "title": "SQLBolt lesson 10: Queries with aggregates",
+   "kind": "Guide",
+   "section": "lessons 10–11",
+   "url": "https://sqlbolt.com/lesson/select_queries_with_aggregates",
+   "cost": "free"
+  },
+  "sqlbolt-review-simple-select-queries": {
+   "title": "SQLBolt review: simple SELECT queries",
+   "kind": "Guide",
+   "section": "whole page",
+   "url": "https://sqlbolt.com/lesson/select_queries_review",
+   "cost": "free"
+  },
+  "top-ten-ways-to-clean-your-data": {
+   "title": "Top ten ways to clean your data",
+   "kind": "Guide",
+   "section": "whole page",
+   "url": "https://support.microsoft.com/en-us/office/top-ten-ways-to-clean-your-data-2844b620-677c-47a7-ac3e-c2e157d1db19",
+   "cost": "free"
+  },
+  "sqlite-built-in-scalar-functions": {
+   "title": "SQLite built-in scalar functions",
+   "kind": "Guide",
+   "section": "trim(), lower(), replace()",
+   "url": "https://www.sqlite.org/lang_corefunc.html",
+   "cost": "free"
+  },
+  "get-started-with-power-bi": {
+   "title": "Get started with Power BI",
+   "kind": "Course",
+   "section": "Microsoft Learn module",
+   "url": "https://learn.microsoft.com/en-us/training/modules/get-started-with-power-bi/",
+   "cost": "free"
+  },
+  "khan-statistics": {
+   "title": "Khan Academy: Statistics and probability",
+   "kind": "Course",
+   "section": "Summarizing quantitative data",
+   "url": "https://www.khanacademy.org/math/statistics-probability",
+   "cost": "free"
+  }
+ },
+ "credentials": [
+  {
+   "id": "kaggle-learn",
+   "provider": "Kaggle",
+   "title": "Kaggle Learn certificates",
+   "kind": "Completion certificate",
+   "cost": "Free",
+   "role": "Data Analyst",
+   "recommended": true,
+   "providerCourses": true,
+   "detail": "Short, free courses with a certificate of completion for each. Good proof of steady practice, not a formal certification.",
+   "links": [
+    [
+     "Kaggle Learn",
+     "https://www.kaggle.com/learn"
+    ]
+   ],
+   "slots": [
+    "u2-s1"
+   ]
+  },
+  {
+   "id": "pl-300",
+   "provider": "Microsoft",
+   "title": "PL-300: Power BI Data Analyst Associate",
+   "kind": "Certification exam",
+   "cost": "Paid exam · free study path",
+   "role": "Reporting / BI Analyst",
+   "detail": "Many reporting roles in the Netherlands ask for Power BI. Study for free first. Book the paid exam only when a job you want asks for it.",
+   "links": [
+    [
+     "Official certification page",
+     "https://learn.microsoft.com/en-us/credentials/certifications/data-analyst-associate/"
+    ]
+   ],
+   "slots": [
+    "u5-s1",
+    "u5-s2"
+   ]
+  },
+  {
+   "id": "google-da",
+   "provider": "Google",
+   "title": "Google Data Analytics Professional Certificate",
+   "kind": "Course",
+   "cost": "Paid subscription · financial aid available",
+   "role": "Data Analyst",
+   "detail": "A long structured course. Alex stopped long courses twice before, so this is optional and later.",
+   "links": [
+    [
+     "Course page",
+     "https://www.coursera.org/professional-certificates/google-data-analytics"
+    ]
+   ],
+   "slots": []
+  }
+ ],
+ "journey": {
+  "-1": {
+   "label": "Starter lab",
+   "skill": "Decide what to automate and what a person should check",
+   "proof": "Eight labelled rows and a recommendation.",
+   "skills": [
+    8
+   ],
+   "uses": {
+    "analyst": "Analysts decide which odd numbers are errors before anyone draws a conclusion.",
+    "reporting": "Dashboards need rules for which data to trust."
+   }
+  },
+  "1": {
+   "label": "Questions and charts",
+   "skill": "Turn a vague request into a precise question and a clear chart",
+   "proof": "Three rewritten questions and one redesigned chart.",
+   "skills": [
+    8,
+    4,
+    1
+   ],
+   "uses": {
+    "analyst": "Most analyst work starts with a vague request from a manager.",
+    "reporting": "A dashboard title should state the finding."
+   }
+  },
+  "2": {
+   "label": "First SQL",
+   "skill": "Write SELECT, WHERE and GROUP BY queries on one table",
+   "proof": "Saved queries that answer three questions.",
+   "skills": [
+    2
+   ],
+   "uses": {
+    "analyst": "SQL is asked for in almost every analyst job advert.",
+    "reporting": "BI tools read from SQL databases."
+   }
+  },
+  "3": {
+   "label": "SQL practice",
+   "skill": "Write single-table SQL without help",
+   "proof": "An observed SQL check.",
+   "skills": [
+    2
+   ],
+   "uses": {
+    "analyst": "Live SQL tests are common in interviews.",
+    "reporting": "You will query sources to check dashboard numbers."
+   }
+  },
+  "4": {
+   "label": "Cleaning data",
+   "skill": "Clean messy data and explain every change",
+   "proof": "A change log and a mini case study.",
+   "skills": [
+    3,
+    2,
+    10
+   ],
+   "uses": {
+    "analyst": "Cleaning often takes more time than analysis.",
+    "reporting": "Trustworthy numbers depend on clean sources."
+   }
+  },
+  "5": {
+   "label": "Power BI",
+   "skill": "Build a dashboard a manager can read in ten seconds",
+   "proof": "A one-page dashboard that matches the source.",
+   "skills": [
+    5,
+    4
+   ],
+   "uses": {
+    "analyst": "Some analyst roles expect a BI tool.",
+    "reporting": "Power BI is the core tool for this role."
+   }
+  },
+  "6": {
+   "label": "Statistics",
+   "skill": "Describe data with averages, spread and outliers",
+   "proof": "An observed statistics check.",
+   "skills": [
+    6
+   ],
+   "uses": {
+    "analyst": "You need to say whether a change is unusual.",
+    "reporting": "Averages on a dashboard can mislead."
+   }
+  },
+  "7": {
+   "label": "Second project",
+   "skill": "Take a question all the way to a recommendation",
+   "proof": "A second case study.",
+   "skills": [
+    10,
+    2,
+    8
+   ],
+   "uses": {
+    "analyst": "Two case studies give you interview stories.",
+    "reporting": "Show a dashboard inside a real story."
+   }
+  },
+  "8": {
+   "label": "Interviews",
+   "skill": "Present a case and answer follow-ups",
+   "proof": "A practised walkthrough and a new CV.",
+   "skills": [
+    11,
+    9
+   ],
+   "uses": {
+    "analyst": "Case walkthroughs are a common interview step.",
+    "reporting": "Expect to demo a dashboard live."
+   }
+  }
+ },
+ "stages": [
+  {
+   "label": "Foundations",
+   "description": "Questions, charts, SQL and cleaning, ending with your first case study.",
+   "units": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "label": "Tools and evidence",
+   "description": "Power BI, statistics, a second project and interview practice.",
+   "units": [
+    5,
+    6,
+    7,
+    8
+   ]
+  }
+ ],
+ "focus": [
+  {
+   "name": "Try a small decision",
+   "ids": [
+    "lab-frame",
+    "lab-rules",
+    "lab-eval",
+    "lab-pitch"
+   ]
+  },
+  {
+   "name": "First case study",
+   "ids": [
+    "u1-s1",
+    "u1-s2",
+    "u1-s3",
+    "u2-s1",
+    "u2-s2",
+    "u2-s3",
+    "u4-s1",
+    "u4-s2",
+    "u4-s5"
+   ]
+  }
+ ],
+ "roles": {
+  "analyst": {
+   "name": "Data Analyst",
+   "icon": "ChartLine",
+   "goal": "Answer business questions from sales and operations data.",
+   "history": "Six years of running the weekly sales spreadsheet for four stores is a real starting point. Be clear about which work was yours.",
+   "gap": "Show independent SQL, a cleaned dataset with a change log and two case studies you can talk through.",
+   "titles": "Data Analyst · Junior Data Analyst · Business Analyst (data)",
+   "milestones": [
+    {
+     "key": "u1-s1",
+     "label": "Questions",
+     "proof": "Three vague requests rewritten as precise questions."
+    },
+    {
+     "key": "u3-s3",
+     "label": "SQL",
+     "proof": "An observed SQL check."
+    },
+    {
+     "key": "u4-s5",
+     "label": "First case",
+     "proof": "A case study where cleaning changed the answer."
+    },
+    {
+     "key": "u7-s1",
+     "label": "Second case",
+     "proof": "A case study from question to recommendation."
+    },
+    {
+     "key": "u8-s1",
+     "label": "Interview",
+     "proof": "A case walkthrough that survives three follow-ups."
+    }
+   ]
+  },
+  "reporting": {
+   "name": "Reporting / BI Analyst",
+   "icon": "Layers3",
+   "goal": "Build dashboards people trust and use every week.",
+   "history": "You already make the weekly report colleagues rely on. The gap is the tool and the habit of checking every number.",
+   "gap": "Show a Power BI dashboard that matches its source, with a short user guide.",
+   "titles": "Reporting Analyst · BI Analyst · Power BI Developer (junior)",
+   "milestones": [
+    {
+     "key": "u1-s3",
+     "label": "Charts",
+     "proof": "A redesigned chart with a reason."
+    },
+    {
+     "key": "u5-s2",
+     "label": "Dashboard",
+     "proof": "A dashboard that matches its source."
+    },
+    {
+     "key": "u7-s1",
+     "label": "Case",
+     "proof": "A dashboard inside a case study."
+    }
+   ]
+  }
+ },
+ "skills": [
+  {
+   "id": 1,
+   "title": "Spreadsheets (formulas, pivot tables)",
+   "scores": [
+    "3E",
+    "3E",
+    "2S",
+    "n/a",
+    "3S"
+   ],
+   "target": "4 / n/a / 4"
+  },
+  {
+   "id": 2,
+   "title": "SQL queries",
+   "scores": [
+    "1E",
+    "1E",
+    "1S",
+    "n/a",
+    "1S"
+   ],
+   "target": "3 / n/a / 3"
+  },
+  {
+   "id": 3,
+   "title": "Cleaning and preparing data",
+   "scores": [
+    "2S",
+    "1E",
+    "1S",
+    "n/a",
+    "2S"
+   ],
+   "target": "3 / n/a / 3"
+  },
+  {
+   "id": 4,
+   "title": "Choosing and building clear charts",
+   "scores": [
+    "2E",
+    "2E",
+    "2S",
+    "n/a",
+    "2S"
+   ],
+   "target": "3 / n/a / 4"
+  },
+  {
+   "id": 5,
+   "title": "Power BI dashboards",
+   "scores": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "target": "3 / 2 / 3"
+  },
+  {
+   "id": 6,
+   "title": "Descriptive statistics",
+   "scores": [
+    "1E",
+    "1S",
+    "1S",
+    "n/a",
+    "1S"
+   ],
+   "target": "2 / n/a / 3"
+  },
+  {
+   "id": 7,
+   "title": "Python for data analysis",
+   "scores": [
+    "0",
+    "0",
+    "0",
+    "n/a",
+    "0"
+   ],
+   "target": "2 / n/a / n/a"
+  },
+  {
+   "id": 8,
+   "title": "Turning a vague request into an analysis question",
+   "scores": [
+    "3E",
+    "3E",
+    "n/a",
+    "n/a",
+    "3E"
+   ],
+   "target": "4 / n/a / 4"
+  },
+  {
+   "id": 9,
+   "title": "Explaining findings to non-specialists",
+   "scores": [
+    "3E",
+    "3E",
+    "n/a",
+    "n/a",
+    "3S"
+   ],
+   "target": "4 / n/a / 4"
+  },
+  {
+   "id": 10,
+   "title": "Portfolio of case studies",
+   "scores": [
+    "0",
+    "0",
+    "0",
+    "n/a",
+    "0"
+   ],
+   "target": "3 / n/a / 3"
+  },
+  {
+   "id": 11,
+   "title": "Analyst interviews",
+   "scores": [
+    "2E",
+    "2E",
+    "n/a",
+    "n/a",
+    "2S"
+   ],
+   "target": "3 / n/a / 3"
+  }
+ ],
+ "lab": {
+  "title": "Starter lab",
+  "question": "Is this sales record a mistake?",
+  "itemName": "sales rows",
+  "intro": "Eight fictional rows from one store’s sales export, three choices. Mark clear typing or system errors as error, genuine unusual sales as real, and anything you cannot tell as check, for a person to look at.",
+  "summary": "Label eight odd sales rows yourself, then compare a simple rule with an AI model.",
+  "categories": [
+   {
+    "id": "error",
+    "label": "Error",
+    "rule": "for a clear typing or system mistake",
+    "keywords": [
+     "negative",
+     "duplicate",
+     "99999"
+    ]
+   },
+   {
+    "id": "real",
+    "label": "Real event",
+    "rule": "for a genuine unusual sale",
+    "keywords": [
+     "promotion",
+     "holiday",
+     "bulk order"
+    ]
+   },
+   {
+    "id": "check",
+    "label": "Check",
+    "rule": ""
+   }
+  ],
+  "costs": {
+   "review": 3,
+   "wrong": 20
+  },
+  "ruleTask": "Write a rule as a spreadsheet formula or a short checklist that gives error, real or check for each row.",
+  "lessons": {
+   "frame": "lab-frame",
+   "rules": "lab-rules",
+   "eval": "lab-eval",
+   "pitch": "lab-pitch"
+  },
+  "requests": [
+   "Store 2 · Tuesday · quantity -4 on a till receipt with no return slip",
+   "Store 1 · Saturday · sales three times normal on the first day of a promotion",
+   "Store 3 · Monday · the same receipt number appears twice with identical items",
+   "Store 4 · Thursday · one sale of 99999 euros for a single phone case",
+   "Store 1 · Wednesday · a bulk order of 40 umbrellas from a local hotel",
+   "Store 2 · Friday · sales 30% lower than last Friday, no note from the manager",
+   "Store 3 · Sunday · sales recorded although the store is closed on Sundays",
+   "Store 4 · holiday Monday · sales double the normal Monday"
+  ]
+ },
+ "voice": {
+  "audience": "a busy store manager",
+  "benchmark": "Have me explain to a busy store manager in 90 seconds whether to clean last week’s sales data by hand, with a rule or with an AI model. I should give one risk, a fallback and how I would know it worked.",
+  "example": "Check negative quantities by hand first. That catches most errors. If there is a return slip, leave it."
+ },
+ "guide": {
+  "intro": [
+   "Your strongest starting point is the analysis you already do in retail. This plan turns it into evidence an employer can check: SQL, clean data, clear charts and two case studies.",
+   "Every lesson uses made-up data. Keep anything from your real employer off this computer."
+  ],
+  "gaps": [
+   {
+    "title": "Ask a real analyst to review one project",
+    "detail": "Your friend who works as an analyst can read the first case study and tell you what would confuse an interviewer.",
+    "ids": [
+     "u4-s5"
+    ]
+   },
+   {
+    "title": "Practise SQL without help",
+    "detail": "Repeat the SQL check on a new dataset before you claim SQL on your CV.",
+    "ids": [
+     "u3-s3"
+    ]
+   }
+  ]
+ },
+ "milestones": [],
+ "foundationSections": [],
+ "links": [
+  {
+   "group": "Practice data",
+   "title": "Kaggle Learn",
+   "url": "https://www.kaggle.com/learn"
+  }
+ ],
+ "prompts": {
+  "A": {
+   "title": "Explain it back",
+   "text": "Ask me to explain [concept] in my own words, one question at a time. Do not correct me until I finish. Then point out one gap."
+  }
+ }
+}
