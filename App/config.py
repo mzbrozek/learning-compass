@@ -18,6 +18,7 @@ JOBS_FILE = PLAN / 'jobs.json'
 PRACTICE = PLAN / 'practice'
 DASHBOARD_PORT = int(os.environ.get('LEARNING_COMPASS_PORT') or 48780)
 APP_ID = 'learning-compass'
+VERSION = '1.0.0'
 
 DEFAULTS = {
     'learner': '',

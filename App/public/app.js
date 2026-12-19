@@ -104,6 +104,13 @@ async function api(name, body){
     }
     const r=await fetch('/api/'+name,options)
     const data=await r.json()
+    // A restarted dashboard has a new connection token: reload once to pick it up.
+    if(r.status===403&&!sessionStorage.getItem('lc-reloaded')){
+        sessionStorage.setItem('lc-reloaded','1')
+        location.reload()
+        return new Promise(()=>{})
+    }
+    if(r.ok)sessionStorage.removeItem('lc-reloaded')
     if(!r.ok){
         const error=new Error(data.error||'Please try again.')
         error.code=r.status

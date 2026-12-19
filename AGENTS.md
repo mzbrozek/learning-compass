@@ -31,9 +31,9 @@ When the learner asks you to "set this up", "get this from GitHub" or similar:
 
 **If port 48780 is taken** by another program, put `LEARNING_COMPASS_PORT=48781` (or another free number) in front of every `learn.py` command and give them that address instead.
 
-**Restarting the dashboard** after a course change: run `python3 -B learn.py open --restart`. The learner then reloads the page. `python3 -B learn.py stop` stops it. It also stops by itself after four hours unused, and `open` starts it again.
+**Restarting the dashboard.** `python3 -B learn.py open` restarts it by itself when the course, settings or app have changed since it started, and an open page reconnects on its own. `open --restart` forces a restart. `python3 -B learn.py stop` stops it. It also stops by itself after four hours unused, and `open` starts it again.
 
-**Updating the project later.** If they ask to update Learning Compass, run `git pull` (or download the ZIP into a temporary folder and copy everything except `my-plan/` across). Never touch `my-plan/` during an update. Run `python3 -B learn.py check` afterwards.
+**Updating the project later.** If they ask to update Learning Compass, tell them the current version (`python3 -B learn.py --version`), then run `git pull` (or download the ZIP into a temporary folder and copy everything except `my-plan/` across). Never touch `my-plan/` during an update. Afterwards run `python3 -B learn.py check`, then `python3 -B learn.py open`, and tell them what changed from [CHANGELOG.md](CHANGELOG.md).
 
 ## 2. What they can say
 

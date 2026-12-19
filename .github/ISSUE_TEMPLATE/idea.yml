@@ -1,0 +1,13 @@
+name: Idea or improvement
+description: A better question, resource rule, dashboard feature or example.
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: "**This page is public.** Use made-up examples, never your own plan or CV."
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you change, and why would it help learners?
+    validations:
+      required: true

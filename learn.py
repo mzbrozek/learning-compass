@@ -6,10 +6,15 @@ import json
 import sys
 import re
 sys.dont_write_bytecode=True
+if sys.version_info<(3,9):
+    sys.exit('Learning Compass needs Python 3.9 or newer. This is Python '+sys.version.split()[0]+'. On a Mac, run /usr/bin/python3 -B learn.py instead.')
+if sys.platform.startswith('win'):
+    sys.exit('The dashboard runs on a Mac only for now. On Windows, use the document version: START.md, step 0.')
 from App.course import INDEX, COURSE, CATEGORIES, LOAD_ERROR, prompt, study_text
 from App.store import Store, CAPS
 from App.check import check
 from App.server import PORT, serve, launch, stop
+from App.config import VERSION
 from App.sync import Sync
 from App import voice
 
@@ -30,6 +35,7 @@ def checkpoint(state,key):
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--version',action='version',version='Learning Compass '+VERSION)
     cmd=parser.add_subparsers(dest='cmd')
     for name in ['open','serve']:
         p=cmd.add_parser(name)

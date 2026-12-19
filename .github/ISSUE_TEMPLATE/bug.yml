@@ -1,0 +1,48 @@
+name: Something isn't working
+description: Setup, the interview, a lesson or the dashboard went wrong.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This page is public.** Don't paste your plan, CV, notes, names, employer or anything else personal. Describe what happened in general terms, or ask your assistant to write a version with made-up details.
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where did it happen?
+      options:
+        - Setup
+        - Interview or plan
+        - A lesson or logging a session
+        - The dashboard
+        - Voice reviews
+        - Document version (ordinary chat)
+    validations:
+      required: true
+  - type: input
+    id: assistant
+    attributes:
+      label: Which assistant and app?
+      placeholder: For example the Claude desktop app's Code tab, ChatGPT in a browser, Cursor
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Learning Compass version
+      description: Ask your assistant to run "python3 -B learn.py --version". Leave empty for the document version.
+      placeholder: Learning Compass 1.0.0
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+      description: Paste the exact error message if there was one. Remove any personal details from it first.
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy
+      options:
+        - label: I removed personal details from everything above.
+          required: true

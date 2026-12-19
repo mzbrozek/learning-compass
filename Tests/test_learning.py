@@ -189,6 +189,28 @@ class Local(unittest.TestCase):
                 self.assertEqual(check.check(),1)
             self.assertIn(phrase,out.getvalue())
 
+    def test_release_version_and_stamp(self):
+        out=io.StringIO()
+        with redirect_stdout(out),patch('sys.argv',['learn.py','--version']),self.assertRaises(SystemExit):
+            learn.main()
+        self.assertEqual(out.getvalue().strip(),'Learning Compass '+server.VERSION)
+        self.assertRegex(server.VERSION,r'^\d+\.\d+\.\d+$')
+        self.assertIn('## '+server.VERSION+' ',(ROOT/'CHANGELOG.md').read_text())
+        course_file=self.h/'course.json'
+        course_file.write_text('{}')
+        with patch('App.server.COURSE_FILE',course_file):
+            before=server.stamp()
+            self.assertEqual(before,server.stamp())
+            os.utime(course_file,ns=(1,10**18))
+            self.assertNotEqual(before,server.stamp())
+
+    def test_open_refuses_another_plans_dashboard(self):
+        other=dict(app='learning-compass',plan='someone-else',pid=1,stamp='x')
+        with patch('App.server.health',return_value=other),patch('App.server.stop') as stopped:
+            with self.assertRaisesRegex(ValueError,'another plan folder'):
+                server.launch(48780,False)
+        stopped.assert_not_called()
+
     def test_bootstrap(self):
         c=server.bootstrap()
         self.assertEqual(len(c['lessons']),30)
@@ -369,6 +391,7 @@ class Local(unittest.TestCase):
             self.assertIn(b'learning-compass',request('/health')[1])
             info=json.loads(request('/health')[1])
             self.assertEqual((info['plan'],info['pid']),(server.PLAN_ID,os.getpid()))
+            self.assertEqual((info['release'],info['stamp']),(server.VERSION,server.STAMP))
             self.assertNotIn(str(PLAN),json.dumps(info))
             self.assertIn(server.TOKEN.encode(),request('/')[1])
             self.assertNotIn(server.TOKEN.encode(),request('/app.js')[1])

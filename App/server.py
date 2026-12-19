@@ -15,7 +15,7 @@ import webbrowser
 
 from .course import COURSE, INDEX, prompt
 from .store import Store, Stale, now
-from .config import APP_ID, DASHBOARD_PORT, JOBS_FILE, PLAN, ROOT, settings
+from .config import APP_ID, COURSE_FILE, DASHBOARD_PORT, JOBS_FILE, PLAN, ROOT, SETTINGS_FILE, VERSION, settings
 from .sync import Sync
 from . import voice
 
@@ -31,6 +31,14 @@ MIME={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8',
 TOKEN=secrets.token_urlsafe(32)
 # Tells two plan folders apart without revealing the path.
 PLAN_ID=hashlib.sha256(str(PLAN).encode()).hexdigest()[:16]
+
+def stamp():
+    """Changes whenever the app code, course or settings change, so open can restart an outdated dashboard."""
+    files=[ROOT/'learn.py',*sorted((ROOT/'App').glob('*.py')),COURSE_FILE,SETTINGS_FILE]
+    parts=[VERSION]+[f'{f.name}:{f.stat().st_mtime_ns}:{f.stat().st_size}' if f.exists() else f.name+':-' for f in files]
+    return hashlib.sha256('|'.join(parts).encode()).hexdigest()[:16]
+
+STAMP=stamp()
 
 def jobs():
     """Optional saved role examples. A missing or broken file shows an empty page."""
@@ -101,7 +109,7 @@ class Handler(BaseHTTPRequestHandler):
             elif url=='/api/state':
                 self.send(200,self.snapshot())
             elif url=='/health':
-                self.send(200,{'app':APP_ID,'version':1,'plan':PLAN_ID,'pid':os.getpid()})
+                self.send(200,{'app':APP_ID,'version':1,'release':VERSION,'stamp':STAMP,'plan':PLAN_ID,'pid':os.getpid()})
             else:
                 self.send(404,{'error':'Page not found.'})
         except (OSError, ValueError) as err:
@@ -202,7 +210,11 @@ def stop(port):
 
 def launch(port,show,restart=False):
     url=f'http://127.0.0.1:{port}/'
-    if restart: stop(port)
+    info=health(port)
+    if info and info.get('plan')!=PLAN_ID:
+        raise ValueError(f'A dashboard for another plan folder is using port {port}. Close it first.')
+    # An update or a course change restarts the dashboard, so it never shows an old version.
+    if restart or (info and info.get('stamp')!=stamp()): stop(port)
     if not ready(port):
         p=subprocess.Popen([sys.executable,'-B',str(ROOT/'learn.py'),'serve','--port',str(port)],
                    stdin=subprocess.DEVNULL,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,

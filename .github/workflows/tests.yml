@@ -1,0 +1,50 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# Read-only: this workflow never writes to the repository and uses no secrets.
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: ${{ matrix.name }}
+    runs-on: macos-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Python that ships with macOS
+            python: /usr/bin/python3
+          - name: Latest Python
+            python: python3
+            setup: '3.x'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - if: matrix.setup
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.setup }}
+      - name: Unit tests
+        run: ${{ matrix.python }} -B -m unittest discover -s Tests -v
+      - name: Example course passes the checker
+        run: LEARNING_COMPASS_PLAN=example/my-plan ${{ matrix.python }} -B learn.py check
+      - name: Dashboard starts, answers and stops
+        run: |
+          export LEARNING_COMPASS_PLAN="$RUNNER_TEMP/plan" LEARNING_COMPASS_PORT=48790
+          cp -R example/my-plan "$LEARNING_COMPASS_PLAN"
+          ${{ matrix.python }} -B learn.py open --quiet
+          curl -fsS http://127.0.0.1:48790/health
+          curl -fsS -o /dev/null http://127.0.0.1:48790/
+          ${{ matrix.python }} -B learn.py today
+          ${{ matrix.python }} -B learn.py stop

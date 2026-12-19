@@ -4,6 +4,8 @@ A free learning coach that runs inside the AI assistant you already use. It inte
 
 There's nothing to pay for. Your assistant sets everything up on your Mac. It needs only the Python that comes with macOS.
 
+Version 1.0.0 · [What's new](CHANGELOG.md)
+
 ## Start with one message
 
 Send this to your AI assistant:
@@ -54,7 +56,8 @@ What your AI provider does with your conversations is set by their own privacy s
 | [interview/](interview/) | Detailed guides for each interview stage, the resource policy and the optional job-market module |
 | [templates/](templates/) | The blank profile and settings, and [course-format.md](templates/course-format.md), the format of the course file your assistant writes |
 | [example/](example/) | A complete course for a fictional learner |
-| [Tests/](Tests/) | Automated checks for the app |
+| [Tests/](Tests/) | Automated checks for the app. They run on GitHub for every change |
+| [CHANGELOG.md](CHANGELOG.md), [SECURITY.md](SECURITY.md), [CONTRIBUTING.md](CONTRIBUTING.md) | What changed in each version, how to report a security problem, and how to help |
 
 ## Requirements
 
@@ -62,13 +65,32 @@ What your AI provider does with your conversations is set by their own privacy s
 - An AI assistant that can read files and run commands, for the dashboard. Any chat works for the document-only version.
 - Windows and Linux aren't supported yet.
 
+## Updating
+
+Ask your assistant: "Update Learning Compass." It downloads the new version, leaves your `my-plan/` folder untouched, checks your course still works and tells you what changed. An open dashboard picks up the new version by itself.
+
+## Stopping or removing it
+
+- **Stop the dashboard:** ask your assistant to stop it, or leave it alone. It stops by itself after four hours unused.
+- **Keep a backup:** copy the `my-plan` folder somewhere safe. It holds everything personal: your answers, course, progress and notes.
+- **Remove it completely:** stop the dashboard, then delete the `Learning Compass` folder in Documents. Nothing else was installed.
+
+## If something goes wrong
+
+- **"Another program is using port 48780".** Something else on your Mac uses that number. Your assistant can pick another one with `LEARNING_COMPASS_PORT`.
+- **The dashboard shows an error about `course.json`.** Ask your assistant to run `python3 -B learn.py check` and fix what it reports.
+- **The page says to reopen the dashboard.** Ask your assistant to open it again, then reload the page.
+- **Python is missing.** If macOS offers to install the Command Line Tools, click Install, wait, then try again.
+
+Still stuck? [Open an issue](https://github.com/mzbrozek/learning-compass/issues/new/choose) and leave out anything personal.
+
 ## Works with any career
 
 The interview and the plan format are general: software or data, nursing, trades, design, teaching, management. The coach's knowledge of a field comes from your AI assistant, so for specialised or regulated careers, check key requirements (licences, accreditation) with official sources in your country.
 
 ## Contributing
 
-Improvements are welcome: clearer questions, better probes, sharper resource rules, more examples (always fictional). Keep everything assistant-neutral and in plain language, and never add real personal data.
+Improvements are welcome: clearer questions, better probes, sharper resource rules, more examples (always fictional). See [CONTRIBUTING.md](CONTRIBUTING.md). Keep everything assistant-neutral and in plain language, and never add real personal data.
 
 ## Licence
 
