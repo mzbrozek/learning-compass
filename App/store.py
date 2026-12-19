@@ -154,19 +154,49 @@ class Store:
             raise ValueError('This note is too large to show here. Open it in your notes folder.')
         return path.read_text(encoding='utf-8')
 
+    @staticmethod
+    def parse(text):
+        s=json.loads(text)
+        if isinstance(s,dict):
+            s.setdefault('awards',{})
+            s.setdefault('reading',{})
+        if not isinstance(s,dict) or s.get('version')!=1 or not defaults().keys()<=s.keys():
+            raise ValueError
+        return s
+
     def read(self):
         if not self.path.exists():
+            # A missing file with a good backup means progress was lost, not that the learner is new.
+            # Starting empty here would overwrite that backup two saves later.
+            backup=self.dir/'previous.json'
+            if backup.exists():
+                try:
+                    return self.parse(backup.read_text(encoding='utf-8'))
+                except (OSError,ValueError,AttributeError):
+                    pass
             return defaults()
         try:
-            s=json.loads(self.path.read_text(encoding='utf-8'))
-            if isinstance(s,dict):
-                s.setdefault('awards',{})
-                s.setdefault('reading',{})
-            if s.get('version')!=1 or not defaults().keys()<=s.keys():
-                raise ValueError
-            return s
+            return self.parse(self.path.read_text(encoding='utf-8'))
         except (ValueError,AttributeError) as err:
-            raise ValueError('Progress could not be read. Keep this file and inspect my-plan/data/previous.json.') from err
+            raise ValueError('Progress could not be read. Run "python3 -B learn.py repair": it keeps the damaged file '
+                             'and restores the last good save.') from err
+
+    def repair(self):
+        """Set a damaged progress file aside and restore the last good save. Never deletes anything."""
+        with self.lock():
+            try:
+                self.read()
+                return 'Progress is fine. Nothing to repair.'
+            except ValueError:
+                pass
+            damaged=self.dir/('progress-damaged-'+now().strftime('%Y%m%d-%H%M%S')+'.json')
+            os.replace(self.path,damaged)
+            s=self.read()
+            write_atomic(self.path,json.dumps(s,indent=2,ensure_ascii=False)+'\n')
+            kept='The damaged file is kept as my-plan/data/'+damaged.name+'.'
+            if s['entries'] or s['revision']:
+                return 'Restored the last good save: '+str(len(s['entries']))+' sessions. The most recent change may be missing. '+kept
+            return 'No earlier save could be read, so progress starts empty. Your session notes are unchanged. '+kept
 
     def public(self):
         s=self.read()

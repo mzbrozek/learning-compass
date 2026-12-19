@@ -1,4 +1,6 @@
 """Serve only the dashboard on the local loopback interface. The handoff worker makes the only outbound requests."""
+from contextlib import contextmanager
+import fcntl
 import hashlib
 import http.client
 from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
@@ -9,6 +11,7 @@ import secrets
 import signal
 import subprocess
 import sys
+import tempfile
 import time
 from urllib.parse import urlsplit
 import webbrowser
@@ -62,6 +65,9 @@ def bootstrap():
         'promptsById':{key:prompt(key) for key in INDEX}}
 
 class Handler(BaseHTTPRequestHandler):
+    # Drop a connection that sends nothing for a minute, so stuck clients can't pile up threads.
+    timeout=60
+
     def log_message(self,*args):
         pass
     def send(self,status,body,typ='application/json; charset=utf-8'):
@@ -184,24 +190,46 @@ def loop(server):
 
 def health(port):
     """The running dashboard's details, or None when nothing answers on the port."""
-    c=http.client.HTTPConnection('127.0.0.1',port,timeout=.7)
-    try:
-        c.request('GET','/health')
-        r=c.getresponse()
-        info=json.loads(r.read(512)) if r.status==200 else {}
-        if isinstance(info,dict) and info.get('app')==APP_ID:
-            return info
-        raise ValueError(f'Another program is using port {port}. Put LEARNING_COMPASS_PORT={port+1} (or another free number) in front of each learn.py command.')
-    except (OSError, http.client.HTTPException):
-        return None
-    finally:
-        c.close()
+    for _ in range(3):
+        c=http.client.HTTPConnection('127.0.0.1',port,timeout=.7)
+        try:
+            c.request('GET','/health')
+            r=c.getresponse()
+            body=r.read(512)
+            try:
+                info=json.loads(body) if r.status==200 else {}
+            except ValueError:
+                # A dashboard that is shutting down can answer with nothing. Ask again.
+                time.sleep(.15)
+                continue
+            if isinstance(info,dict) and info.get('app')==APP_ID:
+                return info
+            raise ValueError(f'Another program is using port {port}. Put LEARNING_COMPASS_PORT={port+1} (or another free number) in front of each learn.py command.')
+        except (OSError, http.client.HTTPException):
+            return None
+        finally:
+            c.close()
+    return None
+
+@contextmanager
+def one_at_a_time():
+    """Run open and stop for one plan one after another, so two at once can't restart over each other."""
+    with open(Path(tempfile.gettempdir())/f'learning-compass-{PLAN_ID}.lock','a') as f:
+        fcntl.flock(f,fcntl.LOCK_EX)
+        try:
+            yield
+        finally:
+            fcntl.flock(f,fcntl.LOCK_UN)
 
 def ready(port):
     return health(port) is not None
 
 def stop(port):
     """Stop the dashboard on this port, but only if it serves this plan folder."""
+    with one_at_a_time():
+        return _stop(port)
+
+def _stop(port):
     info=health(port)
     if info is None:
         return False
@@ -214,12 +242,19 @@ def stop(port):
     raise ValueError('The dashboard did not stop. Try again in a moment.')
 
 def launch(port,show,restart=False):
+    with one_at_a_time():
+        _launch(port,restart)
     url=f'http://127.0.0.1:{port}/'
+    print(url)
+    if show:
+        webbrowser.open(url)
+
+def _launch(port,restart):
     info=health(port)
     if info and info.get('plan')!=PLAN_ID:
         raise ValueError(f'A dashboard for another plan folder is using port {port}. Close it first.')
     # An update or a course change restarts the dashboard, so it never shows an old version.
-    if restart or (info and info.get('stamp')!=stamp()): stop(port)
+    if restart or (info and info.get('stamp')!=stamp()): _stop(port)
     if not ready(port):
         p=subprocess.Popen([sys.executable,'-B',str(ROOT/'learn.py'),'serve','--port',str(port)],
                    stdin=subprocess.DEVNULL,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,
@@ -230,6 +265,3 @@ def launch(port,show,restart=False):
             if p.poll() is not None: break
         if not ready(port):
             raise ValueError('Could not start. Run python3 -B learn.py serve to see the error.')
-    print(url)
-    if show:
-        webbrowser.open(url)

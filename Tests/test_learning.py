@@ -373,6 +373,26 @@ class Local(unittest.TestCase):
 
     # The local web server
 
+    def test_damaged_or_missing_progress_recovers(self):
+        app=self.app
+        app.change(dict(action='log',key='lab-frame',minutes=20,result='partial',did='First sitting'))
+        app.change(dict(action='log',key='lab-frame',minutes=25,result='partial',did='Second sitting',again=True))
+        saved=len(app.read()['entries'])
+        # Missing progress with a good backup restores the backup instead of starting empty.
+        app.path.unlink()
+        self.assertEqual(len(app.read()['entries']),saved-1)
+        app.change(dict(action='log',key='lab-frame',minutes=30,result='partial',did='Third sitting',again=True))
+        self.assertEqual(len(app.read()['entries']),saved)
+        # A damaged file is set aside, never deleted, and the last good save comes back.
+        app.path.write_text('{"version": 1, "entr',encoding='utf-8')
+        with self.assertRaisesRegex(ValueError,'learn.py repair'):
+            app.read()
+        message=app.repair()
+        self.assertIn('Restored the last good save',message)
+        self.assertEqual(len(list(app.dir.glob('progress-damaged-*.json'))),1)
+        self.assertGreater(len(app.read()['entries']),0)
+        self.assertEqual(app.repair(),'Progress is fine. Nothing to repair.')
+
     def test_server_survives_a_burst_of_connections(self):
         # Browsers open several connections at once, some of them idle. None may be reset.
         import socket

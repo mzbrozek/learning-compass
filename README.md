@@ -79,6 +79,7 @@ Ask your assistant: "Update Learning Compass." It downloads the new version, lea
 
 - **"Another program is using port 48780".** Something else on your Mac uses that number. Your assistant can pick another one with `LEARNING_COMPASS_PORT`.
 - **The dashboard shows an error about `course.json`.** Ask your assistant to run `python3 -B learn.py check` and fix what it reports.
+- **"Progress could not be read".** Ask your assistant to run `python3 -B learn.py repair`. It keeps the damaged file and restores your last good save.
 - **The page says to reopen the dashboard.** Ask your assistant to open it again, then reload the page.
 - **Python is missing.** If macOS offers to install the Command Line Tools, click Install, wait, then try again.
 

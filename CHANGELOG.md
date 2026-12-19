@@ -5,6 +5,8 @@ Learning Compass uses [semantic versioning](https://semver.org): a change in the
 ## 1.0.1 · 2026-12-19
 
 - **The dashboard always loads fully.** Browsers open many connections at once. The local server queued only five, so some page loads lost a file, showed an error or stayed on "Opening your workspace". It now queues 128.
+- **Progress survives damage.** If the progress file goes missing, it comes back from the automatic backup instead of starting empty and later overwriting that backup. If it's damaged, `python3 -B learn.py repair` sets it aside and restores the last good save. Nothing is deleted.
+- **Steadier dashboard.** Several `open` commands at once no longer restart over each other, and connections that send nothing are closed after a minute.
 - **The name fits the sidebar.** "Learning Compass" sits on two lines instead of being cut off on wide screens.
 
 ## 1.0.0 · 2026-12-19

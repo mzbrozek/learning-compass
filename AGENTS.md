@@ -139,7 +139,7 @@ Do this once, in one short exchange:
 5. Rate a skill only if this session assessed it: `python3 -B learn.py skill AREA CAP LEVEL TAG --reference "what you saw"`. `CAP` is 0 Concepts, 1 Independent, 2 AI-assisted, 3 Operations, 4 Judgement. `TAG` `E` needs a reference.
 6. Tell them what's next, give the dashboard link and offer an optional five-minute review (section 8).
 
-Each log creates a Markdown note in `my-plan/notes/` (or in their Obsidian vault if they chose that) and updates the dashboard. Never log the same sitting twice. If a log fails, tell them and don't retry blindly.
+Each log creates a Markdown note in `my-plan/notes/` (or in their Obsidian vault if they chose that) and updates the dashboard. Never log the same sitting twice. If a log fails, tell them and don't retry blindly. If a command says progress could not be read, run `python3 -B learn.py repair` once and tell them what it restored.
 
 ## 8. Reviews and voice coaching
 

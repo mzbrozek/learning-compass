@@ -83,14 +83,18 @@ def main():
     p.add_argument('level',type=int)
     p.add_argument('tag',choices=['E','S','I'])
     p.add_argument('--reference')
+    p=cmd.add_parser('repair',help='Set a damaged progress file aside and restore the last good save')
     p=cmd.add_parser('find')
     p.add_argument('query')
     a=parser.parse_args()
-    if LOAD_ERROR and a.cmd not in ('check','stop'):
+    if LOAD_ERROR and a.cmd not in ('check','stop','repair'):
         raise ValueError(LOAD_ERROR)
     if a.cmd=='check':
         sys.exit(check())
     storage=Store()
+    if a.cmd=='repair':
+        print(storage.repair())
+        return
     sync=Sync(storage)
     if a.cmd=='sync':
         print(sync.run()['message'])
