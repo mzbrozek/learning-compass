@@ -6,17 +6,18 @@ There's nothing to pay for. Your assistant sets everything up on your Mac. It ne
 
 ## Start with one message
 
-**If your assistant can work with files on your Mac** (for example the Claude desktop app, Claude Code, Codex or Cursor), send it this:
+Send this to your AI assistant:
 
-> Set up Learning Compass for me from https://github.com/mzbrozek/learning-compass and follow its instructions exactly.
+```text
+Set up Learning Compass for me. Read https://raw.githubusercontent.com/mzbrozek/learning-compass/main/START.md and follow it exactly.
+```
 
-It downloads everything into `Documents/Learning Compass`, creates your private plan folder, opens your dashboard and starts the interview.
+The same message works everywhere. Your assistant works out what it can do:
 
-**If you use an ordinary chat** (for example claude.ai or ChatGPT in a browser or the phone app), send this:
+- **An assistant that can work with files on a Mac** (for example the Claude desktop app's Code tab, Claude Code, Codex or Cursor) downloads everything into `Documents/Learning Compass`, creates your private plan folder, opens your dashboard and starts the interview. This is the full experience.
+- **An ordinary chat** (for example claude.ai or ChatGPT in a browser or the phone app), or a Windows PC, can't run the dashboard. You get the same interview and plan, kept in one document instead. You can move to the dashboard later.
 
-> Read https://raw.githubusercontent.com/mzbrozek/learning-compass/main/START.md and follow it.
-
-If your chat can't open links, open [START.md](START.md), copy all of it, paste it into the chat and add "follow this". An ordinary chat can't run the dashboard, so your plan lives in one document instead.
+If your chat can't open links, open [START.md](START.md), copy all of it, paste it into the chat and add "follow this".
 
 ## What happens next
 
