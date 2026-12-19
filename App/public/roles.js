@@ -1,14 +1,15 @@
 'use strict'
 // All counts are derived from actual session logs. No inference of professional experience.
 const rolePath=(id=Object.keys(C.roles)[0])=>'path/roles/'+id
+const roleTone=id=>Math.max(0,Object.keys(C.roles).indexOf(id))%3
 function roleNavigation(current){
     return `<nav aria-label="Role portfolios" class="role-tabs">${Object.entries(C.roles).map(([id,r])=>
-        `<a href="#${rolePath(id)}" data-role="${id}" ${id===current?'aria-current="page"':''}>${icon(r.icon,18)}<span>${esc(r.name)}</span></a>`).join('')}</nav>`
+        `<a href="#${rolePath(id)}" data-role="${id}" data-tone="${roleTone(id)}" ${id===current?'aria-current="page"':''}>${icon(r.icon,18)}<span>${esc(r.name)}</span></a>`).join('')}</nav>`
 }
 function showRoleUses(u,proof){
     return `<div class="uses">${Object.entries(C.roles).map(([id,r])=>{
         const text=u.uses?.[id]
-        return text?`<div class="use" data-role="${id}"><span>${icon(r.icon,18)}</span>
+        return text?`<div class="use" data-role="${id}" data-tone="${roleTone(id)}"><span>${icon(r.icon,18)}</span>
            <div><h3><a href="#${rolePath(id)}" title="See the portfolio for this role">${esc(r.name)} ${icon('ArrowUpRight',14)}</a></h3><p>${esc(text)}</p></div></div>`:''
     }).join('')}${proof?`<div class="use role-proof"><span>${icon('ClipboardCheck',18)}</span><div><h3>Evidence to keep</h3><p>${esc(u.proof)}</p></div></div>`:''}</div>`
 }
@@ -17,7 +18,7 @@ function roleForJob(j){
     return id?smallLink(rolePath(id),'Role portfolio'):''
 }
 function lessonPortfolio(s){
-    return (s.career||[]).map(m=>`<div class="portfolio-target" data-role="${m.role}">
+    return (s.career||[]).map(m=>`<div class="portfolio-target" data-role="${m.role}" data-tone="${roleTone(m.role)}">
         <a href="#${rolePath(m.role)}">${icon(C.roles[m.role]?.icon||'BriefcaseBusiness',17)} ${esc(C.roles[m.role]?.name||m.role)} portfolio ${icon('ArrowRight',15)}</a>
         <p>${esc(m.proof)} Add a concrete result under Portfolio evidence when logging this exercise.</p></div>`).join('')
 }
@@ -35,7 +36,7 @@ function portfolioPage(){
     const done=points.filter(p=>p.done).length,proof=points.filter(p=>p.evidence).length
     const next=points.find(p=>!p.done)
     const start=next?.session.learnFirst?.find(k=>!isDone(k))||next?.key
-    view.innerHTML=`<div class="stack portfolios" data-role="${which}">
+    view.innerHTML=`<div class="stack portfolios" data-role="${which}" data-tone="${roleTone(which)}">
       <div class="line wrap portfolio-links"><a href="#path" class="link">${icon('ArrowLeft',16)} Learning map</a>${C.jobs.jobs.length?smallLink('jobs','Role examples'):''}</div>
       ${roleNavigation(which)}
       <section class="panel role-head"><div class="role-story">

@@ -17,3 +17,4 @@ The first public release.
   - A broken course file gets a clear message instead of a crash.
   - `open` restarts a dashboard that is out of date.
   - Python older than 3.9 and Windows are refused with a clear message.
+- **Licences.** The project is MIT. The Lucide icon licences are in THIRD-PARTY-NOTICES.md.

@@ -1,7 +1,8 @@
 /* A role changes which evidence is relevant. All lessons stay in the same course. */
-[data-role=lead]{--role-bg:#e7f1dd;--role-color:#226343;--role-wash:#f2f8eb}
-[data-role=fde]{--role-bg:#ece9f8;--role-color:#564489;--role-wash:#f4f2fb}
-[data-role=architect]{--role-bg:#e4eefb;--role-color:#28567f;--role-wash:#eff5fb}
+/* Colours follow the role's position in the course, so any role names work. */
+[data-tone="0"]{--role-bg:#e7f1dd;--role-color:#226343;--role-wash:#f2f8eb}
+[data-tone="1"]{--role-bg:#ece9f8;--role-color:#564489;--role-wash:#f4f2fb}
+[data-tone="2"]{--role-bg:#e4eefb;--role-color:#28567f;--role-wash:#eff5fb}
 .use[data-role]>span{background:var(--role-bg);color:var(--role-color)}
 .use h3 a{color:inherit;text-decoration:none}
 .use h3 a .icon{vertical-align:middle;color:var(--muted)}

@@ -86,7 +86,6 @@ function rowsByTopic(n,core,makeRow){
        <div class="line wrap"><h3>${esc(g.label)}</h3><small>${mins(total(g.items))}</small></div>
        ${g.items.map(makeRow).join('')}</div>`).join('')
 }
-const shipIcon={'DevOps':'Waypoints','Docker':'Layers3','Kubernetes':'Settings','CI/CD':'ListChecks','Cloud deployment':'CloudCheck','Helm':'Compass','Argo CD':'RefreshCw','Flux':'RotateCcw','Cloud service':'Database','Rollback':'History'}
 const chartLabs=route=>C.routes[route].map(k=>L[k]).filter(s=>s.delivery)
 const verifiedRelease=key=>isDone(key)&&S.entries.some(e=>e.key===key&&e.result==='done'&&e.verified)
 function labRibbon(){
@@ -99,7 +98,7 @@ function labRibbon(){
        ${smallLink('path/delivery/'+planTab,'All labs')}</div>
      <div class="lab-ribbon count-${items.length}">
        ${items.map(m=>`<button data-do="lesson" data-val="${m.key}" class="lab-node ${isDone(m.key)?'node-done':''} ${S.current===m.key?'node-active':''}" title="${esc(m.detail)}" aria-label="${esc(m.label+' · '+m.detail)}">
-          <span>${icon(isDone(m.key)?'Check':m.icon||shipIcon[m.label]||'Waypoints',17)}</span>
+          <span>${icon(isDone(m.key)?'Check':m.icon||'Waypoints',17)}</span>
           <b>${esc(m.label)}</b></button>`).join('')}
      </div></section>`
 }

@@ -94,4 +94,4 @@ Improvements are welcome: clearer questions, better probes, sharper resource rul
 
 ## Licence
 
-[MIT](LICENSE)
+[MIT](LICENSE). The dashboard's icons come from Lucide, under the licences in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
