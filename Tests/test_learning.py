@@ -373,6 +373,33 @@ class Local(unittest.TestCase):
 
     # The local web server
 
+    def test_server_survives_a_burst_of_connections(self):
+        # Browsers open several connections at once, some of them idle. None may be reset.
+        import socket
+        svc=server.make_server(0,self.app)
+        self.assertGreaterEqual(svc.request_queue_size,64)
+        threading.Thread(target=svc.serve_forever,daemon=True).start()
+        idle=[socket.create_connection(('127.0.0.1',svc.server_port)) for _ in range(12)]
+        codes=[]
+        def fetch():
+            c=http.client.HTTPConnection('127.0.0.1',svc.server_port,timeout=5)
+            try:
+                c.request('GET','/app.js')
+                codes.append(c.getresponse().status)
+            except OSError as err:
+                codes.append(type(err).__name__)
+            finally:
+                c.close()
+        workers=[threading.Thread(target=fetch) for _ in range(30)]
+        try:
+            [w.start() for w in workers]
+            [w.join() for w in workers]
+        finally:
+            [s.close() for s in idle]
+            svc.shutdown()
+            svc.server_close()
+        self.assertEqual(codes,[200]*30)
+
     def test_private_browser_endpoints(self):
         svc=server.make_server(0,self.app)
         svc.sync=self.sync

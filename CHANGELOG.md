@@ -2,6 +2,11 @@
 
 Learning Compass uses [semantic versioning](https://semver.org): a change in the first number means your assistant may need to update your `my-plan/course.json`. Run `python3 -B learn.py --version` to see which version you have.
 
+## 1.0.1 · 2026-12-19
+
+- **The dashboard always loads fully.** Browsers open many connections at once. The local server queued only five, so some page loads lost a file, showed an error or stayed on "Opening your workspace". It now queues 128.
+- **The name fits the sidebar.** "Learning Compass" sits on two lines instead of being cut off on wide screens.
+
 ## 1.0.0 · 2026-12-19
 
 The first public release.

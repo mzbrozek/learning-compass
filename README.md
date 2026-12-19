@@ -4,7 +4,7 @@ A free learning coach that runs inside the AI assistant you already use. It inte
 
 There's nothing to pay for. Your assistant sets everything up on your Mac. It needs only the Python that comes with macOS.
 
-Version 1.0.0 · [What's new](CHANGELOG.md)
+Version 1.0.1 · [What's new](CHANGELOG.md)
 
 ## Start with one message
 

@@ -151,8 +151,13 @@ class Handler(BaseHTTPRequestHandler):
         else:
             self.send(200,result)
 
+class DashboardServer(ThreadingHTTPServer):
+    # Browsers open many connections at once. Python's default queue of 5 resets the rest,
+    # which leaves the page half-loaded.
+    request_queue_size=128
+
 def make_server(port,store):
-    svc=ThreadingHTTPServer(('127.0.0.1',port),Handler)
+    svc=DashboardServer(('127.0.0.1',port),Handler)
     svc.store=store
     svc.sync=Sync(store)
     payload=bootstrap()

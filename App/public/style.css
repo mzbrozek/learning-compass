@@ -50,7 +50,8 @@ p .link,.hint .link{font-size:inherit}
 .wrap,.meta{flex-wrap:wrap}
 .menu-btn{display:none}
 .navrail{position:fixed;inset:0 auto 0 0;z-index:5;display:flex;flex-direction:column;background:var(--rail);width:var(--bar);padding:30px 17px 20px;border-right:1px solid #e4e9e0;overflow-y:auto}
-.brand{padding:0 10px;gap:11px;font-size:20px;letter-spacing:-.045em;font-weight:650;white-space:nowrap}
+/* The name sits on two lines so it never gets cut off in the narrow sidebar. */
+.brand{padding:0 10px;gap:11px;font-size:19px;line-height:1.02;letter-spacing:-.045em;font-weight:650;min-width:0}
 .brand img{flex:none}
 nav{margin-top:38px;display:flex;flex-direction:column;gap:5px}
 nav a,.railbtn,.vault{display:flex;line-height:1.3;padding:12px 14px;border-radius:11px;font-size:14px;color:#425a50;font-weight:500;gap:12px;width:100%}
