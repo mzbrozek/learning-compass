@@ -11,8 +11,5 @@
  "voice": {
   "repo": "",
   "repoId": 0
- },
- "phone": {
-  "enabled": false
  }
 }

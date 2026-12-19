@@ -26,7 +26,6 @@ DEFAULTS = {
     'assistant': {'name': 'your AI assistant', 'launch': 'none'},
     'notes': {'kind': 'folder', 'vault': '', 'inbox': '00 Inbox', 'hub': 'Learning Compass', 'project': '01 Projects/Learning Compass'},
     'voice': {'repo': '', 'repoId': 0},
-    'phone': {'enabled': False},
 }
 
 

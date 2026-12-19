@@ -221,9 +221,6 @@ blockquote{font-family:Georgia,serif;font-size:19px;font-style:italic}
 .sync-line .icon{margin-top:2px}
 .synced{color:#41694b}
 .tip .sync-line{margin-top:10px}
-#qrbox{text-align:center;background:#f5f6f3;border-radius:12px;padding:18px;margin-top:18px}
-#qrbox img{width:min(342px,100%);display:block;margin:auto;image-rendering:pixelated}
-#qrbox p{font-size:13px}
 #trend .tabs button{padding:6px 11px}
 .score-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:8px;margin-top:20px}
 .vscore{display:grid;gap:8px;text-align:left;padding:13px 10px;border-radius:12px;border:1px solid var(--line);color:var(--muted);font-size:12px}

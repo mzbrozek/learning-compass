@@ -127,7 +127,7 @@ How each mode runs:
 Do this once, in one short exchange:
 
 1. Ask for the actual minutes, their takeaway in a sentence, and whether the session is finished. Ask only for what's missing.
-2. Run `python3 -B learn.py status` to make sure it isn't already logged.
+2. Run `python3 -B learn.py status` to make sure it isn't already logged. The app also refuses an identical log of the same lesson within 30 minutes. Add `--again` only when the learner confirms it was a separate sitting.
 3. Log it in their words:
 
    ```
@@ -181,7 +181,7 @@ When goals, hours or circumstances change, revisit the relevant interview stage,
 ## 12. Privacy and safety
 
 - Their answers stay in `my-plan/`, which Git ignores. Never upload it, paste it anywhere public or move it unless they ask.
-- The dashboard only listens on this Mac (`127.0.0.1`). It never sends their plan anywhere. The optional phone sync shares only a fixed topic and a random lesson ID.
+- The dashboard only listens on this Mac (`127.0.0.1`). It never sends their plan anywhere. The optional phone sync shares only a review brief: the lesson's course text (title, key idea, task, recall question and success check, without links, paths or commands) and a random review ID. It never shares their notes, results or evidence.
 - If your app has its own memory, don't store their CV, employer or health details in it. Keep what matters in `profile.md`.
 - Never put their name, employer or other personal details into web searches or requests to outside services. Search with generic terms ("free beginner statistics course").
 - Never store passwords, payment details, account numbers or ID numbers in these files, even if they offer them.

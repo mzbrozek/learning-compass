@@ -67,6 +67,7 @@ def main():
     p.add_argument('--minutes',type=int,required=True)
     p.add_argument('--result',choices=['partial','done'],default='partial')
     p.add_argument('--verified',action='store_true',help='Learner confirmed the real deployment and verification steps')
+    p.add_argument('--again',action='store_true',help='Log another sitting of a lesson that was logged in the last 30 minutes')
     p.add_argument('--stdin',action='store_true',help='Read private note fields as a JSON object on stdin')
     for field in ['day','did','idea','question','next','evidence','title','mode']:
         p.add_argument('--'+field)

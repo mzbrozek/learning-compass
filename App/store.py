@@ -49,7 +49,10 @@ def integer(value, lower, upper):
 
 def choice(value, choices):
     if not isinstance(value,str) or value not in choices:
-        raise ValueError('Choose a valid option.')
+        options=[str(c) for c in choices]
+        if 0<len(options)<=12:
+            raise ValueError('Choose one of: '+', '.join(options)+'.')
+        raise ValueError('Choose a valid option. To look up a lesson ID, use learn.py find.')
     return value
 
 def defaults():
@@ -351,6 +354,17 @@ class Store:
             raise ValueError('Work slots store time only. Keep work details on your work device.')
         if not work and not any(values.values()):
             raise ValueError('Add one sentence about what you tried or learned.')
+        if b.get('again') is not True:
+            # The same lesson, day, minutes and result again within 30 minutes is almost always a repeated command.
+            for old in reversed(s['entries'][-20:]):
+                try:
+                    recent=(dt-datetime.fromisoformat(old['at'])).total_seconds()<1800
+                except (KeyError,TypeError,ValueError):
+                    recent=False
+                if (recent and old['key']==key and old['day']==day.isoformat() and old['minutes']==minutes
+                        and old['result']==result and (not quick or old['title']==title)):
+                    raise ValueError('Already logged: '+title+', '+str(minutes)+' minutes, a few minutes ago. '
+                                     'Check status before logging again. If this really was another sitting, log it with --again.')
         e=dict(uid=uuid.uuid4().hex,key=key,day=day.isoformat(),at=dt.isoformat(timespec='seconds'),
                kind=lesson['kind'],mode=mode,title=title,minutes=minutes,result=result,note=None)
         # A refresher adds time and evidence without displacing a learner's place.

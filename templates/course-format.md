@@ -53,6 +53,7 @@ Only `lessons`, `roles` and `skills` are essential. Leave out anything you don't
 | `title` | Shown in the browser tab. Keep `Learning Compass` unless the learner wants a different name |
 | `region` | Where they're looking for work, as it reads after "in", e.g. `the Netherlands`. Leave empty if remote or unsure |
 | `goal` | One sentence: what the plan gets them to, in their words |
+| `language` | The teaching language from stage 2, as its name in English, e.g. `Dutch`. The voice coach uses it. Default `English` |
 | `weeklyHours` | `[normal, stretch]` hours a week, e.g. `[6, 8]`. Sets the starting weekly target |
 | `maxMinutes` | Their longest focused sitting in minutes, e.g. `90`. The checker warns about longer lessons |
 | `focusLabel` | Title of the focus path on the map, e.g. `First case study in eight weeks` |
@@ -350,7 +351,6 @@ Copy [templates/settings.json](settings.json). Change only what the learner choo
 | `notes.kind` | `folder` (notes in `my-plan/notes`) or `obsidian` (an Obsidian vault) |
 | `notes.vault`, `notes.inbox`, `notes.project`, `notes.hub` | For Obsidian only: the vault folder, the inbox folder for new notes, the folder for the index notes, and the index note's title |
 | `voice.repo`, `voice.repoId` | Optional phone voice reviews through the learner's own private GitHub repository. Leave empty unless they set it up |
-| `phone.enabled` | Show a QR code for phone prompts. Needs `App/PhoneCode` built from `App/PhoneCode.swift` |
 
 ### `jobs.json`: optional role examples
 

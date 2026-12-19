@@ -45,7 +45,7 @@
 - **Would pay for a certification exam if it helps hiring:** maybe later, once there's a job offer in sight
 - **Already owned or accessible:** *Storytelling with Data* by Cole Nussbaumer Knaflic (2015), borrowed from the library, not started
 - **Library access:** public library card with an e-book app
-- **Equipment:** Windows laptop, can install software. Android phone.
+- **Equipment:** Windows laptop for the course work (runs Power BI Desktop), can install software. A shared Mac at home runs the dashboard. Android phone.
 - **Tools they already know:** Excel (formulas, filters, basic pivot tables), Google Sheets
 - **Assistant used, and whether it can browse the web:** desktop AI assistant with file access and web browsing
 - **Learns best by:** doing a real-looking task, short videos, being asked questions

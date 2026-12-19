@@ -1,5 +1,5 @@
 """Serve only the dashboard on the local loopback interface. The handoff worker makes the only outbound requests."""
-import base64
+import hashlib
 import http.client
 from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
 import json
@@ -15,7 +15,7 @@ import webbrowser
 
 from .course import COURSE, INDEX, prompt
 from .store import Store, Stale, now
-from .config import APP_ID, DASHBOARD_PORT, DATA, JOBS_FILE, ROOT, settings
+from .config import APP_ID, DASHBOARD_PORT, JOBS_FILE, PLAN, ROOT, settings
 from .sync import Sync
 from . import voice
 
@@ -29,6 +29,8 @@ ASSETS={'/':'index.html','/app.js':'app.js','/style.css':'style.css',
 MIME={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8',
       '.js':'text/javascript; charset=utf-8','.svg':'image/svg+xml'}
 TOKEN=secrets.token_urlsafe(32)
+# Tells two plan folders apart without revealing the path.
+PLAN_ID=hashlib.sha256(str(PLAN).encode()).hexdigest()[:16]
 
 def jobs():
     """Optional saved role examples. A missing or broken file shows an empty page."""
@@ -49,7 +51,6 @@ def bootstrap():
         'assistant':{'name':options['assistant'].get('name') or 'your AI assistant',
                      'launch':launch if launch in ('codex','none') else 'none'},
         'learner':str(options.get('learner') or ''),
-        'phone':bool(options['phone'].get('enabled')) and (ROOT/'App/PhoneCode').is_file(),
         'promptsById':{key:prompt(key) for key in INDEX}}
 
 class Handler(BaseHTTPRequestHandler):
@@ -81,18 +82,8 @@ class Handler(BaseHTTPRequestHandler):
     def snapshot(self,state=None):
         result=state or self.server.store.public()
         return dict(result,cloud=self.server.sync.status(result))
-    def phone(self,token,qr):
-        prompt=voice.setup() if token=='dot-setup' else voice.phone_prompt(self.server.store.read(),token)
-        image=None
-        if qr and self.server.phone:
-            try:
-                p=subprocess.run([str(ROOT/'App/PhoneCode')],input=prompt.encode(),stdout=subprocess.PIPE,
-                                 stderr=subprocess.DEVNULL,timeout=6)
-                if p.returncode==0 and p.stdout.startswith(b'\x89PNG'):
-                    image='data:image/png;base64,'+base64.b64encode(p.stdout).decode('ascii')
-            except (OSError,subprocess.TimeoutExpired):
-                pass
-        return {'prompt':prompt,'image':image}
+    def phone(self,token):
+        return {'prompt':voice.setup() if token=='dot-setup' else voice.phone_prompt(self.server.store.read(),token)}
 
     def do_GET(self):
         url=urlsplit(self.path).path
@@ -110,7 +101,7 @@ class Handler(BaseHTTPRequestHandler):
             elif url=='/api/state':
                 self.send(200,self.snapshot())
             elif url=='/health':
-                self.send(200,{'app':APP_ID,'version':1})
+                self.send(200,{'app':APP_ID,'version':1,'plan':PLAN_ID,'pid':os.getpid()})
             else:
                 self.send(404,{'error':'Page not found.'})
         except (OSError, ValueError) as err:
@@ -134,7 +125,7 @@ class Handler(BaseHTTPRequestHandler):
                     raise ValueError('Open this note in Obsidian.')
                 result={'name':data.get('name'),'text':self.server.store.read_note(data.get('name'))}
             elif self.path=='/api/phone':
-                result=self.phone(data.get('token'),data.get('qr') is True)
+                result=self.phone(data.get('token'))
             elif self.path=='/api/sync':
                 self.server.sync.schedule()
                 result=self.snapshot()
@@ -157,27 +148,16 @@ def make_server(port,store):
     svc.store=store
     svc.sync=Sync(store)
     payload=bootstrap()
-    svc.phone=payload['phone']
     svc.course=json.dumps(payload,ensure_ascii=False).encode()
     svc.last_access=time.monotonic()
     svc.timeout=10
     return svc
 
-def pid_file(port):
-    return DATA/f'server-{port}.pid'
-
 def serve(port,store):
     with make_server(port,store) as server:
         print(f'http://127.0.0.1:{server.server_port}/',flush=True)
-        mark=pid_file(server.server_port)
-        DATA.mkdir(parents=True,exist_ok=True)
-        mark.write_text(str(os.getpid()))
         signal.signal(signal.SIGTERM,lambda *_: sys.exit(0))
-        try:
-            loop(server)
-        finally:
-            if mark.exists() and mark.read_text().strip()==str(os.getpid()):
-                mark.unlink()
+        loop(server)
 
 def loop(server):
     server.sync.schedule()
@@ -189,29 +169,32 @@ def loop(server):
             last_check=time.monotonic()
             server.sync.schedule()
 
-def ready(port):
+def health(port):
+    """The running dashboard's details, or None when nothing answers on the port."""
     c=http.client.HTTPConnection('127.0.0.1',port,timeout=.7)
     try:
         c.request('GET','/health')
         r=c.getresponse()
-        if r.status==200 and json.loads(r.read(256)).get('app')==APP_ID:
-            return True
+        info=json.loads(r.read(512)) if r.status==200 else {}
+        if isinstance(info,dict) and info.get('app')==APP_ID:
+            return info
         raise ValueError('Another application is using this port.')
     except (OSError, http.client.HTTPException):
-        return False
+        return None
     finally:
         c.close()
 
+def ready(port):
+    return health(port) is not None
+
 def stop(port):
-    """Stop the dashboard this plan folder started on this port."""
-    if not ready(port):
+    """Stop the dashboard on this port, but only if it serves this plan folder."""
+    info=health(port)
+    if info is None:
         return False
-    mark=pid_file(port)
-    try:
-        pid=int(mark.read_text().strip())
-    except (OSError, ValueError):
+    if info.get('plan')!=PLAN_ID or type(info.get('pid')) is not int:
         raise ValueError(f'A dashboard for another plan folder is using port {port}. Close it first.')
-    os.kill(pid,signal.SIGTERM)
+    os.kill(info['pid'],signal.SIGTERM)
     for _ in range(150):
         time.sleep(.1)
         if not ready(port): return True

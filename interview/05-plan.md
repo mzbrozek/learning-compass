@@ -47,7 +47,7 @@ Once the stages are agreed, follow [certifications.md](certifications.md): a sho
 - `journey`: one entry per unit, with a `uses` sentence for every role.
 - `voice`: an audience they'll really face, and one benchmark question from their field.
 - `guide`: two or three short paragraphs on what they'll be able to show, and honest `gaps`.
-- `meta`: `weeklyHours` from stage 2 (normal and good week) and `maxMinutes`, their longest focused sitting.
+- `meta`: `weeklyHours` from stage 2 (normal and good week), `maxMinutes`, their longest focused sitting, and `language`, the teaching language they chose. Write the lessons in that language too.
 
 ## Quality check before you say "done"
 

@@ -96,7 +96,7 @@ class Sync:
                   message=result.get('message','Waiting to check GitHub.'),pending=pending,
                   busy=self._active,enabled=self.enabled,repo=repo(),invalid=result.get('invalid',0))
         if not self.enabled:
-            info.update(message='Voice sync is off. Paste scorecards here instead.',pending=False)
+            info.update(message='Voice sync is off. To save a scorecard, paste its five lines into Voice reviews → Paste coaching on the dashboard, or give them to your assistant.',pending=False)
         elif not s.get('share',True):
             info.update(message='GitHub sync paused. Existing briefs stay in the private repo.',pending=False,ok=False)
         elif pending and result.get('ok'):

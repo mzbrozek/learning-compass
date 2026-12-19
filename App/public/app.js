@@ -350,7 +350,7 @@ function settings(){
       <p>Switch at any time. The same lessons share progress across both paths.</p>
       <div class="pair">${[['target','Weekly hours'],['stretch','Stretch hours']].map(([k,v])=>`<label class="field">${v}<input name="${k}" type="number" min="0" max="60" step="0.5" required value="${S[k]/60}"></label>`).join('')}</div>
       <p>Set both values to zero for no target. Work, exams, extra evenings and writing are separate. Your week starts on Monday (${esc(S.zone)}).</p>
-      ${S.cloud.enabled?`<label class="switch"><input name="share" type="checkbox" ${S.share?'checked':''}><span>Sync the latest brief with private GitHub</span></label><p>Only a fixed study topic and a random lesson ID leave this computer. Written scorecards can come back. Pausing keeps existing Git history.</p>`:''}
+      ${S.cloud.enabled?`<label class="switch"><input name="share" type="checkbox" ${S.share?'checked':''}><span>Sync the latest brief with private GitHub</span></label><p>Only the lesson’s course text and a random review ID leave this computer, never your notes or results. Written scorecards can come back. Pausing keeps existing Git history.</p>`:''}
       <div class="tip">No calendar deadlines. Choose a shorter session, pick up later, or skip for now. To change the plan itself, ask your assistant to update my-plan/course.json.</div>
       <div class="actions"><button type="submit" class="btn primary">Save preferences</button>${btn('close','Cancel','','btn plain')}</div>
       </form>`)
@@ -421,9 +421,9 @@ function dotHelp(){
       <p>Use <b>Copy phone setup</b> and paste it in that chat. You can also copy the same text from <a class="link" href="${obs('Voice reviews')}">Voice reviews</a> in ${notesName()}.</p>
       <p>Ask it to read the current lesson ID. Check it matches <b>${latest()?entryToken(latest()):'benchmark'}</b> before trusting the handoff.</p></div>
       <blockquote>“Let’s revise my last lesson. Ask me questions one at a time. Coach me at the end and save my written feedback.”</blockquote>
-      <div class="actions">${btn('dotcopy','Copy phone setup','Copy','btn primary')}${C.phone?btn('qr','Phone QR','QrCode','btn','dot-setup'):''}</div>
+      <div class="actions">${btn('dotcopy','Copy phone setup','Copy','btn primary')}</div>
       <p class="hint">A read-only GitHub connection lets the assistant read the brief. Write access to this one repo is needed for automatic feedback. Otherwise copy the five lines into <a class="link" href="${obs('Voice inbox')}">Voice inbox</a> in ${notesName()}.</p>
-      <div id="qrbox" hidden></div><details class="evidence"><summary>See the setup text</summary><p class="prompt-text">${esc(C.voiceSetup)}</p></details>
+      <details class="evidence"><summary>See the setup text</summary><p class="prompt-text">${esc(C.voiceSetup)}</p></details>
       <aside class="tip">If the call cannot use apps, ask for the brief in text first or use the prompt in your latest lesson note. This dashboard never records audio. Check your voice app’s own retention policy.</aside>`)
 }
 async function reviewDialog(token){
@@ -435,19 +435,11 @@ async function reviewDialog(token){
       <p class="bigtext">${token==='benchmark'?'Start with the decision, explain why and finish with a safeguard. For example, “'+esc(C.voice.example||'Send damaged books to repairs. That saves a handoff. If the book is rare, ask a librarian first.')+'” Practise together before starting your 90 seconds.':'Explain the lesson without notes. Your coach asks follow-ups, then gives you one change to practise.'}</p>
       ${S.cloud.enabled&&(latestLesson||token==='benchmark')?`<div class="tip"><b>Phone call</b><p>“${latestLesson?'Let’s revise my last lesson. Ask me questions.':'Teach me the structure with an example first. Let me try my 90-second benchmark when I’m ready.'} Coach me at the end and save my written feedback.”</p><span data-cloud>${cloudLine()}</span><div class="actions">${btn('dothelp','Phone setup','Smartphone','link')}${btn('sync','Sync now','RefreshCw','link')}</div></div>`:''}
       <h3>Any voice chat</h3><p>Paste the prompt into a new chat with a voice assistant, such as ChatGPT Voice, then switch to voice. Paste the five-line scorecard back here.</p>
-      <div class="actions">${btn('copyvoice','Copy prompt','Copy','btn primary')}${C.phone?btn('qr','Phone QR','QrCode','btn',token):''}</div>
-      <div id="qrbox" hidden></div><details class="evidence"><summary>Read the review prompt</summary><p class="prompt-text" id="voiceprompt">${esc(data.prompt)}</p></details>
+      <div class="actions">${btn('copyvoice','Copy prompt','Copy','btn primary')}</div>
+      <details class="evidence"><summary>Read the review prompt</summary><p class="prompt-text" id="voiceprompt">${esc(data.prompt)}</p></details>
       <div class="actions">${btn('paste','Paste coaching','Clipboard','btn',token)}${btn('close','Done','','btn plain')}</div>
       <p class="hint">Only written feedback reaches this app. Voice apps may keep audio for a while. Check your app’s privacy settings first.</p>`)
     $('[data-do="copyvoice"]',sheet).onclick=()=>copyPrompt(data.prompt,'Review prompt copied. Paste it in a new chat.')
-}
-async function showQR(token){
-    const box=$('#qrbox')
-    if(!box.hidden){box.hidden=true;return}
-    box.hidden=false;box.textContent='Generating on this computer…'
-    const result=await api('phone',{token,qr:true})
-    box.innerHTML=result.image?`<img alt="QR code with the phone prompt" src="${result.image}"><p>Scan as text. Copy the text into your phone chat. Created on this computer.</p>`:'QR unavailable. Copy the prompt instead.'
-    box.scrollIntoView({block:'nearest'})
 }
 function pasteReview(token){
     token=token||(latest()?entryToken(latest()):'benchmark')
@@ -1084,7 +1076,6 @@ async function action(name,val,element){
         case 'voiceentry':await reviewDialog(entryToken(S.entries.find(e=>e.uid===val)));break
         case 'dothelp':dotHelp();break
         case 'dotcopy':await copyPrompt(C.voiceSetup,'Setup copied. Send it to your phone assistant once.');break
-        case 'qr':await showQR(val);break
         case 'paste':pasteReview(val);break
         case 'metric':voiceMetric=Number(val);drawTrend();break
         case 'vtab':voiceTab=val;drawTrend();break

@@ -20,7 +20,7 @@ PLAN=Path(tempfile.mkdtemp(prefix='learning-compass-test-'))
 shutil.copy(ROOT/'example/my-plan/course.json',PLAN/'course.json')
 shutil.copy(ROOT/'example/my-plan/jobs.json',PLAN/'jobs.json')
 SETTINGS={'learner':'Sam','timezone':'Europe/Amsterdam','assistant':{'name':'Claude','launch':'none'},
-          'notes':{'kind':'folder'},'voice':{'repo':'example-learner/voice-practice','repoId':12345},'phone':{'enabled':False}}
+          'notes':{'kind':'folder'},'voice':{'repo':'example-learner/voice-practice','repoId':12345}}
 (PLAN/'settings.json').write_text(json.dumps(SETTINGS))
 os.environ['LEARNING_COMPASS_PLAN']=str(PLAN)
 
@@ -160,6 +160,22 @@ class Local(unittest.TestCase):
             self.assertNotIn('The lesson was',voice.phone_prompt({'entries':[]},k))
         self.assertEqual(voice.safe('Run git push now. See https://x.example. A table is one sheet.'),'A table is one sheet.')
 
+    def test_review_fixes(self):
+        prompt=voice.phone_prompt(defaults(),'lab-frame')
+        self.assertNotRegex(prompt,r'[?!]\.')
+        self.log('lab-frame',minutes=21)
+        with self.assertRaises(ValueError) as err:
+            self.log('lab-frame',minutes=21)
+        self.assertIn('--again',str(err.exception))
+        self.assertEqual(len(self.log('lab-frame',minutes=21,again=True)['entries']),2)
+        self.assertEqual(len(self.log('lab-frame',minutes=22)['entries']),3)
+        with self.assertRaises(ValueError) as err:
+            self.app.change(dict(action='log',key='lab-frame',result='maybe',minutes=5,did='x'))
+        self.assertIn('Choose one of: done, partial.',str(err.exception))
+        with patch.dict(course.COURSE['meta'],{'language':'Dutch'}):
+            self.assertTrue(voice.phone_prompt({'entries':[]},'u2-s1').startswith('Coach me in Dutch'))
+        self.assertTrue(voice.phone_prompt({'entries':[]},'u2-s1').startswith('Coach me in English'))
+
     def test_bootstrap(self):
         c=server.bootstrap()
         self.assertEqual(len(c['lessons']),30)
@@ -167,7 +183,7 @@ class Local(unittest.TestCase):
         self.assertLess(len(c['routes']['focus']),len(c['routes']['full']))
         self.assertEqual(c['assistant']['name'],'Claude')
         self.assertEqual(c['learner'],'Sam')
-        self.assertFalse(c['phone'])
+        self.assertNotIn('phone',c)
         for k,x in course.INDEX.items():
             self.assertTrue(x['title'] and x['task'])
             self.assertIn(k,c['promptsById'][k])
@@ -338,6 +354,9 @@ class Local(unittest.TestCase):
         try:
             self.assertEqual(request('/health')[0],200)
             self.assertIn(b'learning-compass',request('/health')[1])
+            info=json.loads(request('/health')[1])
+            self.assertEqual((info['plan'],info['pid']),(server.PLAN_ID,os.getpid()))
+            self.assertNotIn(str(PLAN),json.dumps(info))
             self.assertIn(server.TOKEN.encode(),request('/')[1])
             self.assertNotIn(server.TOKEN.encode(),request('/app.js')[1])
             self.assertEqual(request('/api/course')[0],200)

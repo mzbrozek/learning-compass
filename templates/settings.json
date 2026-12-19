@@ -1,8 +1,19 @@
 {
  "learner": "",
  "timezone": "",
- "assistant": {"name": "your AI assistant", "launch": "none"},
- "notes": {"kind": "folder", "vault": "", "inbox": "00 Inbox", "project": "01 Projects/Learning Compass", "hub": "Learning Compass"},
- "voice": {"repo": "", "repoId": 0},
- "phone": {"enabled": false}
+ "assistant": {
+  "name": "your AI assistant",
+  "launch": "none"
+ },
+ "notes": {
+  "kind": "folder",
+  "vault": "",
+  "inbox": "00 Inbox",
+  "project": "01 Projects/Learning Compass",
+  "hub": "Learning Compass"
+ },
+ "voice": {
+  "repo": "",
+  "repoId": 0
+ }
 }

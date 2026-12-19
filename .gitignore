@@ -7,7 +7,6 @@ example/my-plan/notes/
 example/my-plan/practice/
 
 # Built helper and Python caches
-App/PhoneCode
 __pycache__/
 *.pyc
 

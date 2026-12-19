@@ -61,6 +61,8 @@ def check():
         warn('"' + key + '" is not a course field, so the dashboard ignores it. See templates/course-format.md.')
     meta = c.get('meta') or {}
     longest = meta.get('maxMinutes')
+    if 'language' in meta and not (isinstance(meta['language'], str) and 2 <= len(meta['language'].strip()) <= 30):
+        err('meta.language must be the name of the teaching language, e.g. "English" or "Dutch".')
     if longest is not None and (type(longest) is not int or not 15 <= longest <= 600):
         err('meta.maxMinutes must be a whole number of minutes from 15 to 600: the longest the learner can focus.')
         longest = None
