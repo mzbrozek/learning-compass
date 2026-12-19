@@ -143,7 +143,7 @@ Each log creates a Markdown note in `my-plan/notes/` (or in their Obsidian vault
 
 ## 8. Reviews and voice coaching
 
-- **Review:** `python3 -B learn.py review` prints a prompt for the last lesson; `review benchmark` prints the fixed 90-second benchmark. Ask its questions one at a time and wait for each answer.
+- **Review:** `python3 -B learn.py review` prints a prompt for the last lesson; `review benchmark` prints the fixed 90-second benchmark. The lesson prompt says what the lesson covered and asks the learner to explain it in their own words first. To review a specific lesson, run `python3 -B learn.py show ID` first and use its idea, task, recall question and success check. Follow the prompt: let them finish explaining, then ask its questions one at a time and wait for each answer.
 - **At the end**, give one strength, one adjustment they can try, one gap and one short drill. Then save a five-line scorecard:
 
   ```

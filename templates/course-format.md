@@ -132,8 +132,10 @@ Order lessons in the order they should be done. Each lesson is one sitting, neve
 | `how` | no | Commands to run in Terminal: `[{"title", "where": "local", "code", "expect"}]`. `expect` says what success looks like |
 | `delivery`, `verification` | no | For real-world releases. `delivery` labels the lesson in the hands-on labs list. `verification` is what the learner must confirm before the lesson can be marked complete |
 | `career` | no | `[{"role": "analyst", "proof": "…"}]`: the portfolio evidence this lesson produces |
-| `voice` | no | One sentence telling the voice coach what to ask about this lesson |
-| `recall` | no | A two-minute recall question used as a warm-up later |
+| `voice` | no | One sentence telling the voice coach what to focus its follow-up questions on |
+| `recall` | expected | One question about this lesson, answerable in two minutes. Used as a warm-up later and in the voice review. The checker warns if it's missing |
+
+**What a voice review sees.** The review prompt tells the coach what the lesson covered, built from this lesson's own fields in this order: `title`, `intro.idea`, `task`, `recall` and `success`. It then asks the learner to explain the lesson in their own words before any questions. Write those fields so they make sense to someone who hasn't seen the lesson page. Sentences with links, file paths, addresses or commands are left out, and so are the learner's notes and results. Credential study blocks and exam lessons get no lesson details.
 | `assignment`, `prep`, `refs` | no | Short labels: an assignment code, preparation to do beforehand, or a reference note |
 
 ### Modes

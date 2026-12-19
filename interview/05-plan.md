@@ -56,6 +56,7 @@ Run `python3 -B learn.py check` until it reports no errors. Then go through this
 - [ ] No week is over their weekly hours. No lesson is over their longest sitting.
 - [ ] The top three gaps from the profile all start in the first stage.
 - [ ] Every `A` and `H` lesson comes after teaching and practice on its skills, and lists them in `learnFirst`.
+- [ ] Every lesson has a `recall` question, and every teaching lesson has an `intro` with an `idea`. A voice coach sees only these fields with the title, task and `success`, so they must make sense without the lesson page.
 - [ ] There's a reflection at least every two weeks and an assessment about once a month.
 - [ ] Every target role has milestones on real lessons.
 - [ ] Every resource is free, owned, library or agreed paid. Paid items have a free alternative on the same lesson.

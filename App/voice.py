@@ -13,6 +13,11 @@ FOCI={'build':'building the solution','drill':'an independent exercise','lab':'h
       'design':'design and risk','product':'explaining it to a non-specialist','review':'reflection on the work',
       'assess':'what the assessment showed','write':'explaining one technical idea clearly',
       'exam':'study skills only, no exam content'}
+CONTEXT_LIMIT=540
+# Lesson text the coach may see. Course-authored fields only, never notes or results.
+# Sentences with links, addresses, paths or commands are left out.
+UNSAFE=re.compile(r'(?i:https?://|www\.|\b[\w-]+\.(?:io|com|org|net|dev|app|ch|uk|de)\b|localhost|~/|/Users/|/tmp/)'
+                  r'|\d+\.\d+\.\d+\.\d+|@|`|\$|\b(?:wrangler|kubectl|docker|helm|git|npm|npx|pip3?|python3?|curl|flux|argocd|brew|ollama)\s+[a-z][\w-]*')
 
 
 def repo():
@@ -73,11 +78,47 @@ def topic(key):
     return ('Discuss '+item['title']+' through '+FOCI.get(item['line'],'a practical example')+
             '. Ask how it works, how I would notice a mistake and what I would tell '+audience()+'.')
 
+def safe(text,limit=260):
+    if not isinstance(text,str):
+        return ''
+    out=''
+    for sentence in re.split(r'(?<=[.!?])\s+',' '.join(text.split())):
+        if not sentence or UNSAFE.search(sentence):
+            continue
+        if len(out)+len(sentence)+1>limit:
+            break
+        out=(out+' '+sentence).strip()
+    return out
+
+def lesson_context(key):
+    if key in ('benchmark','quick'):
+        return ''
+    item=INDEX[key]
+    if item['kind'] in ('credential','work') or item['line']=='exam':
+        return ''
+    idea=safe(item['intro'].get('idea'),220) if isinstance(item.get('intro'),dict) else ''
+    # Most useful first. The whole prompt has to stay short enough for a phone hand-off.
+    parts=[('The lesson was',safe(item['title'],120)),('Key idea',idea),('What I practised',safe(item.get('task'),200)),
+           ('Include this question',safe(item.get('recall'),180)),('Done well means',safe(item.get('success'),180))]
+    out=''
+    for label,text in parts:
+        line=label+': '+text.rstrip('.')+'.' if text else ''
+        if line and len(out)+len(line)+1<=CONTEXT_LIMIT:
+            out=(out+' '+line).strip()
+    return out
+
+def explain_first(key):
+    if key=='benchmark':
+        return ''
+    return ('Begin the scored part by asking me to explain this lesson in my own words, as if to '+audience()+'. '
+            'Let me finish before you ask anything. Then ask about what I left out or got wrong. ')
+
 def phone_prompt(state,token):
     key,_,_=resolve(state,token)
     teaching=('Demonstrate the concept on a separate example first. Give me a practice turn. Wait for readiness before a scored attempt. '
               if key!='benchmark' and not any(e['key']==key and e['result']=='done' for e in state['entries']) else '')
-    return ('Coach me in English in a relaxed voice chat. '+teaching+topic(key)+' '
+    context=lesson_context(key)
+    return ('Coach me in English in a relaxed voice chat. '+(context+' ' if context else '')+teaching+explain_first(key)+topic(key)+' '
       'Ask one question at a time. Wait for me. Probe a misconception, a counterexample and a business explanation. '
       'Coach only at the end. Cite a strength, a specific change I can hear or try, a knowledge gap and one short drill. '
       'Use only fictional examples. No transcript or recording in the feedback. '

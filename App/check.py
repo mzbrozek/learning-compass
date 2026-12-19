@@ -107,6 +107,8 @@ def check():
             warn(where + ': independent work and assessments need "learnFirst", the lessons that teach it.')
         if s in lessons and not s.get('success') and s.get('kind') != 'work':
             warn(where + ': add "success", a check the learner can see for themselves.')
+        if s in lessons and s.get('kind') not in ('work', 'exam') and not s.get('recall') and not s.get('voice'):
+            warn(where + ': add "recall", one question about this lesson. Voice reviews use it to know what to ask.')
     dupes = {i for i in ids if ids.count(i) > 1}
     if dupes:
         err('Lesson ids used twice: ' + ', '.join(sorted(map(str, dupes))) + '.')

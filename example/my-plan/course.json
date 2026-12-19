@@ -68,7 +68,8 @@
     "In the starter lab, label all eight rows before you see any prediction."
    ],
    "success": "Eight labels saved and one cost of a wrong correction written down.",
-   "voice": "Ask how I decided which sales rows were mistakes, and when I would let a person check instead."
+   "voice": "Ask how I decided which sales rows were mistakes, and when I would let a person check instead.",
+   "recall": "How do you tell a real event, such as a big return, from a data error? When should a person check instead?"
   },
   {
    "id": "lab-rules",
@@ -87,7 +88,8 @@
    "voice": "",
    "learnFirst": [
     "lab-frame"
-   ]
+   ],
+   "recall": "What does your rule catch, and which kind of row will it get wrong?"
   },
   {
    "id": "lab-eval",
@@ -103,7 +105,8 @@
     "Pick the most expensive mistake. What did the model have to guess?"
    ],
    "success": "The comparison table shows all approaches side by side.",
-   "voice": ""
+   "voice": "",
+   "recall": "Where did the AI model disagree with your rule, and which mistake would cost the store most?"
   },
   {
    "id": "lab-pitch",
@@ -119,7 +122,8 @@
     "Note one skill you want to get better at."
    ],
    "success": "A recommendation with a trial, a stop condition and an owner.",
-   "voice": ""
+   "voice": "",
+   "recall": "What did you recommend, what is the main risk, and how would you know it worked?"
   },
   {
    "id": "u1-s1",
@@ -147,7 +151,8 @@
     "practice": "Rewrite “Are returns a problem?” together into one precise question.",
     "reveal": "Name the measure (return rate), the period (last quarter) and the comparison (other stores, or last year)."
    },
-   "voice": "Ask me to turn a vague manager request into a precise question, and why “compared to what?” matters."
+   "voice": "Ask me to turn a vague manager request into a precise question, and why “compared to what?” matters.",
+   "recall": "Turn “sales feel low” into a precise question. What does it compare against, and who uses the answer?"
   },
   {
    "id": "u1-s2",
@@ -169,7 +174,8 @@
    "practises": [
     1,
     4
-   ]
+   ],
+   "recall": "What do the rows, columns and values of your pivot table each do?"
   },
   {
    "id": "u1-s3",
@@ -190,7 +196,8 @@
    ],
    "practises": [
     4
-   ]
+   ],
+   "recall": "Which chart fits a trend, a comparison and a part-to-whole? What clutter would you remove?"
   },
   {
    "id": "u1-s4",
@@ -212,7 +219,8 @@
    ],
    "practises": [
     5
-   ]
+   ],
+   "recall": "What are the three steps from a spreadsheet to one visual in Power BI?"
   },
   {
    "id": "u1-s5",
@@ -231,7 +239,8 @@
    "readings": [],
    "practises": [
     10
-   ]
+   ],
+   "recall": "What goes in each project folder, and why does a change log matter to an employer?"
   },
   {
    "id": "u2-s1",
@@ -293,7 +302,8 @@
    ],
    "learnFirst": [
     "u2-s1"
-   ]
+   ],
+   "recall": "How do AND and OR change a WHERE clause? Where do ORDER BY and LIMIT go?"
   },
   {
    "id": "u2-s3",
@@ -317,7 +327,8 @@
    ],
    "learnFirst": [
     "u2-s1"
-   ]
+   ],
+   "recall": "What does GROUP BY do to the rows, and when would COUNT and SUM give different answers?"
   },
   {
    "id": "u2-s4",
@@ -339,7 +350,8 @@
     8,
     4,
     2
-   ]
+   ],
+   "recall": "Which idea from weeks 1 to 3 is still shaky, and how would you check it?"
   },
   {
    "id": "u3-s1",
@@ -361,7 +373,8 @@
    "learnFirst": [
     "u2-s1",
     "u2-s3"
-   ]
+   ],
+   "recall": "Which SQL mistake did you make most often in the drills, and how do you catch it now?"
   },
   {
    "id": "u3-s2",
@@ -380,7 +393,8 @@
    "practises": [
     4,
     1
-   ]
+   ],
+   "recall": "Pick one chart you fixed. What was wrong with it, and what did you change?"
   },
   {
    "id": "u3-s3",
@@ -405,7 +419,8 @@
     "u2-s2",
     "u2-s3",
     "u3-s1"
-   ]
+   ],
+   "recall": "Walk through how you checked that your query returned the right rows."
   },
   {
    "id": "u4-s1",
@@ -426,7 +441,8 @@
    ],
    "practises": [
     3
-   ]
+   ],
+   "recall": "Name four problems in a messy export and what you would do with each one."
   },
   {
    "id": "u4-s2",
@@ -449,7 +465,8 @@
    ],
    "learnFirst": [
     "u4-s1"
-   ]
+   ],
+   "recall": "Why clean a copy and keep a change log instead of editing the original?"
   },
   {
    "id": "u4-s3",
@@ -468,7 +485,8 @@
    "practises": [
     2,
     3
-   ]
+   ],
+   "recall": "How does cleaning the data change the results of a GROUP BY?"
   },
   {
    "id": "u4-s4",
@@ -489,7 +507,8 @@
    "practises": [
     2,
     3
-   ]
+   ],
+   "recall": "When would you use TRIM, LOWER, REPLACE and CASE? Give one example each."
   },
   {
    "id": "u4-s5",
@@ -520,7 +539,8 @@
    ],
    "related": [
     "u7-s1"
-   ]
+   ],
+   "recall": "Why were returns up at Store 3, and what evidence supports that answer?"
   },
   {
    "id": "u4-s6",
@@ -544,7 +564,8 @@
     "u4-s1",
     "u4-s2",
     "u4-s4"
-   ]
+   ],
+   "recall": "Which cleaning decision in the check was hardest, and why did you choose what you did?"
   },
   {
    "id": "u4-s7",
@@ -565,7 +586,8 @@
     3,
     4,
     5
-   ]
+   ],
+   "recall": "Explain phase 1 in three sentences: asking the question, cleaning the data and answering it."
   },
   {
    "id": "u5-s1",
@@ -587,7 +609,8 @@
    "practises": [
     5,
     4
-   ]
+   ],
+   "recall": "What did you load into Power BI, and why did you choose those three visuals?"
   },
   {
    "id": "u5-s2",
@@ -614,7 +637,8 @@
      "role": "reporting",
      "proof": "A dashboard whose numbers match the source, with a short user guide."
     }
-   ]
+   ],
+   "recall": "What should a store manager see first on Monday morning, and why?"
   },
   {
    "id": "u6-s1",
@@ -634,7 +658,8 @@
    ],
    "practises": [
     6
-   ]
+   ],
+   "recall": "When is the median more honest than the mean? How did you spot the outlier?"
   },
   {
    "id": "u6-s2",
@@ -655,7 +680,8 @@
    "type": "assessment",
    "learnFirst": [
     "u6-s1"
-   ]
+   ],
+   "recall": "Which statistic did you report for a skewed week, and why?"
   },
   {
    "id": "u7-s1",
@@ -685,7 +711,8 @@
      "role": "reporting",
      "proof": "A dashboard page as part of the case study."
     }
-   ]
+   ],
+   "recall": "What was the question, what did you find, and what do you recommend?"
   },
   {
    "id": "u8-s1",
@@ -710,7 +737,8 @@
      "role": "analyst",
      "proof": "A three-minute case walkthrough that survives three follow-ups."
     }
-   ]
+   ],
+   "recall": "Which follow-up question was hardest, and how would you answer it now?"
   },
   {
    "id": "u8-s2",
@@ -729,7 +757,8 @@
    "practises": [
     10,
     11
-   ]
+   ],
+   "recall": "Which two achievements on your CV show analyst skills, and what number backs each one?"
   }
  ],
  "certLessons": [

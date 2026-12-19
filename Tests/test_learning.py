@@ -136,6 +136,7 @@ class Local(unittest.TestCase):
         c['madeUpTop']={}
         a=next(x for x in c['lessons'] if x['mode']=='A')
         a.pop('learnFirst',None)
+        a.pop('recall',None);a.pop('voice',None)
         role=next(iter(c['roles']))
         c['roles']['data-analyst']=c['roles'].pop(role)
         bad=self.h/'course.json'
@@ -145,8 +146,19 @@ class Local(unittest.TestCase):
             check.check()
         text=out.getvalue()
         for phrase in ['longer than meta.maxMinutes','"madeUp" is not a lesson field','"madeUpTop" is not a course field',
-                       'need "learnFirst"','no dashes']:
+                       'need "learnFirst"','no dashes','add "recall"']:
             self.assertIn(phrase,text)
+
+    def test_voice_prompt_says_what_the_lesson_covered(self):
+        prompt=voice.phone_prompt({'entries':[]},'u2-s1')
+        for part in ('The lesson was: '+course.INDEX['u2-s1']['title'],'Key idea: ','Include this question: ',
+                     'explain this lesson in my own words'):
+            self.assertIn(part,prompt)
+        self.assertLess(prompt.index('Key idea'),prompt.index('explain this lesson'))
+        self.assertLess(len(prompt.encode()),1800)
+        for k in ('benchmark','quick'):
+            self.assertNotIn('The lesson was',voice.phone_prompt({'entries':[]},k))
+        self.assertEqual(voice.safe('Run git push now. See https://x.example. A table is one sheet.'),'A table is one sheet.')
 
     def test_bootstrap(self):
         c=server.bootstrap()
