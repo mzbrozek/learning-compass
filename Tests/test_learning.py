@@ -176,6 +176,19 @@ class Local(unittest.TestCase):
             self.assertTrue(voice.phone_prompt({'entries':[]},'u2-s1').startswith('Coach me in Dutch'))
         self.assertTrue(voice.phone_prompt({'entries':[]},'u2-s1').startswith('Coach me in English'))
 
+    def test_check_survives_broken_course_files(self):
+        bad=self.h/'course.json'
+        good=json.loads((PLAN/'course.json').read_text())
+        cases=[('{"meta": {','line 1 column'),(json.dumps(dict(good,roles=5)),'"roles" must be an object'),
+               (json.dumps(dict(good,lessons=[5])),'lessons, item 1'),
+               (json.dumps(dict(good,lessons=[dict(good['lessons'][0],steps=5)])),'"steps" must be a list')]
+        for raw,phrase in cases:
+            bad.write_text(raw)
+            out=io.StringIO()
+            with patch('App.check.COURSE_FILE',bad),redirect_stdout(out):
+                self.assertEqual(check.check(),1)
+            self.assertIn(phrase,out.getvalue())
+
     def test_bootstrap(self):
         c=server.bootstrap()
         self.assertEqual(len(c['lessons']),30)

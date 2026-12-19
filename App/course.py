@@ -152,7 +152,22 @@ def normalise(raw):
     return c
 
 
-COURSE = normalise(read())
+LOAD_ERROR = ''
+
+
+def load():
+    """Never fail on import, so the checker can still run and show where a mistake is."""
+    global LOAD_ERROR
+    try:
+        return normalise(read())
+    except ValueError as err:
+        LOAD_ERROR = str(err)
+    except (KeyError, TypeError, AttributeError, IndexError):
+        LOAD_ERROR = 'my-plan/course.json has mistakes. Ask your assistant to run "python3 -B learn.py check" and fix them.'
+    return normalise(empty())
+
+
+COURSE = load()
 INDEX = {s['id']: s for s in COURSE['lessons'] + COURSE['certLessons'] + [QUICK]}
 BY_ID = {c['id']: c for c in COURSE['credentials']}
 MODULES = {s['id']: s for s in COURSE['certLessons']}

@@ -6,7 +6,7 @@ import json
 import sys
 import re
 sys.dont_write_bytecode=True
-from App.course import INDEX, COURSE, CATEGORIES, prompt, study_text
+from App.course import INDEX, COURSE, CATEGORIES, LOAD_ERROR, prompt, study_text
 from App.store import Store, CAPS
 from App.check import check
 from App.server import PORT, serve, launch, stop
@@ -80,6 +80,8 @@ def main():
     p=cmd.add_parser('find')
     p.add_argument('query')
     a=parser.parse_args()
+    if LOAD_ERROR and a.cmd not in ('check','stop'):
+        raise ValueError(LOAD_ERROR)
     if a.cmd=='check':
         sys.exit(check())
     storage=Store()
@@ -140,9 +142,12 @@ def main():
             for name,url in INDEX[key].get('resourceLinks',[]): print(name,url)
     elif a.cmd=='lab':
         if a.kind=='show':
+            if not COURSE['requests']:
+                print('No starter lab in this course yet.')
             for i,t in enumerate(COURSE['requests'],1):
                 print(i,t)
-            print('Use '+', '.join(CATEGORIES)+'. Keep the original order.')
+            if COURSE['requests']:
+                print('Use '+', '.join(CATEGORIES)+'. Keep the original order.')
         else:
             raw=' '.join(a.values).strip()
             answers=json.loads(raw) if raw.startswith('[') else re.split(r'[,\s]+',raw.lower())
@@ -162,9 +167,11 @@ def main():
         monday=(today-datetime.timedelta(days=today.weekday())).isoformat()
         week=sum(e.get('minutes',0) for e in state['entries']
                  if e.get('day','')>=monday and e.get('kind') in ('pilot','personal','other','credential'))
+        cur=state['current']
+        nxt=(f"next {cur} · http://127.0.0.1:{PORT}/#lesson/{cur}" if cur else
+             f"no course yet · http://127.0.0.1:{PORT}/" if not COURSE['lessons'] else f"no open lesson · http://127.0.0.1:{PORT}/#path")
         print(f"Progress · {done} of {len(route)} lessons on the {state['route']} route · "
-              f"{round(week/60,1):g} of {round(state['target']/60,1):g} hours this week · next {state['current']} · "
-              f"http://127.0.0.1:{PORT}/#lesson/{state['current']}")
+              f"{round(week/60,1):g} of {round(state['target']/60,1):g} hours this week · {nxt}")
         print(json.dumps(dict(next=state['current'],route=state['route'],checkpoint=checkpoint(state,state['current']),
             sessions=len(state['entries']),completed=sum(state['status'].get(i)=='done' for i in COURSE['routes'][state['route']]),
             studyBlocks=sum(state['status'].get(i['id'])=='done' for i in COURSE['certLessons']),

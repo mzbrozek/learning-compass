@@ -7,6 +7,7 @@ import json
 import re
 
 from .config import COURSE_FILE, JOBS_FILE, SETTINGS_FILE, settings
+from .course import LESSON_LISTS, LESSON_TEXT, MAPPINGS, SKELETON
 
 ID = r'[a-z0-9][a-z0-9-]{1,40}'
 MODES = set('ABCHOWRX')
@@ -31,7 +32,58 @@ def is_url(v):
     return isinstance(v, str) and re.fullmatch(r'https://[^\s<>"]+', v) is not None
 
 
+LIST_FIELDS = set(SKELETON)
+DICT_FIELDS = set(MAPPINGS) | {'delivery'}
+LESSON_STRINGS = ('id', 'title', 'mode', 'kind', 'type', 'task', 'success', 'recall', 'voice') + LESSON_TEXT
+LESSON_LIST_FIELDS = LESSON_LISTS + ('practises', 'career')
+
+
+def shape(c):
+    """Wrong types first, so the detailed checks below can trust the structure."""
+    out = []
+    for k, v in c.items():
+        if k in LIST_FIELDS and not isinstance(v, list):
+            out.append('"' + k + '" must be a list [ … ].')
+        elif k in DICT_FIELDS and not isinstance(v, dict):
+            out.append('"' + k + '" must be an object { … }.')
+    if out:
+        return out
+    for k in ('lessons', 'certLessons', 'credentials', 'skills', 'units', 'stages', 'focus'):
+        for i, x in enumerate(c.get(k) or []):
+            if not isinstance(x, dict):
+                out.append(k + ', item ' + str(i + 1) + ': must be an object { … }.')
+    for r, v in (c.get('roles') or {}).items():
+        if not isinstance(v, dict):
+            out.append('roles.' + str(r) + ' must be an object { … }.')
+    if out:
+        return out
+    for s in (c.get('lessons') or []) + (c.get('certLessons') or []):
+        where = 'lesson ' + (s['id'] if isinstance(s.get('id'), str) else '?')
+        for f in LESSON_STRINGS:
+            if f in s and not isinstance(s[f], str):
+                out.append(where + ': "' + f + '" must be text in quotes.')
+        for f in ('unit', 'minutes'):
+            if f in s and type(s[f]) is not int:
+                out.append(where + ': "' + f + '" must be a whole number.')
+        for f in LESSON_LIST_FIELDS:
+            if f in s and not isinstance(s[f], list):
+                out.append(where + ': "' + f + '" must be a list [ … ].')
+        if 'intro' in s and not isinstance(s['intro'], dict):
+            out.append(where + ': "intro" must be an object { … }.')
+    return out
+
+
 def check():
+    """Never show a traceback: a crash here would hide the mistake the learner's assistant needs to fix."""
+    try:
+        return _check()
+    except (TypeError, AttributeError, KeyError, IndexError) as e:
+        print('Error · a field in course.json has the wrong type or shape (' + type(e).__name__ + ': ' + str(e) + '). '
+              'Compare it with templates/course-format.md, then run this check again.')
+        return 1
+
+
+def _check():
     errors, warnings = [], []
 
     def err(msg):
@@ -54,6 +106,12 @@ def check():
         return 1
     if not isinstance(c, dict):
         print('course.json must be one JSON object.')
+        return 1
+    problems = shape(c)
+    if problems:
+        for p in problems:
+            print('Error · ' + p)
+        print(str(len(problems)) + ' error(s). Fix these types first, then run this check again.')
         return 1
     lessons = c.get('lessons') or []
     cert_lessons = c.get('certLessons') or []

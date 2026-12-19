@@ -971,7 +971,7 @@ function roleHeadline(){
 function welcome(){
     view.innerHTML=`<div class="homegrid"><section class="hero"><div class="art"></div><div class="hero-content">
         <div class="eyebrow"><i></i>Welcome</div><h2>Your plan is not ready yet</h2>
-        <p>Ask your AI assistant to run the Learning Compass interview. It will ask about your goals, skills and resources, then fill in this dashboard.</p>
+        <p>Ask ${esc(assistantName())} to run the Learning Compass interview. It will ask about your goals, skills and resources, then fill in this dashboard.</p>
         <div class="actions">${btn('copyWelcome','Copy the start prompt','Copy','btn glass')}</div></div></section>
         <section class="panel"><h2>What happens next</h2><div class="steps numbered">
           <p>Your assistant asks about your target roles, your CV, what you already know and what you can spend.</p>

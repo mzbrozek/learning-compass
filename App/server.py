@@ -178,7 +178,7 @@ def health(port):
         info=json.loads(r.read(512)) if r.status==200 else {}
         if isinstance(info,dict) and info.get('app')==APP_ID:
             return info
-        raise ValueError('Another application is using this port.')
+        raise ValueError(f'Another program is using port {port}. Put LEARNING_COMPASS_PORT={port+1} (or another free number) in front of each learn.py command.')
     except (OSError, http.client.HTTPException):
         return None
     finally:

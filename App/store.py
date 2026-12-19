@@ -363,8 +363,8 @@ class Store:
                     recent=False
                 if (recent and old['key']==key and old['day']==day.isoformat() and old['minutes']==minutes
                         and old['result']==result and (not quick or old['title']==title)):
-                    raise ValueError('Already logged: '+title+', '+str(minutes)+' minutes, a few minutes ago. '
-                                     'Check status before logging again. If this really was another sitting, log it with --again.')
+                    raise ValueError('Already logged: '+title+', '+str(minutes)+' minutes, a few minutes ago, so this looks like a repeat. '
+                                     'To record another sitting, ask your assistant to log it with --again.')
         e=dict(uid=uuid.uuid4().hex,key=key,day=day.isoformat(),at=dt.isoformat(timespec='seconds'),
                kind=lesson['kind'],mode=mode,title=title,minutes=minutes,result=result,note=None)
         # A refresher adds time and evidence without displacing a learner's place.
