@@ -25,6 +25,7 @@
 | --- | --- | --- | --- | --- |
 | | | | | |
 
+- **Job titles to target:** (chosen at the end of setup)
 - **Now:**
 - **Region and work style:**
 - **Languages needed:**

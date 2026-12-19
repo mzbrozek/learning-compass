@@ -75,6 +75,7 @@ An optional CV step, then five stages. Each guide lists the questions, follow-up
 | 3. Skills | [interview/03-skills.md](interview/03-skills.md) | The skills the roles need, their ratings, and short practical probes |
 | 4. Gaps | [interview/04-gaps.md](interview/04-gaps.md) | Ranked gaps, strengths, risks, and whether the timeline is realistic |
 | 5. Plan | [interview/05-plan.md](interview/05-plan.md) | Write `my-plan/course.json` with them, including certifications ([interview/certifications.md](interview/certifications.md)) |
+| After 5: Job titles | [interview/jobs.md](interview/jobs.md) | The last step of setup. Propose job titles to target, then ask once whether to find example job ads for the dashboard |
 
 Write each stage into its section of `my-plan/profile.md` and change its status from `todo` to `in progress`, then to `done` once its "done when" list is met. They can revisit any stage. Record corrections in place with the date.
 

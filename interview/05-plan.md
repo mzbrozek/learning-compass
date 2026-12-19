@@ -69,4 +69,6 @@ Run `python3 -B learn.py check` until it reports no errors. Then go through this
 - The check passes with no errors.
 - The learner has seen every stage in the dashboard and said yes.
 
-Then set **5. Plan** to `done` in the profile and record the acceptance date. Run `python3 -B learn.py open --restart`, give them the link `http://127.0.0.1:48780/`, and ask if they'd like to start the first lesson now.
+Then set **5. Plan** to `done` in the profile and record the acceptance date. Run `python3 -B learn.py open --restart` and give them the link `http://127.0.0.1:48780/`.
+
+**Before the first lesson, finish setup with [jobs.md](jobs.md):** propose job titles to target, then ask once whether they'd like you to find example job ads. Only then ask if they'd like to start the first lesson now.
